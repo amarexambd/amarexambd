@@ -1857,6 +1857,140 @@
           showView("view-subject");
         }
 
+        /* ---------- হোমপেজ সার্চ — বিষয়/অধ্যায়ের নাম (বাংলা বা
+           ইংরেজি, আংশিক হলেও) লিখলেই মিল পাওয়া যায়; ফলাফলে চাপ
+           দিলে সরাসরি ওই বিষয়/অধ্যায়ে নিয়ে যায়। সূচকটা বিষয়ের
+           মেটাডেটা থেকেই তৈরি — প্রশ্নের ডেটায় কোনো ছোঁয়া নেই। */
+        var SEARCH_INDEX = [];
+        (function buildSearchIndex() {
+          function addSubject(s, secLabel) {
+            if (!s.quiz || !s.chapters) return;
+            var base = (s.name + " " + (s.bn || "") + " " + (s.id || "")).toLowerCase();
+            SEARCH_INDEX.push({ kind: "subject", s: s, label: s.name, sub: secLabel + " • বিষয়", hay: base });
+            s.chapters.forEach(function (ch, idx) {
+              SEARCH_INDEX.push({
+                kind: "chapter", s: s, idx: idx,
+                label: "অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + ch[0],
+                sub: s.name + " • " + secLabel,
+                hay: base + " " + ch[0].toLowerCase()
+              });
+            });
+          }
+          SSC_COMPULSORY.forEach(function (s) { addSubject(s, "SSC"); });
+          SSC_GROUPS.forEach(function (g) { (g.subjects || []).forEach(function (s) { addSubject(s, "SSC"); }); });
+          BCS_SUBJECTS.forEach(function (s) { addSubject(s, "BCS Preliminary"); });
+        })();
+
+        (function initHomeSearch() {
+          var input = el("home-search-input");
+          var box = el("search-results");
+          if (!input || !box) return;
+          function hideResults() { box.hidden = true; box.innerHTML = ""; }
+          function goResult(r) {
+            hideResults();
+            input.value = "";
+            if (r.kind === "subject") { openSubject(r.s); return; }
+            var which = r.s.section === "bcs" ? "bcs" : "ssc";
+            currentSubject = r.s;
+            needBank(which, function () {
+              var bank = which === "bcs" ? BCS_QUESTIONS : SSC_QUESTIONS;
+              if (bank[bankIdOf(r.s)] && bank[bankIdOf(r.s)][chKeyOf(r.s, r.idx)]) openChapter(r.s, r.idx);
+              else openSubject(r.s);
+            });
+          }
+          function renderResults() {
+            var q = input.value.trim().toLowerCase().replace(/-/g, " ");
+            if (!q) { hideResults(); return; }
+            var hits = [];
+            for (var i = 0; i < SEARCH_INDEX.length && hits.length < 10; i++) {
+              if (SEARCH_INDEX[i].hay.replace(/-/g, " ").indexOf(q) !== -1) hits.push(SEARCH_INDEX[i]);
+            }
+            box.innerHTML = "";
+            if (!hits.length) {
+              box.innerHTML = '<p class="search-none">কিছু পাওয়া যায়নি — অন্য নাম লিখে দেখুন।</p>';
+            } else {
+              hits.forEach(function (r) {
+                var b = document.createElement("button");
+                b.type = "button";
+                b.className = "search-result";
+                b.setAttribute("role", "option");
+                b.innerHTML = '<span class="sr-title">' + esc(r.label) + '</span><span class="sr-sub">' + esc(r.sub) + "</span>";
+                b.addEventListener("click", function () { goResult(r); });
+                box.appendChild(b);
+              });
+            }
+            box.hidden = false;
+          }
+          input.addEventListener("input", renderResults);
+          input.addEventListener("focus", renderResults);
+          input.addEventListener("keydown", function (e) { if (e.key === "Escape") hideResults(); });
+          document.addEventListener("click", function (e) {
+            if (!box.hidden && !e.target.closest(".home-search")) hideResults();
+          });
+        })();
+
+        /* ---------- আজকের প্রশ্ন — তারিখ দিয়ে নির্ধারিত (প্রতিদিন
+           সবার জন্য একই প্রশ্ন, পরের দিন বদলে যায়)। SSC ব্যাংকের
+           সব লাইভ প্রশ্নের সমতল তালিকা থেকে তারিখের হ্যাশ দিয়ে
+           একটা বাছাই হয়; প্রশ্নের ডেটা বা টেস্ট-লজিকে ছোঁয়া নেই।
+           উত্তর প্রথমে লুকানো — "উত্তর দেখুন" চাপলে সঠিক অপশন ও
+           ব্যাখ্যা দেখা যায়। */
+        function renderQotd() {
+          var sec = el("qotd");
+          var card = el("qotd-card");
+          if (!sec || !card) return;
+          if (typeof SSC_QUESTIONS === "undefined") { sec.hidden = true; return; }
+          var pool = [];
+          function collect(s) {
+            if (!s.quiz || !s.chapters) return;
+            var bid = bankIdOf(s);
+            if (!SSC_QUESTIONS[bid]) return;
+            s.chapters.forEach(function (ch, idx) {
+              var arr = SSC_QUESTIONS[bid][chKeyOf(s, idx)];
+              if (!arr) return;
+              arr.forEach(function (q) { pool.push({ s: s, idx: idx, q: q }); });
+            });
+          }
+          SSC_COMPULSORY.forEach(collect);
+          SSC_GROUPS.forEach(function (g) { (g.subjects || []).forEach(collect); });
+          if (!pool.length) { sec.hidden = true; return; }
+          var now = new Date();
+          var dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+          var pick = pool[((dayNum * 2654435761) % 4294967296) % pool.length];
+          var q = pick.q;
+          var optsHtml = "";
+          q.o.forEach(function (opt, oi) {
+            optsHtml +=
+              '<div class="mcq-opt" data-oi="' + oi + '">' +
+              '<span class="opt-mark" aria-hidden="true">' + MARKS[oi] + "</span>" +
+              "<span>" + optHtml(opt) + "</span>" +
+              (oi === q.a ? '<span class="correct-tag" hidden>সঠিক উত্তর</span>' : "") +
+              "</div>";
+          });
+          card.innerHTML =
+            '<p class="qotd-meta">' + esc(pick.s.name) + " • অধ্যায় " + toBn(chNumOf(pick.s, pick.idx)) + ": " + esc(pick.s.chapters[pick.idx][0]) + "</p>" +
+            '<p class="mcq-q">' + esc(q.q) + "</p>" +
+            figHtml(q) +
+            '<div class="mcq-opts">' + optsHtml + "</div>" +
+            '<div class="tips" id="qotd-tips" hidden>' + tipsHtml(q.t) + "</div>" +
+            '<button class="btn btn-solid btn-sm" type="button" id="qotd-reveal">উত্তর দেখুন</button>';
+          el("qotd-reveal").addEventListener("click", function () {
+            var correct = card.querySelector('.mcq-opt[data-oi="' + q.a + '"]');
+            if (correct) {
+              correct.classList.add("correct");
+              var tag = correct.querySelector(".correct-tag");
+              if (tag) tag.hidden = false;
+            }
+            var tips = el("qotd-tips");
+            if (tips) tips.hidden = false;
+            this.hidden = true;
+          });
+        }
+        loadBank("ssc", function (ok) {
+          if (ok) renderQotd();
+          else { var sec = el("qotd"); if (sec) sec.hidden = true; }
+        }, true);
+
         /* ---------- Chapter view (অধ্যায়ভিত্তিক MCQ তালিকা) ----------
            অধ্যায়ের সারির "MCQ দেখুন" বোতামে চাপ দিলে এই ভিউ খোলে —
            ওই অধ্যায়ের সব MCQ তালিকা আকারে: প্রশ্ন, চারটি অপশন,
