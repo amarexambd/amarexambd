@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-math-ch14" />
+    <meta name="app-build" content="2026-12-04-hm-ch14" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1408,7 +1408,7 @@
           { id: "biology",   name: "জীববিজ্ঞান", quiz: true,
             chapters: [["জীবনপাঠ",280],["জীবকোষ ও টিস্যু",378],["কোষ বিভাজন",163],["জীবনীশক্তি",248],["খাদ্য, পুষ্টি এবং পরিপাক",504],["জীবে পরিবহন",346],["গ্যাসীয় বিনিময়",215],["রেচন প্রক্রিয়া",181],["দৃঢ়তা প্রদান ও চলন",160],["সমন্বয়",288],["জীবের প্রজনন",242],["জীবের বংশগতি ও জৈব অভিব্যক্তি",273],["জীবের পরিবেশ",174],["জীবপ্রযুক্তি",141]] },
           { id: "higher-math", name: "উচ্চতর গণিত", quiz: true,
-            chapters: [["সেট ও ফাংশন",297],["বীজগাণিতিক রাশি",244],["জ্যামিতি",256],["জ্যামিতিক অঙ্কন",85],["সমীকরণ",53],["অসমতা",99],["অসীম ধারা",221],["ত্রিকোণমিতি",124],["সূচকীয় ও লগারিদমীয় ফাংশন",77],["দ্বিপদী বিস্তৃতি",177],["স্থানাঙ্ক জ্যামিতি",58],["সমতলীয় ভেক্টর",118],["ঘন জ্যামিতি",149]] }
+            chapters: [["সেট ও ফাংশন",297],["বীজগাণিতিক রাশি",244],["জ্যামিতি",256],["জ্যামিতিক অঙ্কন",85],["সমীকরণ",53],["অসমতা",99],["অসীম ধারা",221],["ত্রিকোণমিতি",124],["সূচকীয় ও লগারিদমীয় ফাংশন",77],["দ্বিপদী বিস্তৃতি",177],["স্থানাঙ্ক জ্যামিতি",58],["সমতলীয় ভেক্টর",118],["ঘন জ্যামিতি",149],["সম্ভাবনা",235]] }
         ] },
         { id: "humanities", name: "মানবিক বিভাগ", subjects: [
           { id: "history",   name: "ইতিহাস ও বিশ্বসভ্যতা", quiz: true,
@@ -1628,7 +1628,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-math-ch14";
+          return v || "2026-12-04-hm-ch14";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0 };
@@ -2497,7 +2497,7 @@
               '<span class="card-top"><span class="card-icon" aria-hidden="true">' + (ICONS[s.id] || ICON_BOOK) + '</span>' +
               '<span class="badge badge-live">কুইজ চালু</span></span>' +
               "<h3>" + esc(s.name) + "</h3>" +
-              "<p>" + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(total) + ((s.id === "bangla-1" || s.id === "bangla-2") ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + ((s.id === "math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : (s.id === "agriculture") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬ ও ৭-এর" : (s.id === "civics") ? "অধ্যায় ১…১০-এর" : (s.id === "accounting") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : (s.id === "higher-math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : (s.id === "religion") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "hindu") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "economics") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : (s.id === "bgs") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩, ১৪ ও ১৫-এর" : (s.id === "history") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : (s.id === "geography") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "home-science" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর": s.id === "chemistry" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "biology" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : s.id === "ict" ? "অধ্যায় ১, ২, ৩, ৪, ৫ ও ৬-এর" : s.id === "physics" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "finance" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "bangla-1" ? "গদ্য-১, গদ্য-২, সুভা, গদ্য-৫, গদ্য-৬, গদ্য-৭, গদ্য-৮ ও গদ্য-১১-এর" : s.id === "bangla-2" ? "অধ্যায় ১, ধ্বনিতত্ত্ব, শব্দতত্ত্ব, বাক্যতত্ত্ব ও বাগর্থ-এর" : s.id === "business" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : "অধ্যায় ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর") + " কুইজ এখনই দেওয়া যাবে।</p>" +
+              "<p>" + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(total) + ((s.id === "bangla-1" || s.id === "bangla-2") ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + ((s.id === "math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : (s.id === "agriculture") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬ ও ৭-এর" : (s.id === "civics") ? "অধ্যায় ১…১০-এর" : (s.id === "accounting") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : (s.id === "higher-math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : (s.id === "religion") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "hindu") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "economics") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : (s.id === "bgs") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩, ১৪ ও ১৫-এর" : (s.id === "history") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : (s.id === "geography") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "home-science" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর": s.id === "chemistry" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "biology" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : s.id === "ict" ? "অধ্যায় ১, ২, ৩, ৪, ৫ ও ৬-এর" : s.id === "physics" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "finance" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "bangla-1" ? "গদ্য-১, গদ্য-২, সুভা, গদ্য-৫, গদ্য-৬, গদ্য-৭, গদ্য-৮ ও গদ্য-১১-এর" : s.id === "bangla-2" ? "অধ্যায় ১, ধ্বনিতত্ত্ব, শব্দতত্ত্ব, বাক্যতত্ত্ব ও বাগর্থ-এর" : s.id === "business" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : "অধ্যায় ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর") + " কুইজ এখনই দেওয়া যাবে।</p>" +
               '<span class="open-line">অধ্যায়ের তালিকা ' + ARR + "</span>";
             btn.addEventListener("click", function () { openSubject(s); });
           } else {
@@ -10138,6 +10138,67 @@ return "";
           if (kind === "hmCh13Q93ConeCylinder") return hmCh13Q93ConeCylinder();
           if (kind === "hmCh13Q95Cone") return hmCh13Q95Cone();
           if (kind === "hmCh13Q113Tent") return hmCh13Q113Tent();
+          /* HM Ch14 — সম্ভাবনা: 2 kinds */
+          function hmCh14Q90Tree(fig) {
+            return '<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg">'
+              + '<line x1="70" y1="160" x2="240" y2="70" stroke="black" stroke-width="1.5"/>'
+              + '<line x1="70" y1="160" x2="240" y2="250" stroke="black" stroke-width="1.5"/>'
+              + '<line x1="260" y1="70" x2="450" y2="30" stroke="black" stroke-width="1.5"/>'
+              + '<line x1="260" y1="70" x2="450" y2="110" stroke="black" stroke-width="1.5"/>'
+              + '<line x1="260" y1="250" x2="450" y2="210" stroke="black" stroke-width="1.5"/>'
+              + '<line x1="260" y1="250" x2="450" y2="290" stroke="black" stroke-width="1.5"/>'
+              + '<circle cx="70" cy="160" r="4" fill="black"/>'
+              + '<circle cx="250" cy="70" r="4" fill="black"/>'
+              + '<circle cx="250" cy="250" r="4" fill="black"/>'
+              + '<circle cx="450" cy="30" r="4" fill="black"/>'
+              + '<circle cx="450" cy="110" r="4" fill="black"/>'
+              + '<circle cx="450" cy="210" r="4" fill="black"/>'
+              + '<circle cx="450" cy="290" r="4" fill="black"/>'
+              + '<text x="14" y="166" font-size="16">ঢাকা</text>'
+              + '<text x="140" y="102" font-size="15">3/7</text>'
+              + '<text x="140" y="222" font-size="15">4/7</text>'
+              + '<text x="268" y="76" font-size="15">কুমিল্লা পাসে।</text>'
+              + '<text x="268" y="256" font-size="15">কুমিল্লা পাসে নয়।</text>'
+              + '<text x="348" y="42" font-size="15">4/9</text>'
+              + '<text x="348" y="100" font-size="15">5/9</text>'
+              + '<text x="348" y="222" font-size="15">4/9</text>'
+              + '<text x="348" y="280" font-size="15">5/9</text>'
+              + '<text x="466" y="36" font-size="15">সিলেটে ট্রেনে নয়।</text>'
+              + '<text x="466" y="116" font-size="15">সিলেটে ট্রেনে।</text>'
+              + '<text x="466" y="216" font-size="15">সিলেটে ট্রেনে নয়।</text>'
+              + '<text x="466" y="296" font-size="15">সিলেটে ট্রেনে।</text>'
+              + '</svg>';
+          }
+
+          function hmCh14Q191Basket(fig) {
+            return '<svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">'
+              + '<circle cx="120" cy="105" r="20" fill="#f2c230" stroke="black" stroke-width="1"/>'
+              + '<circle cx="165" cy="98" r="20" fill="#d33" stroke="black" stroke-width="1"/>'
+              + '<circle cx="210" cy="105" r="20" fill="#f5820d" stroke="black" stroke-width="1"/>'
+              + '<circle cx="255" cy="98" r="20" fill="#f2c230" stroke="black" stroke-width="1"/>'
+              + '<circle cx="300" cy="105" r="20" fill="#d33" stroke="black" stroke-width="1"/>'
+              + '<circle cx="140" cy="150" r="20" fill="#f5820d" stroke="black" stroke-width="1"/>'
+              + '<circle cx="185" cy="143" r="20" fill="#f2c230" stroke="black" stroke-width="1"/>'
+              + '<circle cx="230" cy="150" r="20" fill="#d33" stroke="black" stroke-width="1"/>'
+              + '<circle cx="275" cy="143" r="20" fill="#f5820d" stroke="black" stroke-width="1"/>'
+              + '<circle cx="165" cy="190" r="20" fill="#d33" stroke="black" stroke-width="1"/>'
+              + '<circle cx="210" cy="185" r="20" fill="#f5820d" stroke="black" stroke-width="1"/>'
+              + '<circle cx="255" cy="190" r="20" fill="#f2c230" stroke="black" stroke-width="1"/>'
+              + '<path d="M 90 130 L 330 130 L 300 250 L 120 250 Z" fill="none" stroke="black" stroke-width="2"/>'
+              + '<line x1="90" y1="130" x2="330" y2="130" stroke="black" stroke-width="2"/>'
+              + '<line x1="105" y1="170" x2="315" y2="170" stroke="black" stroke-width="1"/>'
+              + '<line x1="112" y1="210" x2="308" y2="210" stroke="black" stroke-width="1"/>'
+              + '<circle cx="120" cy="285" r="9" fill="#f2c230" stroke="black" stroke-width="1"/>'
+              + '<text x="138" y="291" font-size="16">আম 18টি</text>'
+              + '<circle cx="120" cy="315" r="9" fill="#d33" stroke="black" stroke-width="1"/>'
+              + '<text x="138" y="321" font-size="16">আপেল 24টি</text>'
+              + '<circle cx="120" cy="345" r="9" fill="#f5820d" stroke="black" stroke-width="1"/>'
+              + '<text x="138" y="351" font-size="16">কমলা 15টি</text>'
+              + '</svg>';
+          }
+
+          if (kind === "hmCh14Q90Tree") return hmCh14Q90Tree();
+          if (kind === "hmCh14Q191Basket") return hmCh14Q191Basket();
 return "";
         }
 
