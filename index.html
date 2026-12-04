@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-hs-ch10" />
+    <meta name="app-build" content="2026-12-04-hm-ch12" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1408,7 +1408,7 @@
           { id: "biology",   name: "জীববিজ্ঞান", quiz: true,
             chapters: [["জীবনপাঠ",280],["জীবকোষ ও টিস্যু",378],["কোষ বিভাজন",163],["জীবনীশক্তি",248],["খাদ্য, পুষ্টি এবং পরিপাক",504],["জীবে পরিবহন",346],["গ্যাসীয় বিনিময়",215],["রেচন প্রক্রিয়া",181],["দৃঢ়তা প্রদান ও চলন",160],["সমন্বয়",288],["জীবের প্রজনন",242],["জীবের বংশগতি ও জৈব অভিব্যক্তি",273],["জীবের পরিবেশ",174],["জীবপ্রযুক্তি",141]] },
           { id: "higher-math", name: "উচ্চতর গণিত", quiz: true,
-            chapters: [["সেট ও ফাংশন",297],["বীজগাণিতিক রাশি",244],["জ্যামিতি",256],["জ্যামিতিক অঙ্কন",85],["সমীকরণ",53],["অসমতা",99],["অসীম ধারা",221],["ত্রিকোণমিতি",124],["সূচকীয় ও লগারিদমীয় ফাংশন",77],["দ্বিপদী বিস্তৃতি",177],["স্থানাঙ্ক জ্যামিতি",58]] }
+            chapters: [["সেট ও ফাংশন",297],["বীজগাণিতিক রাশি",244],["জ্যামিতি",256],["জ্যামিতিক অঙ্কন",85],["সমীকরণ",53],["অসমতা",99],["অসীম ধারা",221],["ত্রিকোণমিতি",124],["সূচকীয় ও লগারিদমীয় ফাংশন",77],["দ্বিপদী বিস্তৃতি",177],["স্থানাঙ্ক জ্যামিতি",58],["সমতলীয় ভেক্টর",118]] }
         ] },
         { id: "humanities", name: "মানবিক বিভাগ", subjects: [
           { id: "history",   name: "ইতিহাস ও বিশ্বসভ্যতা", quiz: true,
@@ -1628,7 +1628,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-hs-ch10";
+          return v || "2026-12-04-hm-ch12";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0 };
@@ -2497,7 +2497,7 @@
               '<span class="card-top"><span class="card-icon" aria-hidden="true">' + (ICONS[s.id] || ICON_BOOK) + '</span>' +
               '<span class="badge badge-live">কুইজ চালু</span></span>' +
               "<h3>" + esc(s.name) + "</h3>" +
-              "<p>" + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(total) + ((s.id === "bangla-1" || s.id === "bangla-2") ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + ((s.id === "math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : (s.id === "agriculture") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬ ও ৭-এর" : (s.id === "civics") ? "অধ্যায় ১…১০-এর" : (s.id === "accounting") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : (s.id === "higher-math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০ ও ১১-এর" : (s.id === "religion") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "hindu") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "economics") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : (s.id === "bgs") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩, ১৪ ও ১৫-এর" : (s.id === "history") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : (s.id === "geography") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "home-science" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর": s.id === "chemistry" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "biology" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : s.id === "ict" ? "অধ্যায় ১, ২, ৩, ৪, ৫ ও ৬-এর" : s.id === "physics" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "finance" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "bangla-1" ? "গদ্য-১, গদ্য-২, সুভা, গদ্য-৫, গদ্য-৬, গদ্য-৭, গদ্য-৮ ও গদ্য-১১-এর" : s.id === "bangla-2" ? "অধ্যায় ১, ধ্বনিতত্ত্ব, শব্দতত্ত্ব, বাক্যতত্ত্ব ও বাগর্থ-এর" : s.id === "business" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : "অধ্যায় ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর") + " কুইজ এখনই দেওয়া যাবে।</p>" +
+              "<p>" + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(total) + ((s.id === "bangla-1" || s.id === "bangla-2") ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + ((s.id === "math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : (s.id === "agriculture") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬ ও ৭-এর" : (s.id === "civics") ? "অধ্যায় ১…১০-এর" : (s.id === "accounting") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : (s.id === "higher-math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : (s.id === "religion") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "hindu") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "economics") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : (s.id === "bgs") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩, ১৪ ও ১৫-এর" : (s.id === "history") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : (s.id === "geography") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "home-science" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর": s.id === "chemistry" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "biology" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : s.id === "ict" ? "অধ্যায় ১, ২, ৩, ৪, ৫ ও ৬-এর" : s.id === "physics" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "finance" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "bangla-1" ? "গদ্য-১, গদ্য-২, সুভা, গদ্য-৫, গদ্য-৬, গদ্য-৭, গদ্য-৮ ও গদ্য-১১-এর" : s.id === "bangla-2" ? "অধ্যায় ১, ধ্বনিতত্ত্ব, শব্দতত্ত্ব, বাক্যতত্ত্ব ও বাগর্থ-এর" : s.id === "business" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : "অধ্যায় ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর") + " কুইজ এখনই দেওয়া যাবে।</p>" +
               '<span class="open-line">অধ্যায়ের তালিকা ' + ARR + "</span>";
             btn.addEventListener("click", function () { openSubject(s); });
           } else {
@@ -9519,6 +9519,123 @@ return "";
               + '<text x="308" y="80" font-size="13">(x₂, y₂)</text>'
               + '</svg>';
           }
+          /* HM Ch12 — সমতলীয় ভেক্টর: 5 kinds */
+          // Q14: straight line, A (left), B (middle), C (right); A→B labelled 2a,
+          // B→C labelled b; arrows point A→B→C.
+          function hmCh12Q14Line(fig) {
+            return '<svg viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">'
+              + '<line x1="30" y1="60" x2="370" y2="60" stroke="black" stroke-width="1.5"/>'
+              + '<polygon points="370,60 358,55 358,65" fill="black"/>'
+              + '<circle cx="60" cy="60" r="3.5" fill="black"/>'
+              + '<circle cx="200" cy="60" r="3.5" fill="black"/>'
+              + '<circle cx="340" cy="60" r="3.5" fill="black"/>'
+              + '<text x="52" y="88" font-size="16">A</text>'
+              + '<text x="196" y="88" font-size="16">B</text>'
+              + '<text x="336" y="88" font-size="16">C</text>'
+              + '<text x="118" y="44" font-size="16">2a</text>'
+              + '<text x="258" y="44" font-size="16">b</text>'
+              + '</svg>';
+          }
+
+          // Q22: two horizontal arrows, BOTH pointing right; top labelled →P,
+          // bottom labelled →Q (= −→P).
+          function hmCh12Q22Arrows(fig) {
+            return '<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg">'
+              + '<line x1="60" y1="50" x2="300" y2="50" stroke="black" stroke-width="2"/>'
+              + '<polygon points="300,50 284,44 284,56" fill="black"/>'
+              + '<line x1="60" y1="110" x2="300" y2="110" stroke="black" stroke-width="2"/>'
+              + '<polygon points="300,110 284,104 284,116" fill="black"/>'
+              + '<text x="310" y="56" font-size="17">→P</text>'
+              + '<text x="310" y="116" font-size="17">→Q (= −→P)</text>'
+              + '</svg>';
+          }
+
+          // Q86–Q87 stimulus: trapezium ABCD, A top left, D top right, C bottom
+          // right, B bottom left; P a dot on AB (left side), Q a dot on DC (right
+          // side); position vectors a (above near A), d (above near D), b (below
+          // near B), c (below near C).
+          function hmCh12Q86Trapezium(fig) {
+            return '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">'
+              // trapezium ABCD
+              + '<line x1="120" y1="80" x2="280" y2="80" stroke="black" stroke-width="1.5"/>'
+              + '<line x1="280" y1="80" x2="330" y2="220" stroke="black" stroke-width="1.5"/>'
+              + '<line x1="330" y1="220" x2="70" y2="220" stroke="black" stroke-width="1.5"/>'
+              + '<line x1="70" y1="220" x2="120" y2="80" stroke="black" stroke-width="1.5"/>'
+              // midpoints P (on AB) and Q (on DC)
+              + '<circle cx="95" cy="150" r="4" fill="black"/>'
+              + '<circle cx="305" cy="150" r="4" fill="black"/>'
+              + '<text x="76" y="146" font-size="15">P</text>'
+              + '<text x="314" y="146" font-size="15">Q</text>'
+              // vertices
+              + '<text x="104" y="70" font-size="16">A</text>'
+              + '<text x="284" y="70" font-size="16">D</text>'
+              + '<text x="334" y="234" font-size="16">C</text>'
+              + '<text x="54" y="234" font-size="16">B</text>'
+              // position-vector labels
+              + '<text x="104" y="44" font-size="16">a</text>'
+              + '<text x="284" y="44" font-size="16">d</text>'
+              + '<text x="54" y="256" font-size="16">b</text>'
+              + '<text x="334" y="256" font-size="16">c</text>'
+              + '</svg>';
+          }
+
+          // Q90–Q91 stimulus: triangle OAC, O bottom left, A bottom right, C top;
+          // B on OC; →OA = a, →OB = b, →OC = c.
+          function hmCh12Q90Triangle(fig) {
+            return '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">'
+              // triangle OAC
+              + '<line x1="80" y1="250" x2="320" y2="250" stroke="black" stroke-width="1.5"/>'
+              + '<line x1="320" y1="250" x2="200" y2="50" stroke="black" stroke-width="1.5"/>'
+              + '<line x1="200" y1="50" x2="80" y2="250" stroke="black" stroke-width="1.5"/>'
+              // point B on OC (midway)
+              + '<circle cx="140" cy="150" r="4" fill="black"/>'
+              + '<text x="120" y="146" font-size="15">B</text>'
+              // vertices
+              + '<circle cx="80" cy="250" r="3.5" fill="black"/>'
+              + '<circle cx="320" cy="250" r="3.5" fill="black"/>'
+              + '<circle cx="200" cy="50" r="3.5" fill="black"/>'
+              + '<text x="64" y="272" font-size="16">O</text>'
+              + '<text x="326" y="272" font-size="16">A</text>'
+              + '<text x="206" y="44" font-size="16">C</text>'
+              // vector labels along the sides
+              + '<text x="180" y="272" font-size="16">→OA = a</text>'
+              + '<text x="96" y="196" font-size="16">→OB = b</text>'
+              + '<text x="206" y="160" font-size="16">→OC = c</text>'
+              + '</svg>';
+          }
+
+          // Q94–Q95 stimulus: triangle OPQ, O bottom left, P bottom right, Q top;
+          // →OP = p, →OQ = q, →OR = r, R on PQ.
+          function hmCh12Q94Triangle(fig) {
+            return '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">'
+              // triangle OPQ
+              + '<line x1="80" y1="250" x2="320" y2="250" stroke="black" stroke-width="1.5"/>'
+              + '<line x1="320" y1="250" x2="200" y2="50" stroke="black" stroke-width="1.5"/>'
+              + '<line x1="200" y1="50" x2="80" y2="250" stroke="black" stroke-width="1.5"/>'
+              // point R on PQ (midway)
+              + '<circle cx="260" cy="150" r="4" fill="black"/>'
+              + '<text x="268" y="146" font-size="15">R</text>'
+              // segment OR
+              + '<line x1="80" y1="250" x2="260" y2="150" stroke="black" stroke-width="1.2" stroke-dasharray="5,3"/>'
+              // vertices
+              + '<circle cx="80" cy="250" r="3.5" fill="black"/>'
+              + '<circle cx="320" cy="250" r="3.5" fill="black"/>'
+              + '<circle cx="200" cy="50" r="3.5" fill="black"/>'
+              + '<text x="64" y="272" font-size="16">O</text>'
+              + '<text x="326" y="272" font-size="16">P</text>'
+              + '<text x="206" y="44" font-size="16">Q</text>'
+              // vector labels
+              + '<text x="180" y="272" font-size="16">→OP = p</text>'
+              + '<text x="96" y="196" font-size="16">→OQ = q</text>'
+              + '<text x="150" y="186" font-size="16">→OR = r</text>'
+              + '</svg>';
+          }
+
+          if (kind === "hmCh12Q14Line") return hmCh12Q14Line();
+          if (kind === "hmCh12Q22Arrows") return hmCh12Q22Arrows();
+          if (kind === "hmCh12Q86Trapezium") return hmCh12Q86Trapezium();
+          if (kind === "hmCh12Q90Triangle") return hmCh12Q90Triangle();
+          if (kind === "hmCh12Q94Triangle") return hmCh12Q94Triangle();
 return "";
         }
 
