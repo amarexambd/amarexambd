@@ -4,8 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-chem-ch7" />
+    <meta name="app-build" content="2026-12-04-features" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-QXWLX5MG7M');
+    </script>
     <meta name="description" content="Amar Exam BD — আমার এক্সাম বিডি। SSC, HSC, ভর্তি পরীক্ষা, BCS ও সরকারি চাকরির পরীক্ষার জন্য MCQ মক টেস্ট, বিগত বছরের প্রশ্ন ও PDF।" />
     <link rel="icon" href="data:," />
     <title>Amar Exam BD — আমার এক্সাম বিডি</title>
@@ -721,6 +728,13 @@
       }
       @media (prefers-color-scheme: dark) { .result-card .r-score { color: var(--green); } }
       .result-card .r-pct { font-size: 1.05rem; font-weight: 700; }
+      .result-card .r-pass { display: inline-block; margin-top: 10px; padding: 4px 18px; border-radius: 999px; font-size: 1.25rem; font-weight: 800; }
+      .result-card .r-pass.pass { background: #e6f4ea; color: #137333; }
+      .result-card .r-pass.fail { background: #fce8e6; color: #a50e0e; }
+      @media (prefers-color-scheme: dark) {
+        .result-card .r-pass.pass { background: #1e4620; color: #81c995; }
+        .result-card .r-pass.fail { background: #5c1a1a; color: #f28b82; }
+      }
       .r-counts {
         display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px;
       }
@@ -788,6 +802,82 @@
       }
       .bank-box p { margin: 0; font-weight: 600; }
       .bank-box .btn { margin-top: 12px; }
+
+      /* ---------- MCQ ধরন-ফিল্টার (অধ্যায়ের MCQ তালিকা) ---------- */
+      .mcq-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .mcq-filter:empty { display: none; }
+      .mcq-filter-btn {
+        font: inherit; font-size: .9rem; font-weight: 600; line-height: 1.5;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-2);
+        border-radius: 999px; padding: 6px 14px; cursor: pointer;
+      }
+      .mcq-filter-btn:hover, .mcq-filter-btn:focus-visible { border-color: var(--green); color: var(--green-deep); }
+      @media (prefers-color-scheme: dark) { .mcq-filter-btn:hover, .mcq-filter-btn:focus-visible { color: var(--green); } }
+      .mcq-filter-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+      .mcq-filter-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
+      .mcq-filter-btn.active:hover, .mcq-filter-btn.active:focus-visible { color: #fff; }
+
+      /* ---------- SSC পরিসংখ্যান সারি ---------- */
+      .ssc-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      .ssc-stats .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 12px 16px;
+        display: flex; flex-direction: column; gap: 2px; min-width: 108px;
+      }
+      .ssc-stats .stat-num { font-size: 1.32rem; font-weight: 800; color: var(--green-deep); line-height: 1.3; }
+      @media (prefers-color-scheme: dark) { .ssc-stats .stat-num { color: var(--green); } }
+      .ssc-stats .stat-label { font-size: .86rem; font-weight: 600; color: var(--ink-2); }
+
+      /* ---------- ভুলের খাতা ---------- */
+      .mk-badge {
+        background: var(--red); color: #fff; border-radius: 999px;
+        padding: 0 8px; font-size: .78rem; font-weight: 700; margin-left: 5px;
+      }
+      .mk-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 16px; }
+      .mk-stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 14px; font-weight: 600; font-size: .92rem;
+      }
+      .mk-list { display: flex; flex-direction: column; gap: 12px; }
+      .mk-item {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); padding: 16px 18px;
+      }
+      .mk-q { margin: 0 0 8px; font-weight: 600; line-height: 1.7; }
+      .mk-meta { margin: 0 0 4px; color: var(--ink-2); font-size: .88rem; line-height: 1.6; }
+      .mk-remove {
+        font: inherit; font-size: .85rem; font-weight: 600; margin-top: 8px;
+        background: transparent; color: var(--red); border: 1.5px solid var(--red-soft);
+        border-radius: 999px; padding: 4px 12px; cursor: pointer;
+      }
+      .mk-remove:hover, .mk-remove:focus-visible { background: var(--red-soft); }
+      .mk-none, .mk-empty { color: var(--ink-2); line-height: 1.7; }
+      .btn:disabled { opacity: .55; cursor: default; box-shadow: none; }
+
+      /* ---------- ভুলের খাতার কুইজে রেটিং বোতাম ---------- */
+      .rate-row {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+        margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px;
+      }
+      .rate-label { font-size: .9rem; font-weight: 600; color: var(--ink-2); }
+      .rate-btn {
+        font: inherit; font-size: .88rem; font-weight: 600; line-height: 1.5;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 5px 13px; cursor: pointer;
+      }
+      .rate-btn:hover, .rate-btn:focus-visible { border-color: var(--green); }
+      .rate-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+      .rate-btn.chosen { background: var(--green); border-color: var(--green); color: #fff; opacity: 1; }
+      .rate-btn:disabled { opacity: .5; cursor: default; }
+
+      /* ---------- রেজাল্টে ভুলের খাতার নোট ---------- */
+      .r-mistake-note {
+        margin-top: 16px; background: var(--green-soft); border-radius: 14px;
+        padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px;
+        align-items: center; justify-content: space-between;
+      }
+      .r-mistake-note[hidden] { display: none; }
+      .r-mistake-note p { margin: 0; font-weight: 600; line-height: 1.6; }
     </style>
   </head>
   <body>
@@ -820,6 +910,7 @@
           <button type="button" data-goto="view-bcs">BCS প্রিলিমিনারি</button>
           <button type="button" data-goto-note="note-govt">সরকারি চাকরি</button>
           <button type="button" data-goto-note="note-daily">প্রতিদিনের কুইজ</button>
+          <button type="button" id="hero-mistakes">ভুলের খাতা<span class="mk-badge" id="mk-badge" hidden>০</span></button>
         </div>
         <div class="home-search">
           <div class="hs-field">
@@ -1011,7 +1102,7 @@
         </button>
         <div class="sec-head" style="margin-top:22px">
           <h2>SSC — এসএসসি</h2>
-          <p>মোট ২২টি বিষয় — প্রথমে সবার জন্য আবশ্যিক বিষয়, তারপর বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা বিভাগ আর ঐচ্ছিক বিষয়। <span id="ssc-view-list">বাংলা, গণিত, বাংলাদেশ ও বিশ্বপরিচয়, তথ্য ও যোগাযোগ প্রযুক্তি, ধর্ম ও নৈতিক শিক্ষা, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, উচ্চতর গণিত, ইতিহাস ও বিশ্বসভ্যতা, ভূগোল ও পরিবেশ, অর্থনীতি, পৌরনীতি ও নাগরিকতা, হিসাববিজ্ঞান, ব্যবসায় উদ্যোগ, ফিন্যান্স ও ব্যাংকিং, কৃষিশিক্ষা ও গার্হস্থ্য বিজ্ঞান</span> — এই <span id="ssc-view-count">১৮টি</span> বিষয়ে অধ্যায়ভিত্তিক বোর্ড প্রশ্নের কুইজ চালু আছে (<span id="ssc-view-total-count">১৮</span> বিষয়ে মোট <span id="ssc-view-total">১৭,৮৩৫</span>টি প্রশ্ন)। বাকি বিষয়গুলো ধাপে ধাপে আসছে।</p>
+          <div class="ssc-stats" id="ssc-stats" role="status" aria-label="SSC প্রশ্নব্যাংকের পরিসংখ্যান"><div class="stat"><span class="stat-num" id="st-subjects">…</span><span class="stat-label">টি বিষয়ে কুইজ চালু</span></div><div class="stat"><span class="stat-num" id="st-board">…</span><span class="stat-label">বোর্ড প্রশ্ন</span></div><div class="stat"><span class="stat-num" id="st-school">…</span><span class="stat-label">স্কুলের প্রশ্ন</span></div><div class="stat"><span class="stat-num" id="st-general">…</span><span class="stat-label">সাধারণ প্রশ্ন</span></div><div class="stat"><span class="stat-num" id="st-total">…</span><span class="stat-label">মোট প্রশ্ন</span></div></div>
         </div>
         <div class="sec-head" style="margin-top:26px">
           <h2 style="font-size:1.12rem">আবশ্যিক বিষয় (সবার জন্য)</h2>
@@ -1125,12 +1216,41 @@
           <p id="chapter-count"></p>
         </div>
         <div id="chapter-extra"></div>
+        <div class="mcq-filter" id="mcq-filter" role="group" aria-label="প্রশ্নের ধরন অনুযায়ী ছাঁকুন"></div>
         <div class="mcq-search">
           <input type="search" id="mcq-search" placeholder="প্রশ্ন বা অপশন খুঁজুন…" aria-label="এই অধ্যায়ের প্রশ্ন খুঁজুন" autocomplete="off" />
           <p class="mcq-found" id="mcq-found" role="status" hidden></p>
         </div>
         <div class="mcq-list" id="mcq-list"></div>
         <p class="mcq-empty" id="mcq-empty" hidden>কোনো প্রশ্ন পাওয়া যায়নি — অন্য কিছু লিখে খুঁজে দেখুন।</p>
+      </main>
+    </div>
+
+    <!-- ================= MISTAKE NOTEBOOK VIEW (ভুলের খাতা) ================= -->
+    <div id="view-mistakes" class="view" hidden>
+      <main class="wrap-main">
+        <button class="back-btn" type="button" data-back="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          হোমপেজে ফিরুন
+        </button>
+        <div class="sec-head" style="margin-top:22px">
+          <h2>ভুলের খাতা</h2>
+          <p>টেস্টে যেসব প্রশ্নে ভুল করেছেন বা উত্তর দেননি, সেগুলো এখানে নিজে নিজে জমা হয়। নির্ধারিত দিনে আবার কুইজ দিয়ে অনুশীলন করুন — প্রশ্নটা সহজ মনে হলে তা খাতা থেকে বাদ হয়ে যাবে, বাকিগুলো পরে আবার আসবে।</p>
+        </div>
+        <div class="mk-stats">
+          <span class="mk-stat">মোট প্রশ্ন: <strong id="mk-total">০</strong>টি</span>
+          <span class="mk-stat">আজকে পড়ার মতো: <strong id="mk-due-count">০</strong>টি</span>
+        </div>
+        <button class="btn btn-solid" type="button" id="mk-quiz-btn">কুইজ দিন</button>
+        <p class="mk-empty" id="mk-empty" hidden>ভুলের খাতা এখনো খালি — কোনো টেস্টে ভুল বা উত্তর-না-দেওয়া প্রশ্ন থাকলে সেগুলো এখানে জমা হবে।</p>
+        <div class="sec-head" style="margin-top:30px">
+          <h2 style="font-size:1.12rem">আজকে পড়ার মতো</h2>
+        </div>
+        <div class="mk-list" id="mk-due-list"></div>
+        <div class="sec-head" style="margin-top:30px">
+          <h2 style="font-size:1.12rem">পরে</h2>
+        </div>
+        <div class="mk-list" id="mk-later-list"></div>
       </main>
     </div>
 
@@ -1173,11 +1293,16 @@
             <div class="r-label" id="r-label">আপনার স্কোর</div>
             <div class="r-score" id="r-score"></div>
             <div class="r-pct" id="r-pct"></div>
+            <div class="r-pass" id="r-pass" hidden></div>
             <div class="r-counts">
               <span id="r-correct"></span>
               <span id="r-wrong"></span>
               <span id="r-skipped"></span>
             </div>
+          </div>
+          <div class="r-mistake-note" id="r-mistake-note" hidden>
+            <p id="r-mistake-text"></p>
+            <button class="btn btn-ghost" type="button" id="btn-open-mistakes">ভুলের খাতা খুলুন</button>
           </div>
           <div class="review" id="review-list"></div>
           <div class="quiz-nav">
@@ -1431,9 +1556,10 @@
         }
 
         /* ---------- View switching ---------- */
-        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-bcs", "view-subject", "view-chapter", "view-quiz", "view-admin"];
+        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-bcs", "view-subject", "view-chapter", "view-quiz", "view-mistakes", "view-admin"];
         function showView(id) {
           VIEWS.forEach(function (v) { el(v).hidden = v !== id; });
+          if (id === "view-ssc") computeSscStats();
           window.scrollTo(0, 0);
         }
 
@@ -1502,7 +1628,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-chem-ch7";
+          return v || "2026-12-04-features";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0 };
@@ -1539,6 +1665,7 @@
             bankWaiters[which] = [];
             ws.forEach(function (w) { w(true); });
             if (which === "bcs") buildBcsDesc();
+            if (which === "ssc") computeSscStats();
           };
           sc.onerror = function () {
             bankState[which] = 0;
@@ -2289,6 +2416,45 @@
           var c5 = el("ssc-view-total");
           if (c5) c5.textContent = toBn(String(total).replace(/\B(?=(\d{3})+(?!\d))/g, ","));
         })();
+        /* ---------- SSC পরিসংখ্যান সারি (বোর্ড/স্কুল/সাধারণ) ----------
+           #view-ssc-র পরিসংখ্যান সারির সংখ্যাগুলো প্রশ্নব্যাংক লোড
+           হওয়ার পর আসল ডেটা থেকে qGroupOf() দিয়ে গোনা হয় — কোথাও
+           হার্ডকোড করা নয়। ব্যাংক লোড না হলে "…" থেকে যায়। */
+        var sscStatsCache = null;
+        function fmtCountBn(n) {
+          return toBn(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+        }
+        function computeSscStats() {
+          var subEl = el("st-subjects");
+          if (!subEl) return;
+          if (typeof SSC_COMPULSORY !== "undefined" && typeof SSC_GROUPS !== "undefined") {
+            var live = [];
+            SSC_COMPULSORY.forEach(function (s) { if (s.quiz) live.push(s); });
+            SSC_GROUPS.forEach(function (g) {
+              (g.subjects || []).forEach(function (s) { if (s.quiz) live.push(s); });
+            });
+            if (live.length) subEl.textContent = toBn(live.length);
+          }
+          if (typeof SSC_QUESTIONS === "undefined") return;
+          if (!sscStatsCache) {
+            var c = { board: 0, school: 0, general: 0, total: 0 };
+            Object.keys(SSC_QUESTIONS).forEach(function (sid) {
+              var byCh = SSC_QUESTIONS[sid] || {};
+              Object.keys(byCh).forEach(function (ck) {
+                (byCh[ck] || []).forEach(function (q) {
+                  c[qGroupOf(q)] += 1;
+                  c.total += 1;
+                });
+              });
+            });
+            sscStatsCache = c;
+          }
+          el("st-board").textContent = fmtCountBn(sscStatsCache.board);
+          el("st-school").textContent = fmtCountBn(sscStatsCache.school);
+          el("st-general").textContent = fmtCountBn(sscStatsCache.general);
+          el("st-total").textContent = fmtCountBn(sscStatsCache.total);
+        }
+
 
         /* ---------- SSC subject cards ---------- */
         var ICON_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
@@ -2674,6 +2840,8 @@
            সঠিক উত্তর হাইলাইট করা, নিচে Tips ব্যাখ্যা, আর তালিকার
            উপরে লাইভ সার্চ। */
         var currentChapter = null;
+        var chapterQs = null;
+        var mcqFilter = "all";
 
         function openChapter(s, idx) {
           if (!bankReady(s.section === "bcs" ? "bcs" : "ssc")) { needBank(s.section === "bcs" ? "bcs" : "ssc", function () { openChapter(s, idx); }); return; }
@@ -2685,6 +2853,9 @@
           var input = el("mcq-search");
           input.value = "";
           el("mcq-found").hidden = true;
+          chapterQs = qs;
+          mcqFilter = "all";
+          buildMcqFilter(qs);
           renderMcqList(qs);
           showView("view-chapter");
         }
@@ -20750,6 +20921,48 @@ function drawMathCh10(kind) {
           return out;
         }
 
+        /* প্রশ্নের গোত্র: স্টেমের শেষের বন্ধনীর লেবেল দেখে ঠিক হয় —
+           লেবেলে "বো." বা "বোর্ড" থাকলে বোর্ড প্রশ্ন, অন্য কোনো
+           বন্ধনী-লেবেল থাকলে স্কুলের প্রশ্ন, লেবেল না থাকলে সাধারণ
+           প্রশ্ন (মডেল টেস্টের প্রশ্নও সাধারণের মধ্যেই পড়ে)। এই একই
+           ফাংশন SSC ভিউয়ের পরিসংখ্যান গুনতেও ব্যবহৃত হয়। */
+        function qGroupOf(q) {
+          var m = /\[([^\]]*)\]\s*$/.exec(q && q.q ? q.q : "");
+          if (!m) return "general";
+          if (m[1].indexOf("বো.") !== -1 || m[1].indexOf("বোর্ড") !== -1) return "board";
+          return "school";
+        }
+
+        /* অধ্যায়ের MCQ তালিকার ধরন-ফিল্টার: যেই গোত্রে এই অধ্যায়ে
+           কোনো প্রশ্ন নেই, সেই অপশনটা দেখানোই হয় না। ফিল্টার বদলালে
+           তালিকা নতুন করে সাজিয়ে বর্তমান সার্চটাও আবার চালানো হয়। */
+        function buildMcqFilter(qs) {
+          var counts = { all: qs.length, board: 0, school: 0, general: 0 };
+          qs.forEach(function (q) { counts[qGroupOf(q)] += 1; });
+          var box = el("mcq-filter");
+          box.innerHTML = "";
+          [["all", "সবগুলো"], ["board", "বোর্ড প্রশ্ন"], ["school", "স্কুলের প্রশ্ন"], ["general", "সাধারণ প্রশ্ন"]].forEach(function (d) {
+            if (d[0] !== "all" && !counts[d[0]]) return;
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "mcq-filter-btn" + (mcqFilter === d[0] ? " active" : "");
+            b.setAttribute("data-filter", d[0]);
+            b.textContent = d[1] + " (" + toBn(counts[d[0]]) + "টি)";
+            b.addEventListener("click", function () { setMcqFilter(d[0]); });
+            box.appendChild(b);
+          });
+        }
+
+        function setMcqFilter(g) {
+          if (!chapterQs) return;
+          mcqFilter = g;
+          el("mcq-filter").querySelectorAll(".mcq-filter-btn").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-filter") === g);
+          });
+          renderMcqList(g === "all" ? chapterQs : chapterQs.filter(function (q) { return qGroupOf(q) === g; }));
+          applyMcqSearch();
+        }
+
         function renderMcqList(qs) {
           var list = el("mcq-list");
           list.innerHTML = "";
@@ -20783,7 +20996,7 @@ function drawMathCh10(kind) {
           el("mcq-empty").hidden = true;
         }
 
-        el("mcq-search").addEventListener("input", function () {
+        function applyMcqSearch() {
           var query = el("mcq-search").value.trim().toLowerCase();
           var found = 0;
           el("mcq-list").querySelectorAll(".mcq-item").forEach(function (item) {
@@ -20799,7 +21012,8 @@ function drawMathCh10(kind) {
             f.hidden = true;
           }
           el("mcq-empty").hidden = found !== 0;
-        });
+        }
+        el("mcq-search").addEventListener("input", applyMcqSearch);
 
         el("chapter-back").addEventListener("click", function () {
           if (currentSubject) openSubject(currentSubject);
@@ -20818,20 +21032,25 @@ function drawMathCh10(kind) {
            SSC-তে পূর্ণমান ৩০ ও পূর্ণমান ৫০; BCS-তে পূর্ণমান ৩০, ৫০
            ও ১০০। বাছাই করা সংখ্যার চেয়ে অধ্যায়ে প্রশ্ন কম থাকলে
            যতগুলো আছে ততগুলো দিয়েই টেস্ট হবে।
-           সময়: SSC-তে প্রতি প্রশ্নে ১ মিনিট (৩০টি → ৩০ মিনিট,
-           ৫০টি → ৫০ মিনিট)। BCS-তে সময় SSC-র ৬০% — প্রতি প্রশ্নে
-           ০.৬ মিনিট (৩০টি → ১৮ মিনিট, ৫০টি → ৩০ মিনিট, ১০০টি →
-           ৬০ মিনিট)।
+           সময়: SSC-তে গণিত, উচ্চতর গণিত, পদার্থবিজ্ঞান ও রসায়নে
+           প্রতি প্রশ্নে ১ মিনিট (৩০টি → ৩০ মিনিট, ৫০টি → ৫০ মিনিট);
+           অন্য সব SSC বিষয়ে ৩০ নম্বরের টেস্টে ২৫ মিনিট, ৫০ নম্বরের
+           টেস্টে ৪০ মিনিট (অধ্যায়ে প্রশ্ন কম থাকলে আনুপাতিকভাবে
+           কম)। BCS-তে প্রতি প্রশ্নে ০.৬ মিনিট (৩০টি → ১৮ মিনিট,
+           ৫০টি → ৩০ মিনিট, ১০০টি → ৬০ মিনিট) — অপরিবর্তিত।
            প্রতিটি বিষয়ের অধ্যায়-তালিকার একদম শেষে ১০০টি প্রশ্নের
            চূড়ান্ত পরীক্ষা থাকে — সব অধ্যায়/টপিক থেকে প্রশ্ন আসে,
            যে অধ্যায়ে প্রশ্ন বেশি সেখান থেকে তুলনামূলক বেশি, তবে
            প্রতিটি অধ্যায় থেকে অন্তত ১টি করে (আনুপাতিক বণ্টন)।
-           সময়: SSC-তে গণিত ও পদার্থবিজ্ঞান ১০০ মিনিট, বাকি সব বিষয় ৬০ মিনিট; BCS ৬০ মিনিট।
+           সময়: SSC-তে গণিত ও পদার্থবিজ্ঞান ১০০ মিনিট, রসায়ন ও
+           উচ্চতর গণিত ৬০ মিনিট, বাকি সব বিষয় ৭০ মিনিট; BCS ৬০ মিনিট।
            প্রতিবার পরীক্ষা শুরু হলেই প্রশ্নের ক্রম ও অপশনের ক্রম
            নতুন করে উল্টাপাল্টা (shuffle) হয়।
            নম্বর: প্রতিটা প্রশ্নের জন্য ১ মার্ক। SSC-তে ভুল উত্তরে
            কোনো নম্বর কাটা যায় না (ভুল = ০); শুধু BCS-তে প্রতিটি
            ভুল উত্তরে −০.২৫ নম্বর কাটা যায়।
+           পাস: SSC-তে মোট নম্বরের ৩৩% পেলেই পাস; BCS-তে −০.২৫
+           নেগেটিভ মার্কিংয়ের পর মোট নম্বরের ৪০% পেলেই পাস।
            সব প্রশ্ন এক পেজে দেখানো হয় — স্ক্রল করে উত্তর দিয়ে
            সবার শেষে একবার "জমা দিন" চাপলেই টেস্ট শেষ (একটা একটা
            করে "পরের প্রশ্ন" চাপতে হয় না)। কোনো প্রশ্নে একবার
@@ -20839,18 +21058,27 @@ function drawMathCh10(kind) {
            দেওয়ার পর রিভিউতে প্রতিটি প্রশ্নের সঠিক উত্তর এবং
            নিজের উত্তর ঠিক না ভুল — দুটোই দেখা যায়। */
 
-        /* প্রতি প্রশ্নে কত মিনিট: SSC ১, BCS ০.৬ (SSC-র ৬০%)। */
-        function quizRate(subject) { return subject.section === "bcs" ? 0.6 : 1; }
+        /* অধ্যায়-টেস্টের মোট সময় (মিনিট): BCS-তে প্রতি প্রশ্নে
+           ০.৬ মিনিট; SSC-তে গণিত, পদার্থবিজ্ঞান, রসায়ন ও উচ্চতর
+           গণিতে প্রতি প্রশ্নে ১ মিনিট; অন্য সব SSC বিষয়ে ৩০
+           নম্বরের টেস্টে ২৫ মিনিট, ৫০ নম্বরের টেস্টে ৪০ মিনিট
+           (অধ্যায়ে প্রশ্ন কম থাকলে আনুপাতিক)। */
+        function chapterTestMinutes(subject, n, size) {
+          if (subject.section === "bcs") return Math.round(n * 0.6);
+          if (subject.id === "math" || subject.id === "physics" || subject.id === "chemistry" || subject.id === "higher-math") return n;
+          return size === 50 ? Math.round(n * 0.8) : Math.round(n * 25 / 30);
+        }
 
         /* বিষয়ের চূড়ান্ত পরীক্ষার (পূর্ণমান ১০০) মোট সময় (মিনিট):
-           SSC-তে গণিত ও পদার্থবিজ্ঞান ছাড়া সব বিষয়ে ১০০টি প্রশ্নে
-           ৬০ মিনিট (প্রতি প্রশ্নে ০.৬ মিনিট); গণিত ও পদার্থবিজ্ঞানে
-           প্রতি প্রশ্নে ১ মিনিট (১০০টি → ১০০ মিনিট)। BCS-তে সবসময়
-           প্রতি প্রশ্নে ০.৬ মিনিট (১০০টি → ৬০ মিনিট)। */
+           BCS-তে প্রতি প্রশ্নে ০.৬ মিনিট (১০০টি → ৬০ মিনিট); SSC-তে
+           গণিত ও পদার্থবিজ্ঞানে প্রতি প্রশ্নে ১ মিনিট (১০০ মিনিট),
+           রসায়ন ও উচ্চতর গণিতে প্রতি প্রশ্নে ০.৬ মিনিট (৬০ মিনিট),
+           বাকি সব বিষয়ে প্রতি প্রশ্নে ০.৭ মিনিট (৭০ মিনিট)। */
         function finalExamMinutes(subject, n) {
           if (subject.section === "bcs") return Math.round(n * 0.6);
           if (subject.id === "math" || subject.id === "physics") return n;
-          return Math.round(n * 0.6);
+          if (subject.id === "chemistry" || subject.id === "higher-math") return Math.round(n * 0.6);
+          return Math.round(n * 0.7);
         }
 
         function shuffledCopy(arr) {
@@ -20943,7 +21171,7 @@ function drawMathCh10(kind) {
           box.innerHTML = "";
           sizes.forEach(function (size) {
             var n = Math.min(size, pool.length);
-            var mins = Math.round(n * quizRate(subject));
+            var mins = chapterTestMinutes(subject, n, size);
             var b = document.createElement("button");
             b.className = "setup-opt";
             b.type = "button";
@@ -20994,9 +21222,11 @@ function drawMathCh10(kind) {
 
         function beginQuiz(subject, plan) {
           var qs = plan.qs;
-          var minutes = plan.cfg.kind === "subject"
-            ? finalExamMinutes(subject, qs.length)
-            : Math.round(qs.length * quizRate(subject));
+          var minutes = plan.cfg.kind === "mistake"
+            ? qs.length
+            : plan.cfg.kind === "subject"
+              ? finalExamMinutes(subject, qs.length)
+              : chapterTestMinutes(subject, qs.length, plan.cfg.size);
           QZ = {
             subject: subject, chIdx: plan.cfg.chIdx, qs: qs,
             answers: new Array(qs.length).fill(null),
@@ -21071,6 +21301,7 @@ function drawMathCh10(kind) {
           });
           card.querySelector(".q-locked-note").hidden = false;
           updateProgress();
+          if (QZ.cfg && QZ.cfg.kind === "mistake") showMistakeRating(qi, card);
         }
 
         /* অগ্রগতি = কতগুলো প্রশ্নের উত্তর দেওয়া হয়েছে। */
@@ -21100,9 +21331,35 @@ function drawMathCh10(kind) {
           el("r-label").textContent = QZ.label;
           el("r-score").textContent = fmtNum(score) + " / " + toBn(total);
           el("r-pct").textContent = "শতকরা: " + fmtNum(pct) + "%";
+          var passAt = QZ.subject.section === "bcs" ? total * 0.4 : total * 0.33;
+          var passed = score >= passAt;
+          var rp = el("r-pass");
+          if (QZ.cfg.kind === "mistake") {
+            rp.hidden = true; /* ভুলের খাতার কুইজ শুধু অনুশীলনী — এখানে পাস/ফেল নেই */
+          } else {
+            rp.textContent = passed ? "পাস" : "ফেল";
+            rp.className = "r-pass " + (passed ? "pass" : "fail");
+            rp.hidden = false;
+          }
           el("r-correct").textContent = "সঠিক: " + toBn(correct) + "টি";
           el("r-wrong").textContent = "ভুল: " + toBn(wrong) + "টি";
           el("r-skipped").textContent = "উত্তর দেননি: " + toBn(skipped) + "টি";
+
+          /* ভুলের খাতা: সাধারণ টেস্ট (অধ্যায়/বিষয়) শেষ হলে ভুল ও
+             উত্তর-না-দেওয়া প্রশ্নগুলো নিজে নিজে খাতায় জমা হয়;
+             ভুলের খাতার কুইজে রেটিং না-দেওয়া উত্তরগুলো "কঠিন"
+             ধরে নিয়ে পরের তারিখ ঠিক হয়। */
+          var mkNote = el("r-mistake-note");
+          if (QZ.cfg.kind === "chapter" || QZ.cfg.kind === "subject") {
+            var mkAdded = collectMistakes();
+            el("r-mistake-text").textContent = mkAdded > 0
+              ? "এই টেস্টের ভুল ও উত্তর-না-দেওয়া " + toBn(mkAdded) + "টি প্রশ্ন আপনার ভুলের খাতায় যোগ হয়েছে।"
+              : "এই টেস্টে ভুল বা উত্তর-না-দেওয়া কোনো প্রশ্ন নেই — ভুলের খাতায় নতুন কিছু যোগ হয়নি।";
+            mkNote.hidden = false;
+          } else {
+            mkNote.hidden = true;
+          }
+          if (QZ.cfg.kind === "mistake") applyMistakeDefaults();
 
           var rev = el("review-list");
           rev.innerHTML = "<h3>প্রশ্নভিত্তিক রিভিউ</h3>";
@@ -21128,17 +21385,260 @@ function drawMathCh10(kind) {
           window.scrollTo(0, 0);
         }
 
+        /* ---------- ভুলের খাতা (Mistake notebook) ----------
+           সাধারণ টেস্টে ভুল করা ও উত্তর না-দেওয়া প্রশ্নগুলো এখানে
+           জমা হয় — শুধু এই ব্রাউজারের localStorage-এ থাকে, কোনো
+           সার্ভারে যায় না। প্রতিটি প্রশ্ন একবারই থাকে; আবার ভুল
+           হলে তার পড়ার তারিখ আজকে ফিরে আসে। খাতায় সর্বোচ্চ ৫০০টি
+           প্রশ্ন থাকে (বেশি হলে সবচেয়ে পুরোনোগুলো বাদ যায়)।
+           খাতার কুইজে প্রতিটি উত্তরের পর মূল্যায়ন দিতে হয়:
+           ভুলে গেছি → আগামীকাল, কঠিন → ৩ দিন পর, ভালো → ৬ দিন পর,
+           সহজ → খাতা থেকে বাদ (তবে উত্তর ভুল হলে সহজ দিলেও বাদ
+           যায় না — কঠিন ধরা হয়)। রেটিং না দিলে জমা দেওয়ার সময়
+           কঠিন ধরে নেওয়া হয়; উত্তর না-দেওয়া প্রশ্নের তারিখ
+           আগের মতোই থাকে। */
+        var MK_KEY = "aebd_mistakes_v1";
+        var MK_MAX = 500;
+        var MK_RATING_LABELS = { forgot: "ভুলে গেছি", hard: "কঠিন", good: "ভালো", easy: "সহজ" };
+        var mkMem = null;
+
+        function mkLoad() {
+          if (mkMem) return mkMem;
+          try {
+            var raw = localStorage.getItem(MK_KEY);
+            mkMem = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(mkMem)) mkMem = [];
+          } catch (e) { mkMem = []; }
+          return mkMem;
+        }
+        function mkSave(nb) {
+          mkMem = nb;
+          try { localStorage.setItem(MK_KEY, JSON.stringify(nb)); } catch (e) {}
+          updateMkBadge();
+        }
+        function mkPad(n) { return (n < 10 ? "0" : "") + n; }
+        function mkTodayStr() {
+          var d = new Date();
+          return d.getFullYear() + "-" + mkPad(d.getMonth() + 1) + "-" + mkPad(d.getDate());
+        }
+        function mkAddDays(str, n) {
+          var d = new Date(str + "T00:00:00");
+          d.setDate(d.getDate() + n);
+          return d.getFullYear() + "-" + mkPad(d.getMonth() + 1) + "-" + mkPad(d.getDate());
+        }
+        function mkDueLabel(str) {
+          var p = String(str).split("-");
+          return p.length === 3 ? toBn(p[2]) + "/" + toBn(p[1]) + "/" + toBn(p[0]) : toBn(str);
+        }
+        function mkHash(str) {
+          var h = 5381;
+          for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+          return "m" + (h >>> 0).toString(36);
+        }
+        function mkDueItems() {
+          var t = mkTodayStr();
+          return mkLoad().filter(function (e) { return e.due <= t; });
+        }
+        function updateMkBadge() {
+          var b = el("mk-badge");
+          if (!b) return;
+          var n = mkDueItems().length;
+          b.textContent = toBn(n);
+          b.hidden = n === 0;
+        }
+
+        /* টেস্ট শেষে ভুল ও উত্তর-না-দেওয়া প্রশ্ন খাতায় তোলা —
+           কয়টি প্রশ্ন তোলা হলো তা ফেরত দেয়। */
+        function collectMistakes() {
+          var nb = mkLoad();
+          var byKey = {};
+          nb.forEach(function (e) { byKey[e.key] = e; });
+          var today = mkTodayStr();
+          var chapterLabel = QZ.cfg.kind === "chapter"
+            ? "অধ্যায় " + toBn(chNumOf(QZ.subject, QZ.cfg.chIdx)) + ": " + QZ.subject.chapters[QZ.cfg.chIdx][0]
+            : "সব অধ্যায়ের পরীক্ষা";
+          var added = 0;
+          QZ.qs.forEach(function (q, qi) {
+            if (QZ.answers[qi] !== null && QZ.answers[qi] === q.a) return;
+            var key = mkHash((QZ.subject.id || "") + "|" + q.q);
+            added += 1;
+            if (byKey[key]) { byKey[key].due = today; return; }
+            var entry = {
+              key: key, q: q.q, o: q.o, a: q.a, t: q.t,
+              subId: QZ.subject.id || "", subName: QZ.subject.name || "",
+              chapter: chapterLabel, addedAt: Date.now(), due: today, lastRating: ""
+            };
+            if (q.fig) entry.fig = q.fig;
+            nb.push(entry);
+            byKey[key] = entry;
+          });
+          if (nb.length > MK_MAX) {
+            nb.sort(function (a, b) { return a.addedAt - b.addedAt; });
+            nb = nb.slice(nb.length - MK_MAX);
+          }
+          mkSave(nb);
+          return added;
+        }
+
+        /* একটা প্রশ্নের রেটিং অনুযায়ী পরের পড়ার তারিখ ঠিক করা
+           (বা সহজ হলে খাতা থেকে বাদ দেওয়া)। কার্যকর রেটিং ফেরত
+           দেয় — ভুল উত্তরে "সহজ" দিলে তা "কঠিন" হয়ে যায়। */
+        function mkSchedule(key, rating, wasCorrect) {
+          var eff = rating;
+          if (rating === "easy" && !wasCorrect) eff = "hard";
+          if (!key) return eff;
+          var nb = mkLoad();
+          var idx = -1;
+          for (var i = 0; i < nb.length; i++) { if (nb[i].key === key) { idx = i; break; } }
+          if (idx < 0) return eff;
+          if (eff === "easy") {
+            nb.splice(idx, 1);
+          } else {
+            var days = eff === "forgot" ? 1 : eff === "hard" ? 3 : 6;
+            nb[idx].due = mkAddDays(mkTodayStr(), days);
+            nb[idx].lastRating = MK_RATING_LABELS[eff];
+          }
+          mkSave(nb);
+          return eff;
+        }
+
+        /* খাতার কুইজে উত্তর লক হওয়ার পর রেটিং বোতামের সারি */
+        function showMistakeRating(qi, card) {
+          var row = document.createElement("div");
+          row.className = "rate-row";
+          var label = document.createElement("span");
+          label.className = "rate-label";
+          label.textContent = "এই প্রশ্নটা এখন কেমন মনে হচ্ছে?";
+          row.appendChild(label);
+          [["forgot", "ভুলে গেছি"], ["hard", "কঠিন"], ["good", "ভালো"], ["easy", "সহজ"]].forEach(function (def) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "rate-btn";
+            b.setAttribute("data-rating", def[0]);
+            b.textContent = def[1];
+            b.addEventListener("click", function () { rateMistake(qi, def[0], row); });
+            row.appendChild(b);
+          });
+          card.appendChild(row);
+        }
+
+        function rateMistake(qi, rating, row) {
+          QZ.rated = QZ.rated || {};
+          if (QZ.rated[qi]) return;
+          var q = QZ.qs[qi];
+          var eff = mkSchedule(q._mk, rating, QZ.answers[qi] === q.a);
+          QZ.rated[qi] = eff;
+          row.querySelectorAll(".rate-btn").forEach(function (b) {
+            b.disabled = true;
+            if (b.getAttribute("data-rating") === eff) b.classList.add("chosen");
+          });
+        }
+
+        /* খাতার কুইজ জমা দেওয়ার সময়: উত্তর দেওয়া অথচ রেটিং
+           না-দেওয়া প্রশ্নগুলো "কঠিন" ধরে পরের তারিখ ঠিক হয়;
+           উত্তর না-দেওয়া প্রশ্নের তারিখ আগের মতোই থাকে। */
+        function applyMistakeDefaults() {
+          QZ.rated = QZ.rated || {};
+          QZ.qs.forEach(function (q, qi) {
+            if (QZ.answers[qi] === null || QZ.rated[qi]) return;
+            QZ.rated[qi] = mkSchedule(q._mk, "hard", QZ.answers[qi] === q.a);
+          });
+        }
+
+        /* খাতার কুইজ — শুধু আজকে পড়ার মতো প্রশ্নগুলো, প্রতি
+           প্রশ্নে ১ মিনিট; একই কুইজ ইঞ্জিনেই চলে। */
+        function startMistakeQuiz() {
+          var due = mkDueItems();
+          if (!due.length) { openMistakesView(); return; }
+          var qs = shuffledCopy(due).map(function (e) {
+            var snap = { q: e.q, o: e.o.slice(), a: e.a, t: e.t, _mk: e.key };
+            if (e.fig) snap.fig = e.fig;
+            return withShuffledOptions(snap);
+          });
+          beginQuiz(
+            { id: "mistakes", section: "ssc", name: "ভুলের খাতা", chapters: [] },
+            {
+              title: "ভুলের খাতা — কুইজ",
+              label: "ভুলের খাতা — কুইজ",
+              mode: "অনুশীলনী",
+              qs: qs,
+              cfg: { kind: "mistake" }
+            }
+          );
+          QZ.rated = {};
+        }
+
+        function openMistakesView() {
+          renderMistakes();
+          showView("view-mistakes");
+        }
+
+        function renderMistakes() {
+          var today = mkTodayStr();
+          var nb = mkLoad().slice().sort(function (a, b) {
+            return a.due < b.due ? -1 : a.due > b.due ? 1 : a.addedAt - b.addedAt;
+          });
+          var due = nb.filter(function (e) { return e.due <= today; });
+          var later = nb.filter(function (e) { return e.due > today; });
+          el("mk-total").textContent = toBn(nb.length);
+          el("mk-due-count").textContent = toBn(due.length);
+          var qb = el("mk-quiz-btn");
+          qb.disabled = !due.length;
+          qb.textContent = due.length ? "কুইজ দিন (" + toBn(due.length) + "টি প্রশ্ন)" : "কুইজ দিন";
+          el("mk-empty").hidden = nb.length !== 0;
+          fillMkList(el("mk-due-list"), due, "আজকে পড়ার মতো কোনো প্রশ্ন নেই।");
+          fillMkList(el("mk-later-list"), later, "পরে পড়ার মতো কোনো প্রশ্ন নেই।");
+          updateMkBadge();
+        }
+
+        function fillMkList(box, items, emptyText) {
+          box.innerHTML = "";
+          if (!items.length) {
+            var p = document.createElement("p");
+            p.className = "mk-none";
+            p.textContent = emptyText;
+            box.appendChild(p);
+            return;
+          }
+          items.forEach(function (e) {
+            var item = document.createElement("div");
+            item.className = "mk-item";
+            item.innerHTML =
+              '<p class="mk-q">' + esc(e.q) + "</p>" +
+              '<p class="mk-meta">' + esc(e.subName + (e.chapter ? " — " + e.chapter : "")) + "</p>" +
+              '<p class="mk-meta">পড়ার তারিখ: ' + mkDueLabel(e.due) + (e.lastRating ? " • শেষ মূল্যায়ন: " + esc(e.lastRating) : "") + "</p>";
+            var rm = document.createElement("button");
+            rm.type = "button";
+            rm.className = "mk-remove";
+            rm.textContent = "খাতা থেকে মুছুন";
+            rm.addEventListener("click", function () {
+              mkSave(mkLoad().filter(function (x) { return x.key !== e.key; }));
+              renderMistakes();
+            });
+            item.appendChild(rm);
+            box.appendChild(item);
+          });
+        }
+
+        el("hero-mistakes").addEventListener("click", function () { openMistakesView(); });
+        el("mk-quiz-btn").addEventListener("click", function () { startMistakeQuiz(); });
+        el("btn-open-mistakes").addEventListener("click", function () { openMistakesView(); });
+        updateMkBadge();
+
         el("quiz-back").addEventListener("click", function () {
           stopTimer();
+          if (QZ && QZ.cfg && QZ.cfg.kind === "mistake") { openMistakesView(); return; }
           if (currentSubject) openSubject(currentSubject);
         });
         el("btn-to-chapters").addEventListener("click", function () {
           stopTimer();
+          if (QZ && QZ.cfg && QZ.cfg.kind === "mistake") { openMistakesView(); return; }
           if (currentSubject) openSubject(currentSubject);
         });
         el("btn-again").addEventListener("click", function () {
           if (!QZ || !QZ.cfg) return;
-          if (QZ.cfg.kind === "subject") startSubjectExam(QZ.subject);
+          if (QZ.cfg.kind === "mistake") startMistakeQuiz();
+          else if (QZ.cfg.kind === "subject") startSubjectExam(QZ.subject);
           else startQuiz(QZ.subject, QZ.cfg.chIdx, QZ.cfg.size);
         });
       })();
