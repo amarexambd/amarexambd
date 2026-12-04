@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-hm-ch13" />
+    <meta name="app-build" content="2026-12-04-chem-ch8" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1404,7 +1404,7 @@
           { id: "physics",   name: "পদার্থবিজ্ঞান", quiz: true,
             chapters: [["ভৌত রাশি এবং তাদের পরিমাপ",232],["গতি",313],["বল",250],["কাজ, ক্ষমতা ও শক্তি",342],["পদার্থের অবস্থা ও চাপ",120],["বস্তুর ওপর তাপের প্রভাব",215],["তরঙ্গ ও শব্দ",255],["আলোর প্রতিফলন",286],["আলোর প্রতিসরণ",211],["স্থির বিদ্যুৎ",208],["চল বিদ্যুৎ",50],["বিদ্যুতের চৌম্বক ক্রিয়া",24],["তেজস্ক্রিয়তা ও ইলেকট্রনিক্স",24]] },
           { id: "chemistry", name: "রসায়ন", quiz: true,
-            chapters: [["রসায়নের ধারণা",159],["পদার্থের অবস্থা",251],["পদার্থের গঠন",361],["পর্যায় সারণি",311],["রাসায়নিক বন্ধন",335],["মোলের ধারণা ও রাসায়নিক গণনা",362],["রাসায়নিক বিক্রিয়া",264],["রসায়ন ও শক্তি",50],["এসিড-ক্ষারক সমতা",50],["খনিজ সম্পদ : ধাতু-অধাতু",50],["খনিজ সম্পদ : জীবাশ্ম",50],["আমাদের জীবনে রসায়ন",50]] },
+            chapters: [["রসায়নের ধারণা",159],["পদার্থের অবস্থা",251],["পদার্থের গঠন",361],["পর্যায় সারণি",311],["রাসায়নিক বন্ধন",335],["মোলের ধারণা ও রাসায়নিক গণনা",362],["রাসায়নিক বিক্রিয়া",264],["রসায়ন ও শক্তি",223],["এসিড-ক্ষারক সমতা",50],["খনিজ সম্পদ : ধাতু-অধাতু",50],["খনিজ সম্পদ : জীবাশ্ম",50],["আমাদের জীবনে রসায়ন",50]] },
           { id: "biology",   name: "জীববিজ্ঞান", quiz: true,
             chapters: [["জীবনপাঠ",280],["জীবকোষ ও টিস্যু",378],["কোষ বিভাজন",163],["জীবনীশক্তি",248],["খাদ্য, পুষ্টি এবং পরিপাক",504],["জীবে পরিবহন",346],["গ্যাসীয় বিনিময়",215],["রেচন প্রক্রিয়া",181],["দৃঢ়তা প্রদান ও চলন",160],["সমন্বয়",288],["জীবের প্রজনন",242],["জীবের বংশগতি ও জৈব অভিব্যক্তি",273],["জীবের পরিবেশ",174],["জীবপ্রযুক্তি",141]] },
           { id: "higher-math", name: "উচ্চতর গণিত", quiz: true,
@@ -1628,7 +1628,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-hm-ch13";
+          return v || "2026-12-04-chem-ch8";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0 };
@@ -5337,7 +5337,256 @@ function chemDrawSvg(kind) {
               '<text x="58" y="264" font-size="13" ' + T + '>বিপরীত বিক্রিয়ার হার</text>' +
               '<text x="368" y="264" font-size="13" ' + T + '>সময়</text></svg>';
           }
-          return "";
+          /* Chemistry Chapter 8 — new chemDrawSvg kinds (fragment; insert inside
+   function chemDrawSvg(kind), before its closing brace / return "").
+   Style variables S, B, T, ARR, AM are defined by chemDrawSvg itself. */
+if (kind === "chemCh8Q2Electroplating") {
+  /* Q2, Q3: electroplating cell — beaker with two electrodes connected to a
+     battery at top; solution labelled SO₄²⁻ (left) and H⁺ (right); the metal
+     object being plated is the Fe cathode (right); Ni anode (left) corrodes. */
+  return '<svg viewBox="0 0 420 260" aria-hidden="true">' + ARR +
+    '<rect x="185" y="18" width="50" height="26" ' + B + '/>' +
+    '<text x="195" y="37" font-size="13" ' + T + '>+</text>' +
+    '<text x="220" y="37" font-size="13" ' + T + '>−</text>' +
+    '<path d="M195 44 L130 44 L130 78" ' + S + '/>' +
+    '<path d="M225 44 L290 44 L290 78" ' + S + '/>' +
+    '<path d="M95 95 L325 95 L310 235 L110 235 Z" ' + S + '/>' +
+    '<path d="M100 115 L320 115" ' + S + '/>' +
+    '<rect x="122" y="78" width="16" height="120" ' + B + '/>' +
+    '<rect x="282" y="78" width="16" height="120" ' + B + '/>' +
+    '<text x="112" y="215" font-size="13" ' + T + '>Ni</text>' +
+    '<text x="303" y="215" font-size="13" ' + T + '>Fe</text>' +
+    '<text x="150" y="160" font-size="15" ' + T + '>SO₄²⁻</text>' +
+    '<text x="235" y="160" font-size="15" ' + T + '>H⁺</text>' +
+    '<text x="150" y="252" font-size="12" ' + T + '>অ্যানোড</text>' +
+    '<text x="255" y="252" font-size="12" ' + T + '>ক্যাথোড</text></svg>';
+}
+if (kind === "chemCh8Q14EnergyDiagram") {
+  /* Q14: energy diagram — E₁ (বিক্রিয়ক) is the lower line, E₂ (উৎপাদ) the
+     upper line; the reaction needs energy (endothermic, E₂ above E₁). */
+  return '<svg viewBox="0 0 420 260" aria-hidden="true">' + ARR +
+    '<path d="M70 200 L350 200" ' + S + '/>' +
+    '<path d="M70 90 L350 90" ' + S + '/>' +
+    '<path d="M380 200 L380 90" ' + AM + '/>' +
+    '<text x="60" y="196" font-size="14" text-anchor="end" ' + T + '>E₁</text>' +
+    '<text x="60" y="86" font-size="14" text-anchor="end" ' + T + '>E₂</text>' +
+    '<text x="200" y="216" font-size="13" text-anchor="middle" ' + T + '>বিক্রিয়ক</text>' +
+    '<text x="200" y="76" font-size="13" text-anchor="middle" ' + T + '>উৎপাদ</text>' +
+    '<text x="388" y="150" font-size="13" ' + T + '>শক্তি</text></svg>';
+}
+if (kind === "chemCh8Q98ElectrolysisCell") {
+  /* Q98: electrolysis cell — beaker of aqueous NaCl with two vertical
+     electrodes; A (left) with H⁺ and e⁻ nearby; B (right) is a graphite rod;
+     wires to a battery at the top. */
+  return '<svg viewBox="0 0 420 260" aria-hidden="true">' + ARR +
+    '<rect x="185" y="18" width="50" height="26" ' + B + '/>' +
+    '<text x="195" y="37" font-size="13" ' + T + '>+</text>' +
+    '<text x="220" y="37" font-size="13" ' + T + '>−</text>' +
+    '<path d="M195 44 L130 44 L130 78" ' + S + '/>' +
+    '<path d="M225 44 L290 44 L290 78" ' + S + '/>' +
+    '<path d="M95 95 L325 95 L310 235 L110 235 Z" ' + S + '/>' +
+    '<path d="M100 115 L320 115" ' + S + '/>' +
+    '<rect x="122" y="78" width="16" height="120" ' + B + '/>' +
+    '<rect x="282" y="78" width="16" height="120" ' + B + '/>' +
+    '<text x="112" y="215" font-size="13" ' + T + '>A</text>' +
+    '<text x="303" y="215" font-size="13" ' + T + '>B</text>' +
+    '<text x="150" y="150" font-size="15" ' + T + '>H⁺</text>' +
+    '<text x="150" y="175" font-size="15" ' + T + '>e⁻</text>' +
+    '<text x="330" y="150" font-size="13" ' + T + '>গ্রাফাইট দণ্ড</text>' +
+    '<text x="130" y="252" font-size="12" ' + T + '>NaCl জলীয় দ্রবণ</text></svg>';
+}
+if (kind === "chemCh8Q233DaniellCell") {
+  /* Q233, Q234: Daniell cell — U-tube joining two beakers; left beaker
+     "250 mL 0.5 M ASO₄ দ্রবণ" with (−), right beaker "250 mL 0.75 M BSO₄
+     দ্রবণ" with (+); A and B have atomic numbers 30 and 29 respectively. */
+  return '<svg viewBox="0 0 460 300" aria-hidden="true">' + ARR +
+    '<path d="M60 80 L60 200 L170 200 L170 80" ' + S + '/>' +
+    '<path d="M290 80 L290 200 L400 200 L400 80" ' + S + '/>' +
+    '<path d="M115 200 L115 240 L345 240 L345 200" ' + S + '/>' +
+    '<rect x="108" y="50" width="14" height="90" ' + B + '/>' +
+    '<rect x="338" y="50" width="14" height="90" ' + B + '/>' +
+    '<text x="95" y="42" font-size="15" ' + T + '>−</text>' +
+    '<text x="362" y="42" font-size="15" ' + T + '>+</text>' +
+    '<text x="60" y="265" font-size="12" ' + T + '>250 mL 0.5 M ASO₄ দ্রবণ</text>' +
+    '<text x="290" y="265" font-size="12" ' + T + '>250 mL 0.75 M BSO₄ দ্রবণ</text>' +
+    '<text x="60" y="288" font-size="12" ' + T + '>A-এর পারমাণবিক সংখ্যা 30</text>' +
+    '<text x="290" y="288" font-size="12" ' + T + '>B-এর পারমাণবিক সংখ্যা 29</text></svg>';
+}
+if (kind === "chemCh8Q15EnergyProfiles") {
+  /* Q15: the four option diagrams, 2x2. Each panel: vertical E axis (up
+     arrow), two horizontal levels, one arrow between them. (ক) E₂ উৎপাদ
+     above, E₁ বিক্রিয়ক below, arrow UP (endothermic, E₂ > E₁). (খ) E₁
+     বিক্রিয়ক above, E₂ উৎপাদ below, arrow DOWN (exothermic). (গ) same
+     levels as (ক), arrow DOWN. (ঘ) same levels as (খ), arrow UP. */
+  return '<svg viewBox="0 0 460 300" aria-hidden="true">' + ARR +
+    '<text x="20" y="18" font-size="14" ' + T + '>(ক)</text>' +
+    '<path d="M40 140 L40 40" ' + AM + '/>' +
+    '<path d="M45 60 L195 60" ' + S + '/>' +
+    '<path d="M45 120 L195 120" ' + S + '/>' +
+    '<path d="M150 120 L150 60" ' + AM + '/>' +
+    '<text x="45" y="52" font-size="12" ' + T + '>E₂ উৎপাদ</text>' +
+    '<text x="45" y="112" font-size="12" ' + T + '>E₁ বিক্রিয়ক</text>' +
+    '<text x="250" y="18" font-size="14" ' + T + '>(খ)</text>' +
+    '<path d="M270 140 L270 40" ' + AM + '/>' +
+    '<path d="M275 60 L425 60" ' + S + '/>' +
+    '<path d="M275 120 L425 120" ' + S + '/>' +
+    '<path d="M380 60 L380 120" ' + AM + '/>' +
+    '<text x="275" y="52" font-size="12" ' + T + '>E₁ বিক্রিয়ক</text>' +
+    '<text x="275" y="112" font-size="12" ' + T + '>E₂ উৎপাদ</text>' +
+    '<text x="20" y="178" font-size="14" ' + T + '>(গ)</text>' +
+    '<path d="M40 290 L40 190" ' + AM + '/>' +
+    '<path d="M45 210 L195 210" ' + S + '/>' +
+    '<path d="M45 270 L195 270" ' + S + '/>' +
+    '<path d="M150 210 L150 270" ' + AM + '/>' +
+    '<text x="45" y="202" font-size="12" ' + T + '>E₂ উৎপাদ</text>' +
+    '<text x="45" y="262" font-size="12" ' + T + '>E₁ বিক্রিয়ক</text>' +
+    '<text x="250" y="178" font-size="14" ' + T + '>(ঘ)</text>' +
+    '<path d="M270 290 L270 190" ' + AM + '/>' +
+    '<path d="M275 210 L425 210" ' + S + '/>' +
+    '<path d="M275 270 L425 270" ' + S + '/>' +
+    '<path d="M380 270 L380 210" ' + AM + '/>' +
+    '<text x="275" y="202" font-size="12" ' + T + '>E₁ বিক্রিয়ক</text>' +
+    '<text x="275" y="262" font-size="12" ' + T + '>E₂ উৎপাদ</text></svg>';
+}
+if (kind === "chemCh8Q148EnergyProfile") {
+  /* Q148: energy-profile step diagram — vertical "শক্তি" axis (up arrow),
+     horizontal "বিক্রিয়ার পথ" axis (right arrow); the curve is a step
+     rising from lower-left level X to higher-right level Y (endothermic,
+     ΔH positive). */
+  return '<svg viewBox="0 0 420 260" aria-hidden="true">' + ARR +
+    '<path d="M60 230 L60 30" ' + AM + '/>' +
+    '<path d="M60 230 L390 230" ' + AM + '/>' +
+    '<path d="M80 180 L200 180 L200 90 L360 90" ' + S + '/>' +
+    '<text x="66" y="26" font-size="13" ' + T + '>শক্তি</text>' +
+    '<text x="330" y="252" font-size="13" ' + T + '>বিক্রিয়ার পথ</text>' +
+    '<text x="140" y="172" font-size="14" ' + T + '>X</text>' +
+    '<text x="300" y="82" font-size="14" ' + T + '>Y</text></svg>';
+}
+if (kind === "chemCh8Q161GalvanicCell") {
+  /* Q161: galvanic cell — left beaker M²⁺ electrode in M²⁺SO₄ solution,
+     right beaker N²⁺ electrode in N²⁺SO₄ solution, U-tube salt bridge in
+     the middle, wire through a bulb at top. */
+  return '<svg viewBox="0 0 460 300" aria-hidden="true">' + ARR +
+    '<circle cx="230" cy="27" r="11" ' + S + '/>' +
+    '<path d="M225 22 L235 32 M235 22 L225 32" ' + S + '/>' +
+    '<path d="M219 27 L130 27 L130 78" ' + S + '/>' +
+    '<path d="M241 27 L330 27 L330 78" ' + S + '/>' +
+    '<path d="M95 95 L215 95 L200 235 L110 235 Z" ' + S + '/>' +
+    '<path d="M245 95 L365 95 L350 235 L260 235 Z" ' + S + '/>' +
+    '<path d="M100 115 L210 115" ' + S + '/>' +
+    '<path d="M250 115 L360 115" ' + S + '/>' +
+    '<path d="M215 110 L215 150 L245 150 L245 110" ' + S + '/>' +
+    '<rect x="122" y="78" width="16" height="120" ' + B + '/>' +
+    '<rect x="322" y="78" width="16" height="120" ' + B + '/>' +
+    '<text x="112" y="215" font-size="13" ' + T + '>M²⁺</text>' +
+    '<text x="312" y="215" font-size="13" ' + T + '>N²⁺</text>' +
+    '<text x="118" y="160" font-size="12" ' + T + '>M²⁺SO₄</text>' +
+    '<text x="288" y="160" font-size="12" ' + T + '>N²⁺SO₄</text>' +
+    '<text x="230" y="268" font-size="12" text-anchor="middle" ' + T + '>লবণ সেতু</text>' +
+    '<text x="230" y="60" font-size="12" text-anchor="middle" ' + T + '>বাল্ব</text></svg>';
+}
+if (kind === "chemCh8Q163Electroplating") {
+  /* Q163: electroplating — rectangular tank of "লবণের দ্রবণ"; left
+     electrode "B ধাতু" connected to "+" (anode), right electrode "A ধাতু"
+     connected to "−" (cathode). */
+  return '<svg viewBox="0 0 420 260" aria-hidden="true">' + ARR +
+    '<rect x="185" y="18" width="50" height="26" ' + B + '/>' +
+    '<text x="195" y="37" font-size="13" ' + T + '>+</text>' +
+    '<text x="220" y="37" font-size="13" ' + T + '>−</text>' +
+    '<path d="M195 44 L130 44 L130 78" ' + S + '/>' +
+    '<path d="M225 44 L290 44 L290 78" ' + S + '/>' +
+    '<path d="M95 95 L325 95 L310 235 L110 235 Z" ' + S + '/>' +
+    '<path d="M100 115 L320 115" ' + S + '/>' +
+    '<rect x="122" y="78" width="16" height="120" ' + B + '/>' +
+    '<rect x="282" y="78" width="16" height="120" ' + B + '/>' +
+    '<text x="108" y="215" font-size="13" ' + T + '>B ধাতু</text>' +
+    '<text x="268" y="215" font-size="13" ' + T + '>A ধাতু</text>' +
+    '<text x="150" y="160" font-size="13" ' + T + '>লবণের দ্রবণ</text>' +
+    '<text x="130" y="252" font-size="12" ' + T + '>অ্যানোড</text>' +
+    '<text x="255" y="252" font-size="12" ' + T + '>ক্যাথোড</text></svg>';
+}
+if (kind === "chemCh8Q181Electroplating") {
+  /* Q181, Q182: electroplating cell — beaker with Cr³⁺ and SO₄²⁻ in
+     solution, electrodes A (left, +) and B (right, −), battery at top
+     with "+" left and "−" right; caption "চিত্র: ইলেকট্রোপ্লেটিং কোষ". */
+  return '<svg viewBox="0 0 420 260" aria-hidden="true">' + ARR +
+    '<rect x="185" y="18" width="50" height="26" ' + B + '/>' +
+    '<text x="195" y="37" font-size="13" ' + T + '>+</text>' +
+    '<text x="220" y="37" font-size="13" ' + T + '>−</text>' +
+    '<path d="M195 44 L130 44 L130 78" ' + S + '/>' +
+    '<path d="M225 44 L290 44 L290 78" ' + S + '/>' +
+    '<path d="M95 95 L325 95 L310 235 L110 235 Z" ' + S + '/>' +
+    '<path d="M100 115 L320 115" ' + S + '/>' +
+    '<rect x="122" y="78" width="16" height="120" ' + B + '/>' +
+    '<rect x="282" y="78" width="16" height="120" ' + B + '/>' +
+    '<text x="112" y="215" font-size="13" ' + T + '>A</text>' +
+    '<text x="303" y="215" font-size="13" ' + T + '>B</text>' +
+    '<text x="150" y="150" font-size="14" ' + T + '>Cr³⁺</text>' +
+    '<text x="235" y="150" font-size="14" ' + T + '>SO₄²⁻</text>' +
+    '<text x="130" y="252" font-size="12" ' + T + '>অ্যানোড</text>' +
+    '<text x="255" y="252" font-size="12" ' + T + '>ক্যাথোড</text></svg>';
+}
+if (kind === "chemCh8Q185H2SO4Cell") {
+  /* Q185, Q186: H₂SO₄ electrolysis cell — cylindrical beaker, left
+     electrode labelled "অ্যানোড", right electrode labelled "ক্যাথোড",
+     battery at top centre, solution labelled "H₂SO₄ এর জলীয় দ্রবণ". */
+  return '<svg viewBox="0 0 420 260" aria-hidden="true">' + ARR +
+    '<rect x="185" y="18" width="50" height="26" ' + B + '/>' +
+    '<text x="195" y="37" font-size="13" ' + T + '>+</text>' +
+    '<text x="220" y="37" font-size="13" ' + T + '>−</text>' +
+    '<path d="M195 44 L130 44 L130 78" ' + S + '/>' +
+    '<path d="M225 44 L290 44 L290 78" ' + S + '/>' +
+    '<path d="M95 95 L325 95 L310 235 L110 235 Z" ' + S + '/>' +
+    '<path d="M100 115 L320 115" ' + S + '/>' +
+    '<rect x="122" y="78" width="16" height="120" ' + B + '/>' +
+    '<rect x="282" y="78" width="16" height="120" ' + B + '/>' +
+    '<text x="108" y="215" font-size="13" ' + T + '>অ্যানোড</text>' +
+    '<text x="268" y="215" font-size="13" ' + T + '>ক্যাথোড</text>' +
+    '<text x="130" y="160" font-size="12" ' + T + '>H₂SO₄ এর জলীয় দ্রবণ</text></svg>';
+}
+if (kind === "chemCh8Q187KClCell") {
+  /* Q187, Q188: KCl electrolysis cell — beaker of "KCl এর জলীয় দ্রবণ",
+     anode left, cathode right, power source at top. */
+  return '<svg viewBox="0 0 420 260" aria-hidden="true">' + ARR +
+    '<rect x="185" y="18" width="50" height="26" ' + B + '/>' +
+    '<text x="195" y="37" font-size="13" ' + T + '>+</text>' +
+    '<text x="220" y="37" font-size="13" ' + T + '>−</text>' +
+    '<path d="M195 44 L130 44 L130 78" ' + S + '/>' +
+    '<path d="M225 44 L290 44 L290 78" ' + S + '/>' +
+    '<path d="M95 95 L325 95 L310 235 L110 235 Z" ' + S + '/>' +
+    '<path d="M100 115 L320 115" ' + S + '/>' +
+    '<rect x="122" y="78" width="16" height="120" ' + B + '/>' +
+    '<rect x="282" y="78" width="16" height="120" ' + B + '/>' +
+    '<text x="130" y="215" font-size="13" ' + T + '>অ্যানোড</text>' +
+    '<text x="268" y="215" font-size="13" ' + T + '>ক্যাথোড</text>' +
+    '<text x="130" y="160" font-size="12" ' + T + '>KCl এর জলীয় দ্রবণ</text></svg>';
+}
+if (kind === "chemCh8Q193Fusion") {
+  /* Q193, Q194: nuclear fusion — ²H (top-left) + ³H (bottom-left) → ⁴He
+     (large circle, centre-right) + neutron emitted to the right; each
+     small circle shows its p/n constituents. */
+  return '<svg viewBox="0 0 460 260" aria-hidden="true">' + ARR +
+    '<circle cx="90" cy="70" r="34" ' + S + '/>' +
+    '<circle cx="90" cy="190" r="34" ' + S + '/>' +
+    '<circle cx="290" cy="130" r="58" ' + S + '/>' +
+    '<circle cx="420" cy="130" r="20" ' + S + '/>' +
+    '<path d="M130 90 L220 118" ' + AM + '/>' +
+    '<path d="M130 170 L220 142" ' + AM + '/>' +
+    '<path d="M352 130 L396 130" ' + AM + '/>' +
+    '<text x="90" y="30" font-size="14" text-anchor="middle" ' + T + '>²H</text>' +
+    '<text x="90" y="150" font-size="14" text-anchor="middle" ' + T + '>³H</text>' +
+    '<text x="290" y="70" font-size="14" text-anchor="middle" ' + T + '>⁴He</text>' +
+    '<text x="420" y="100" font-size="12" text-anchor="middle" ' + T + '>n</text>' +
+    '<circle cx="84" cy="66" r="4" fill="#111"/>' +
+    '<circle cx="84" cy="186" r="4" fill="#111"/>' +
+    '<circle cx="96" cy="186" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>' +
+    '<circle cx="90" cy="198" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>' +
+    '<circle cx="282" cy="124" r="5" fill="#111"/>' +
+    '<circle cx="298" cy="124" r="5" fill="#111"/>' +
+    '<circle cx="282" cy="140" r="5" fill="#fff" stroke="#111" stroke-width="1.5"/>' +
+    '<circle cx="298" cy="140" r="5" fill="#fff" stroke="#111" stroke-width="1.5"/></svg>';
+}
+return "";
         }
 
 function bioDrawSvg(kind) {
