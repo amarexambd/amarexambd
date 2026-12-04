@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-phy-ch13" />
+    <meta name="app-build" content="2026-12-04-chem-ch9" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1404,7 +1404,7 @@
           { id: "physics",   name: "পদার্থবিজ্ঞান", quiz: true,
             chapters: [["ভৌত রাশি এবং তাদের পরিমাপ",232],["গতি",313],["বল",250],["কাজ, ক্ষমতা ও শক্তি",342],["পদার্থের অবস্থা ও চাপ",120],["বস্তুর ওপর তাপের প্রভাব",215],["তরঙ্গ ও শব্দ",255],["আলোর প্রতিফলন",286],["আলোর প্রতিসরণ",211],["স্থির বিদ্যুৎ",208],["চল বিদ্যুৎ",317],["বিদ্যুতের চৌম্বক ক্রিয়া",117],["তেজস্ক্রিয়তা ও ইলেকট্রনিক্স",107]] },
           { id: "chemistry", name: "রসায়ন", quiz: true,
-            chapters: [["রসায়নের ধারণা",159],["পদার্থের অবস্থা",251],["পদার্থের গঠন",361],["পর্যায় সারণি",311],["রাসায়নিক বন্ধন",335],["মোলের ধারণা ও রাসায়নিক গণনা",362],["রাসায়নিক বিক্রিয়া",264],["রসায়ন ও শক্তি",223],["এসিড-ক্ষারক সমতা",50],["খনিজ সম্পদ : ধাতু-অধাতু",50],["খনিজ সম্পদ : জীবাশ্ম",50],["আমাদের জীবনে রসায়ন",50]] },
+            chapters: [["রসায়নের ধারণা",159],["পদার্থের অবস্থা",251],["পদার্থের গঠন",361],["পর্যায় সারণি",311],["রাসায়নিক বন্ধন",335],["মোলের ধারণা ও রাসায়নিক গণনা",362],["রাসায়নিক বিক্রিয়া",264],["রসায়ন ও শক্তি",223],["এসিড-ক্ষার সমতা",274],["খনিজ সম্পদ : ধাতু-অধাতু",50],["খনিজ সম্পদ : জীবাশ্ম",50],["আমাদের জীবনে রসায়ন",50]] },
           { id: "biology",   name: "জীববিজ্ঞান", quiz: true,
             chapters: [["জীবনপাঠ",280],["জীবকোষ ও টিস্যু",378],["কোষ বিভাজন",163],["জীবনীশক্তি",248],["খাদ্য, পুষ্টি এবং পরিপাক",504],["জীবে পরিবহন",346],["গ্যাসীয় বিনিময়",215],["রেচন প্রক্রিয়া",181],["দৃঢ়তা প্রদান ও চলন",160],["সমন্বয়",288],["জীবের প্রজনন",242],["জীবের বংশগতি ও জৈব অভিব্যক্তি",273],["জীবের পরিবেশ",174],["জীবপ্রযুক্তি",141]] },
           { id: "higher-math", name: "উচ্চতর গণিত", quiz: true,
@@ -1628,7 +1628,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-phy-ch13";
+          return v || "2026-12-04-chem-ch9";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0 };
@@ -5591,6 +5591,28 @@ if (kind === "chemCh8Q193Fusion") {
     '<circle cx="282" cy="140" r="5" fill="#fff" stroke="#111" stroke-width="1.5"/>' +
     '<circle cx="298" cy="140" r="5" fill="#fff" stroke="#111" stroke-width="1.5"/></svg>';
 }
+          if (kind === "chemCh9Q267Flow") {
+            /* অধ্যায় ৯, Q267–Q268: প্রবাহ চিত্র — বামে A, তাপের তিরে
+               কেন্দ্রীয় বাক্স (H₂SO₄ + O₂); উপরের শাখায় NaOH → সবুজ
+               বর্ণের অধঃক্ষেপ (B), নিচের শাখায় NaOH → বাদামি বর্ণের
+               অধঃক্ষেপ (C)। */
+            return '<svg viewBox="0 0 540 280" aria-hidden="true">' + ARR +
+              '<text x="28" y="148" font-size="18" text-anchor="middle" ' + T + '>A</text>' +
+              '<path d="M52 140 L122 140" ' + AM + '/>' +
+              '<text x="87" y="116" font-size="14" text-anchor="middle" ' + T + '>তাপ</text>' +
+              '<rect x="128" y="100" width="152" height="80" ' + B + '/>' +
+              '<text x="204" y="146" font-size="15" text-anchor="middle" ' + T + '>H₂SO₄ + O₂</text>' +
+              '<path d="M280 112 L348 64" ' + AM + '/>' +
+              '<text x="314" y="74" font-size="13" text-anchor="middle" ' + T + '>NaOH</text>' +
+              '<rect x="353" y="25" width="172" height="75" ' + B + '/>' +
+              '<text x="439" y="57" font-size="13" text-anchor="middle" ' + T + '>সবুজ বর্ণের</text>' +
+              '<text x="439" y="81" font-size="13" text-anchor="middle" ' + T + '>অধঃক্ষেপ (B)</text>' +
+              '<path d="M280 168 L348 216" ' + AM + '/>' +
+              '<text x="314" y="178" font-size="13" text-anchor="middle" ' + T + '>NaOH</text>' +
+              '<rect x="353" y="180" width="172" height="75" ' + B + '/>' +
+              '<text x="439" y="212" font-size="13" text-anchor="middle" ' + T + '>বাদামি বর্ণের</text>' +
+              '<text x="439" y="236" font-size="13" text-anchor="middle" ' + T + '>অধঃক্ষেপ (C)</text></svg>';
+          }
 return "";
         }
 
