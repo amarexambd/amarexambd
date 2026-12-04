@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-additions" />
+    <meta name="app-build" content="2026-12-04-credit" />
     <meta name="description" content="Amar Exam BD — আমার এক্সাম বিডি। SSC, HSC, ভর্তি পরীক্ষা, BCS ও সরকারি চাকরির পরীক্ষার জন্য MCQ মক টেস্ট, বিগত বছরের প্রশ্ন ও PDF।" />
     <link rel="icon" href="data:," />
     <title>Amar Exam BD — আমার এক্সাম বিডি</title>
@@ -169,8 +169,15 @@
 
       /* ---------- Created-by লাইন (হেডারের নিচে, ছোট ও শান্ত) ---------- */
       .credit-line {
-        margin: 2px 0 0; font-size: .95rem; font-weight: 600;
+        margin: 2px 0 0; font-size: .82rem; font-weight: 600;
         color: #006a4e; letter-spacing: .01em; line-height: 1.5;
+      }
+      .credit-tag {
+        display: inline-block; margin-left: 6px; padding: 1px 7px;
+        font-size: .68rem; font-weight: 700; letter-spacing: .06em;
+        color: #006a4e; background: rgba(0,106,78,.1);
+        border: 1px solid rgba(0,106,78,.35); border-radius: 999px;
+        vertical-align: 1px;
       }
 
       /* ---------- আবছা তালা — যেসব কার্ড/সারিতে এখনো কোনো প্রশ্ন নেই ----------
@@ -728,7 +735,7 @@
           <img src="assets/logo-full.png" alt="Amar Exam BD — আমার এক্সাম বিডি" width="128" height="108" />
         </h1>
         <p class="tagline">SSC • HSC • Admission • BCS • Govt Jobs — MCQ Mock Tests, Previous Questions &amp; PDFs</p>
-        <p class="credit-line">Created by Abhijit Sarkar</p>
+        <p class="credit-line">Created by Abhijit Sarkar<span class="credit-tag">PUST</span></p>
       </div>
     </header>
 
@@ -1412,7 +1419,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-additions";
+          return v || "2026-12-04-credit";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0 };
