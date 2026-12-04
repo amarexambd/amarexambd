@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-ssc-card-fix" />
+    <meta name="app-build" content="2026-12-04-phy-ch12" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1402,7 +1402,7 @@
       var SSC_GROUPS = [
         { id: "science", name: "বিজ্ঞান বিভাগ", subjects: [
           { id: "physics",   name: "পদার্থবিজ্ঞান", quiz: true,
-            chapters: [["ভৌত রাশি এবং তাদের পরিমাপ",232],["গতি",313],["বল",250],["কাজ, ক্ষমতা ও শক্তি",342],["পদার্থের অবস্থা ও চাপ",120],["বস্তুর ওপর তাপের প্রভাব",215],["তরঙ্গ ও শব্দ",255],["আলোর প্রতিফলন",286],["আলোর প্রতিসরণ",211],["স্থির বিদ্যুৎ",208],["চল বিদ্যুৎ",317],["বিদ্যুতের চৌম্বক ক্রিয়া",24],["তেজস্ক্রিয়তা ও ইলেকট্রনিক্স",24]] },
+            chapters: [["ভৌত রাশি এবং তাদের পরিমাপ",232],["গতি",313],["বল",250],["কাজ, ক্ষমতা ও শক্তি",342],["পদার্থের অবস্থা ও চাপ",120],["বস্তুর ওপর তাপের প্রভাব",215],["তরঙ্গ ও শব্দ",255],["আলোর প্রতিফলন",286],["আলোর প্রতিসরণ",211],["স্থির বিদ্যুৎ",208],["চল বিদ্যুৎ",317],["বিদ্যুতের চৌম্বক ক্রিয়া",117],["তেজস্ক্রিয়তা ও ইলেকট্রনিক্স",24]] },
           { id: "chemistry", name: "রসায়ন", quiz: true,
             chapters: [["রসায়নের ধারণা",159],["পদার্থের অবস্থা",251],["পদার্থের গঠন",361],["পর্যায় সারণি",311],["রাসায়নিক বন্ধন",335],["মোলের ধারণা ও রাসায়নিক গণনা",362],["রাসায়নিক বিক্রিয়া",264],["রসায়ন ও শক্তি",223],["এসিড-ক্ষারক সমতা",50],["খনিজ সম্পদ : ধাতু-অধাতু",50],["খনিজ সম্পদ : জীবাশ্ম",50],["আমাদের জীবনে রসায়ন",50]] },
           { id: "biology",   name: "জীববিজ্ঞান", quiz: true,
@@ -1628,7 +1628,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-ssc-card-fix";
+          return v || "2026-12-04-phy-ch12";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0 };
@@ -19238,6 +19238,226 @@ if (kind === "phyCh10Q8aSpheres") {
             g += swH(270, 55, 30) + tx(285, 38, "K", 12, "middle");
             g += rzH(80, 165, 40) + tx(100, 190, "r = 1 Ω", 11, "middle");
             g += cellH(200, 165) + tx(210, 190, "E = 6 V", 12, "middle");
+            g += '</svg>';
+            return g;
+          }
+
+          /* --- Physics অধ্যায় ১২ (বিদ্যুতের চৌম্বক ক্রিয়া)-এর ছবির প্রশ্ন --- */
+          /* Fragment-local helpers for the Ch12 kinds only. Inserted verbatim
+             inside phyDrawSvg just before its closing `return "";` (same merge
+             pattern as the Ch9 kinds). S/F/T/B/D/tx/dt/ln are the function's
+             own helpers defined above. */
+          var xfCoil = function (x, y0, y1, dir, step) {
+            /* Vertical coil on core edge x: `step`-px bumps to side dir
+               (-1 = left / primary, +1 = right / secondary). */
+            var st = step || 14;
+            var d = "M" + x + "," + y0, y = y0;
+            while (y + st <= y1) { d += " q" + (st * dir) + "," + (st / 2) + " 0," + st; y += st; }
+            return '<path d="' + d + '" ' + S + '/>';
+          };
+          var xfHCoil = function (x0, y, x1, step) {
+            /* Horizontal coil along y: `step`-px bumps upward. */
+            var st = step || 14;
+            var d = "M" + x0 + "," + y, x = x0;
+            while (x + st <= x1) { d += " q" + (st / 2) + "," + (-st) + " " + st + ",0"; x += st; }
+            return '<path d="' + d + '" ' + S + '/>';
+          };
+          var xfCore = function (x, y, w, h) {
+            /* Rectangular iron core. */
+            return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" ' + S + '/>';
+          };
+          var xfLeads = function () {
+            /* Standard transformer leads: primary top/bottom out to the left
+               (x=85 vertical), secondary top/bottom out to the right (x=275). */
+            var g = "";
+            g += '<line x1="130" y1="60" x2="85" y2="60" ' + S + '/>';
+            g += '<line x1="130" y1="150" x2="85" y2="150" ' + S + '/>';
+            g += '<line x1="85" y1="60" x2="85" y2="150" ' + S + '/>';
+            g += '<line x1="230" y1="60" x2="275" y2="60" ' + S + '/>';
+            g += '<line x1="230" y1="150" x2="275" y2="150" ' + S + '/>';
+            g += '<line x1="275" y1="60" x2="275" y2="150" ' + S + '/>';
+            return g;
+          };
+          if (kind === "phyCh12Q15Diagram") {
+            /* Q15: দুটি হেলানো বর্গাকার (হীরক) প্লেট পাশাপাশি, প্রতিটিতে
+               ছোট ছোট বিন্দু; প্রতিটি প্লেটের পাশে তীরসহ খাড়া রেখা —
+               বাম প্লেটের তীর নিচের দিকে, ডান প্লেটের তীর উপরের দিকে
+               (চৌম্বক ক্ষেত্রের প্রতীকী চিত্র)। */
+            var g = '<svg viewBox="0 0 360 210" aria-hidden="true">';
+            g += '<polygon points="110,55 160,105 110,155 60,105" ' + S + '/>';
+            g += '<polygon points="250,55 300,105 250,155 200,105" ' + S + '/>';
+            g += dt(95, 95) + dt(110, 80) + dt(125, 95) + dt(110, 110) + dt(95, 120) + dt(125, 120);
+            g += dt(235, 95) + dt(250, 80) + dt(265, 95) + dt(250, 110) + dt(235, 120) + dt(265, 120);
+            g += '<line x1="35" y1="55" x2="35" y2="145" ' + S + '/>';
+            g += '<polygon points="35,160 29,145 41,145" ' + F + '/>';
+            g += '<line x1="325" y1="65" x2="325" y2="155" ' + S + '/>';
+            g += '<polygon points="325,50 319,65 331,65" ' + F + '/>';
+            g += '</svg>';
+            return g;
+          }
+          if (kind === "phyCh12Q59Diagram") {
+            /* Q59 + MT16: পাশাপাশি দুটি কুণ্ডলী; বাম কুণ্ডলী
+               n_p = 100, E_p = 100 V; ডান কুণ্ডলী n_s = 300, I_s = 6 A। */
+            var g = '<svg viewBox="0 0 360 210" aria-hidden="true">';
+            g += xfHCoil(60, 100, 150, 15);
+            g += xfHCoil(210, 100, 300, 15);
+            g += '<line x1="60" y1="100" x2="60" y2="130" ' + S + '/>';
+            g += '<line x1="150" y1="100" x2="150" y2="130" ' + S + '/>';
+            g += '<line x1="210" y1="100" x2="210" y2="130" ' + S + '/>';
+            g += '<line x1="300" y1="100" x2="300" y2="130" ' + S + '/>';
+            g += '<line x1="60" y1="130" x2="150" y2="130" ' + S + '/>';
+            g += '<line x1="210" y1="130" x2="300" y2="130" ' + S + '/>';
+            g += tx(105, 60, "n_p = 100", 12, "middle");
+            g += tx(105, 160, "E_p = 100 V", 12, "middle");
+            g += tx(255, 60, "n_s = 300", 12, "middle");
+            g += tx(255, 160, "I_s = 6 A", 12, "middle");
+            g += '</svg>';
+            return g;
+          }
+          if (kind === "phyCh12Q85Diagram") {
+            /* Q85: ট্রান্সফরমার, আয়তাকার লোহার কোর; বাম (মুখ্য) কুণ্ডলী
+               E_p = 40 V, ডান (গৌণ) কুণ্ডলী E_s = 20 V; I_s = 10 A
+               (উপরে ডানে), N_s = 100 (মাঝে)। */
+            var g = '<svg viewBox="0 0 360 210" aria-hidden="true">';
+            g += xfCore(130, 45, 100, 120);
+            g += xfCoil(130, 60, 150, -1, 14);
+            g += xfCoil(230, 60, 150, 1, 14);
+            g += xfLeads();
+            g += tx(58, 105, "E_p = 40 V", 12, "middle");
+            g += tx(302, 105, "E_s = 20 V", 12, "middle");
+            g += tx(302, 40, "I_s = 10 A", 12, "middle");
+            g += tx(302, 140, "N_s = 100", 12, "middle");
+            g += '</svg>';
+            return g;
+          }
+          if (kind === "phyCh12Q86Diagram") {
+            /* Q86: ট্রান্সফরমার, আয়তাকার লোহার কোর; বাম কুণ্ডলী
+               E_p = 220 V, ডান কুণ্ডলী E_s = 22 V, I_p ও I_s চিহ্নিত। */
+            var g = '<svg viewBox="0 0 360 210" aria-hidden="true">';
+            g += xfCore(130, 45, 100, 120);
+            g += xfCoil(130, 60, 150, -1, 14);
+            g += xfCoil(230, 60, 150, 1, 14);
+            g += xfLeads();
+            g += tx(58, 105, "E_p = 220 V", 12, "middle");
+            g += tx(302, 105, "E_s = 22 V", 12, "middle");
+            g += tx(58, 40, "I_p", 12, "middle");
+            g += tx(302, 40, "I_s", 12, "middle");
+            g += '</svg>';
+            return g;
+          }
+          if (kind === "phyCh12Q87Diagram") {
+            /* Q87: ট্রান্সফরমার, আয়তাকার লোহার কোর; মুখ্য (বাম) কুণ্ডলী
+               12 V ব্যাটারির সাথে যুক্ত, গৌণ (ডান) কুণ্ডলী E_s চিহ্নিত;
+               n_p = 10, n_s = 50। */
+            var g = '<svg viewBox="0 0 360 210" aria-hidden="true">';
+            g += xfCore(130, 45, 100, 120);
+            g += xfCoil(130, 60, 150, -1, 14);
+            g += xfCoil(230, 60, 150, 1, 14);
+            g += xfLeads();
+            /* ব্যাটারি: বাম উল্লম্ব তারে লম্বা (+) ও ছোট (−) প্লেট */
+            g += '<line x1="75" y1="98" x2="95" y2="98" ' + S + '/>';
+            g += '<line x1="80" y1="110" x2="90" y2="110" ' + S + '/>';
+            g += tx(58, 130, "12 V", 12, "middle");
+            g += tx(58, 88, "+", 13, "middle");
+            g += tx(302, 105, "E_s", 12, "middle");
+            g += tx(58, 40, "n_p = 10", 12, "middle");
+            g += tx(302, 40, "n_s = 50", 12, "middle");
+            g += '</svg>';
+            return g;
+          }
+          if (kind === "phyCh12Q107Diagram") {
+            /* Q107: ট্রান্সফরমার, আয়তাকার লোহার কোর; মুখ্য (বাম) কুণ্ডলী
+               220 V AC উৎসের (বৃত্তে ~) সাথে যুক্ত, তড়িৎ প্রবাহ 0.5 A
+               (উপরে বামে); গৌণ (ডান) কুণ্ডলী n_s = 50, 22 V (নিচে ডানে)। */
+            var g = '<svg viewBox="0 0 360 210" aria-hidden="true">';
+            g += xfCore(130, 45, 100, 120);
+            g += xfCoil(130, 60, 150, -1, 14);
+            g += xfCoil(230, 60, 150, 1, 14);
+            g += '<line x1="130" y1="60" x2="85" y2="60" ' + S + '/>';
+            g += '<line x1="130" y1="150" x2="85" y2="150" ' + S + '/>';
+            g += '<line x1="85" y1="60" x2="85" y2="91" ' + S + '/>';
+            g += '<line x1="85" y1="119" x2="85" y2="150" ' + S + '/>';
+            g += '<circle cx="85" cy="105" r="14" ' + S + '/>';
+            g += tx(85, 110, "~", 14, "middle");
+            g += '<line x1="230" y1="60" x2="275" y2="60" ' + S + '/>';
+            g += '<line x1="230" y1="150" x2="275" y2="150" ' + S + '/>';
+            g += '<line x1="275" y1="60" x2="275" y2="150" ' + S + '/>';
+            g += tx(58, 40, "0.5 A", 12, "middle");
+            g += tx(58, 105, "220 V", 12, "middle");
+            g += tx(302, 140, "n_s = 50", 12, "middle");
+            g += tx(302, 170, "22 V", 12, "middle");
+            g += '</svg>';
+            return g;
+          }
+          if (kind === "phyCh12Q108Diagram") {
+            /* Q108: ট্রান্সফরমার, আয়তাকার লোহার কোর; মুখ্য (বাম) কুণ্ডলী
+               AC উৎসের (বৃত্তে ~) সাথে যুক্ত, E_p (নিচে বামে); গৌণ (ডান)
+               কুণ্ডলী 'Output' ও E_s (নিচে ডানে) এর সাথে যুক্ত;
+               গৌণ কুণ্ডলীতে প্যাঁচ বেশি, N_s > N_p (ঘন গৌণ কুণ্ডলী)। */
+            var g = '<svg viewBox="0 0 360 210" aria-hidden="true">';
+            g += xfCore(130, 45, 100, 120);
+            g += xfCoil(130, 60, 150, -1, 18);
+            g += xfCoil(230, 60, 150, 1, 9);
+            g += '<line x1="130" y1="60" x2="85" y2="60" ' + S + '/>';
+            g += '<line x1="130" y1="150" x2="85" y2="150" ' + S + '/>';
+            g += '<line x1="85" y1="60" x2="85" y2="91" ' + S + '/>';
+            g += '<line x1="85" y1="119" x2="85" y2="150" ' + S + '/>';
+            g += '<circle cx="85" cy="105" r="14" ' + S + '/>';
+            g += tx(85, 110, "~", 14, "middle");
+            g += '<line x1="230" y1="60" x2="275" y2="60" ' + S + '/>';
+            g += '<line x1="230" y1="150" x2="275" y2="150" ' + S + '/>';
+            g += '<line x1="275" y1="60" x2="275" y2="150" ' + S + '/>';
+            g += tx(58, 170, "E_p", 12, "middle");
+            g += tx(302, 140, "Output", 12, "middle");
+            g += tx(302, 170, "E_s", 12, "middle");
+            g += tx(302, 40, "N_s > N_p", 12, "middle");
+            g += '</svg>';
+            return g;
+          }
+          if (kind === "phyCh12Q128Stimulus") {
+            /* Q128 + Q129: ট্রান্সফরমার; মুখ্য কুণ্ডলীর পাকসংখ্যা 200,
+               গৌণ কুণ্ডলীর পাকসংখ্যা 6000 (ঘন গৌণ কুণ্ডলী)। */
+            var g = '<svg viewBox="0 0 360 210" aria-hidden="true">';
+            g += xfCore(130, 45, 100, 120);
+            g += xfCoil(130, 60, 150, -1, 15);
+            g += xfCoil(230, 60, 150, 1, 6);
+            g += xfLeads();
+            g += tx(58, 105, "200", 12, "middle");
+            g += tx(302, 105, "6000", 12, "middle");
+            g += tx(58, 40, "মুখ্য কুণ্ডলী", 12, "middle");
+            g += tx(302, 40, "গৌণ কুণ্ডলী", 12, "middle");
+            g += '</svg>';
+            return g;
+          }
+          if (kind === "phyCh12Q130Stimulus") {
+            /* Q130 + Q131 + MT22 + MT23: ট্রান্সফরমার; মুখ্য কুণ্ডলীর
+               পাকসংখ্যা 400, গৌণ কুণ্ডলীর পাকসংখ্যা 100, E_p = 10 V
+               (ঘন মুখ্য কুণ্ডলী)। */
+            var g = '<svg viewBox="0 0 360 210" aria-hidden="true">';
+            g += xfCore(130, 45, 100, 120);
+            g += xfCoil(130, 60, 150, -1, 8);
+            g += xfCoil(230, 60, 150, 1, 18);
+            g += xfLeads();
+            g += tx(58, 105, "400", 12, "middle");
+            g += tx(302, 105, "100", 12, "middle");
+            g += tx(58, 40, "E_p = 10 V", 12, "middle");
+            g += tx(58, 140, "মুখ্য কুণ্ডলী", 12, "middle");
+            g += tx(302, 140, "গৌণ কুণ্ডলী", 12, "middle");
+            g += '</svg>';
+            return g;
+          }
+          if (kind === "phyCh12MTQ3Stimulus") {
+            /* MT4 (MT3 dropped, same stimulus): ট্রান্সফরমার;
+               I_p = 3 A, E_p = 20 V, n_p = 50, E_s = 10 V। */
+            var g = '<svg viewBox="0 0 360 210" aria-hidden="true">';
+            g += xfCore(130, 45, 100, 120);
+            g += xfCoil(130, 60, 150, -1, 14);
+            g += xfCoil(230, 60, 150, 1, 14);
+            g += xfLeads();
+            g += tx(58, 40, "I_p = 3 A", 12, "middle");
+            g += tx(58, 105, "E_p = 20 V", 12, "middle");
+            g += tx(58, 170, "n_p = 50", 12, "middle");
+            g += tx(302, 105, "E_s = 10 V", 12, "middle");
             g += '</svg>';
             return g;
           }
