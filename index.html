@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-phy-ch11" />
+    <meta name="app-build" content="2026-12-04-ssc-card-fix" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1628,7 +1628,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-phy-ch11";
+          return v || "2026-12-04-ssc-card-fix";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0 };
@@ -1866,7 +1866,12 @@
           "হোমপেজ|ট্যাগলাইন": function (v) { var t = document.querySelector(".tagline"); if (t) t.textContent = v; },
           "হোমপেজ|বিভাগের পরিচিতি": function (v) { var h = sheetSecHead(0); var p = h && h.querySelector("p"); if (p) p.textContent = v; },
           "বিভাগসমূহ|শিরোনাম": function (v) { var h = sheetSecHead(0); var t = h && h.querySelector("h2"); if (t) t.textContent = v; },
-          "SSC|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("SSC"); if (p) p.textContent = v; },
+          /* SSC কার্ডের সংখ্যা ডেটা থেকে স্বয়ংক্রিয় (নিচের IIFE #ssc-card-total
+             ভরে) — শিটের "মোট ৪৬,৫৫০টি প্রশ্ন।" লেখা যেন <p>-এর textContent
+             বসিয়ে ভেতরের span মুছে না ফেলে, তাই এই হ্যান্ডলার ইচ্ছে করে
+             কিছু করে না। শিটের ওই লাইনটি এখন নিষ্ক্রিয়; সংখ্যা নিজে নিজে
+             হালনাগাদ হয়। */
+          "SSC|কার্ডের বিবরণ": function (v) {},
           "HSC|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("HSC"); if (p) p.textContent = v; },
           "Admission|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("Admission"); if (p) p.textContent = v; },
           "BCS|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("BCS"); if (p) p.textContent = v; },
