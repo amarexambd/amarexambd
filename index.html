@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-chem-ch8" />
+    <meta name="app-build" content="2026-12-04-math-ch14" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1388,7 +1388,7 @@
         { id: "english-1", name: "ইংরেজি ১ম পত্র" },
         { id: "english-2", name: "ইংরেজি ২য় পত্র" },
         { id: "math",      name: "গণিত", quiz: true,
-          chapters: [["বাস্তব সংখ্যা",213], ["সেট ও ফাংশন",162],["বীজগাণিতিক রাশি",506],["সূচক ও লগারিদম",112],["এক চলকবিশিষ্ট সমীকরণ",177],["রেখা, কোণ ও ত্রিভুজ",204], ["ব্যবহারিক জ্যামিতি",146], ["বৃত্ত",317], ["ত্রিকোণমিতিক অনুপাত",294], ["দূরত্ব ও উচ্চতা",129], ["বীজগাণিতিক অনুপাত ও সমানুপাত",80], ["দুই চলকবিশিষ্ট সরল সহসমীকরণ",71], ["সসীম ধারা",223]] },
+          chapters: [["বাস্তব সংখ্যা",213], ["সেট ও ফাংশন",162],["বীজগাণিতিক রাশি",506],["সূচক ও লগারিদম",112],["এক চলকবিশিষ্ট সমীকরণ",177],["রেখা, কোণ ও ত্রিভুজ",204], ["ব্যবহারিক জ্যামিতি",146], ["বৃত্ত",317], ["ত্রিকোণমিতিক অনুপাত",294], ["দূরত্ব ও উচ্চতা",129], ["বীজগাণিতিক অনুপাত ও সমানুপাত",80], ["দুই চলকবিশিষ্ট সরল সহসমীকরণ",71], ["সসীম ধারা",223], ["অনুপাত, সদৃশতা ও প্রতিসমতা",205]] },
         { id: "bgs",       name: "বাংলাদেশ ও বিশ্বপরিচয়", quiz: true,
           chapters: [["পূর্ব বাংলার আন্দোলন ও জাতীয়তাবাদের উত্থান (১৯৪৭–১৯৭০)",245], ["বাংলাদেশের স্বাধীনতা",113], ["সৌরজগৎ ও ভূমন্ডল",241], ["বাংলাদেশের ভূ-প্রকৃতি ও জলবায়ু",264], ["বাংলাদেশের নদ-নদী ও প্রাকৃতিক সম্পদ",295], ["রাষ্ট্র, নাগরিকতা ও আইন", 182], ["বাংলাদেশ সরকারের বিভিন্ন অঙ্গ ও প্রশাসন ব্যবস্থা", 227], ["বাংলাদেশের গণতন্ত্র ও নির্বাচন ব্যবস্থা", 166], ["জাতিসংঘ ও বাংলাদেশ", 230], ["জাতীয় সম্পদ ও অর্থনৈতিক ব্যবস্থা", 232], ["অর্থনৈতিক নির্দেশকসমূহ ও বাংলাদেশের অর্থনীতির প্রকৃতি", 205], ["বাংলাদেশ সরকারের অর্থ ও ব্যাংক ব্যবস্থা", 187], ["বাংলাদেশের পরিবার কাঠামো ও সামাজিকীকরণ", 229], ["বাংলাদেশের সামাজিক পরিবর্তন", 156], ["বাংলাদেশের সামাজিক সমস্যা ও প্রতিকার", 251]] },
         { id: "ict",       name: "তথ্য ও যোগাযোগ প্রযুক্তি", quiz: true,
@@ -1628,7 +1628,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-chem-ch8";
+          return v || "2026-12-04-math-ch14";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0 };
@@ -2497,7 +2497,7 @@
               '<span class="card-top"><span class="card-icon" aria-hidden="true">' + (ICONS[s.id] || ICON_BOOK) + '</span>' +
               '<span class="badge badge-live">কুইজ চালু</span></span>' +
               "<h3>" + esc(s.name) + "</h3>" +
-              "<p>" + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(total) + ((s.id === "bangla-1" || s.id === "bangla-2") ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + ((s.id === "math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : (s.id === "agriculture") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬ ও ৭-এর" : (s.id === "civics") ? "অধ্যায় ১…১০-এর" : (s.id === "accounting") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : (s.id === "higher-math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : (s.id === "religion") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "hindu") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "economics") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : (s.id === "bgs") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩, ১৪ ও ১৫-এর" : (s.id === "history") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : (s.id === "geography") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "home-science" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর": s.id === "chemistry" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "biology" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : s.id === "ict" ? "অধ্যায় ১, ২, ৩, ৪, ৫ ও ৬-এর" : s.id === "physics" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "finance" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "bangla-1" ? "গদ্য-১, গদ্য-২, সুভা, গদ্য-৫, গদ্য-৬, গদ্য-৭, গদ্য-৮ ও গদ্য-১১-এর" : s.id === "bangla-2" ? "অধ্যায় ১, ধ্বনিতত্ত্ব, শব্দতত্ত্ব, বাক্যতত্ত্ব ও বাগর্থ-এর" : s.id === "business" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : "অধ্যায় ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর") + " কুইজ এখনই দেওয়া যাবে।</p>" +
+              "<p>" + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(total) + ((s.id === "bangla-1" || s.id === "bangla-2") ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + ((s.id === "math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : (s.id === "agriculture") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬ ও ৭-এর" : (s.id === "civics") ? "অধ্যায় ১…১০-এর" : (s.id === "accounting") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : (s.id === "higher-math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : (s.id === "religion") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "hindu") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "economics") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : (s.id === "bgs") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩, ১৪ ও ১৫-এর" : (s.id === "history") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : (s.id === "geography") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "home-science" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর": s.id === "chemistry" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "biology" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : s.id === "ict" ? "অধ্যায় ১, ২, ৩, ৪, ৫ ও ৬-এর" : s.id === "physics" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "finance" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "bangla-1" ? "গদ্য-১, গদ্য-২, সুভা, গদ্য-৫, গদ্য-৬, গদ্য-৭, গদ্য-৮ ও গদ্য-১১-এর" : s.id === "bangla-2" ? "অধ্যায় ১, ধ্বনিতত্ত্ব, শব্দতত্ত্ব, বাক্যতত্ত্ব ও বাগর্থ-এর" : s.id === "business" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : "অধ্যায় ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর") + " কুইজ এখনই দেওয়া যাবে।</p>" +
               '<span class="open-line">অধ্যায়ের তালিকা ' + ARR + "</span>";
             btn.addEventListener("click", function () { openSubject(s); });
           } else {
@@ -21811,6 +21811,735 @@ function drawMathCh10(kind) {
     return drawMathCh10(kind);
   })();
   if (mathCh10Svg) return mathCh10Svg;
+  var mathCh14Svg = (function () {
+// Math Ch14 (অনুপাত, সদৃশতা ও প্রতিসমতা) — draw-kind code for the site builder.
+// Builder: inline as a `mathCh14Svg` IIFE inside mathDrawSvg(kind), following the
+// Ch10 precedent (`mathCh10Svg` in the live file): helpers + SPECS + CUSTOM +
+// drawMathCh14(kind), then `if (mathCh14Svg) return mathCh14Svg;` — unknown kind
+// must still return "" (drawMathCh14 falls through to return "").
+// 94 kinds, 127 [ছবি:] lines. Every label/value is verbatim from the guide
+// (see batch-math-ch14.txt [ছবি: ...] markers and report.md).
+// Explanation-only diagrams get NO kind (Ch9/Ch10 precedent): ¹⁴.³ Q9's triangle
+// diagram is explanation-only. Orientation is canonical: triangle apex on top,
+// base at the bottom, unless the figlabel says otherwise.
+"use strict";
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function svgOpen(vb) {
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (vb || "0 0 320 250") + '" width="320" height="250" font-family="Noto Sans Bengali, sans-serif" font-size="16" fill="#1a1a1a">';
+}
+function line(x1, y1, x2, y2, w, dash) {
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1a1a1a" stroke-width="${w || 2}"${dash ? ' stroke-dasharray="5,3"' : ""}/>`;
+}
+function txt(x, y, s, anchor, size) {
+  return `<text x="${x}" y="${y}" text-anchor="${anchor || "middle"}"${size ? ' font-size="' + size + '"' : ""}>${esc(s)}</text>`;
+}
+function rtxt(x, y, s, angle, size) {
+  // Rotated label, e.g. a long value label running along a slanted side.
+  // (Live-site precedent: rotate(-90 ...) on <text> in the eco charts.)
+  return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size || 13}" transform="rotate(${angle} ${x} ${y})">${esc(s)}</text>`;
+}
+function big(x, y, s, size) {
+  return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size || 72}" font-weight="bold">${esc(s)}</text>`;
+}
+function circ(cx, cy, r, fill, w) {
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill || "none"}" stroke="#1a1a1a" stroke-width="${w || 2}"/>`;
+}
+function dot(cx, cy, r) {
+  return `<circle cx="${cx}" cy="${cy}" r="${r || 4}" fill="#1a1a1a"/>`;
+}
+function ell(cx, cy, rx, ry, w) {
+  return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#1a1a1a" stroke-width="${w || 2}"/>`;
+}
+function poly(points, fill) {
+  return `<polygon points="${points}" fill="${fill || "none"}" stroke="#1a1a1a" stroke-width="2"/>`;
+}
+function path(d, w, dash) {
+  return `<path d="${d}" fill="none" stroke="#1a1a1a" stroke-width="${w || 2}"${dash ? ' stroke-dasharray="5,3"' : ""}/>`;
+}
+function raSquare(x, y, dx, dy) {
+  return `<path d="M ${x + 14 * dx} ${y} L ${x + 14 * dx} ${y + 14 * dy} L ${x} ${y + 14 * dy}" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>`;
+}
+function arcAt(cx, cy, r, a1, a2) {
+  const rad = (a) => (a * Math.PI) / 180;
+  const x1 = Math.round(cx + r * Math.cos(rad(a1))), y1 = Math.round(cy + r * Math.sin(rad(a1)));
+  const x2 = Math.round(cx + r * Math.cos(rad(a2))), y2 = Math.round(cy + r * Math.sin(rad(a2)));
+  return `<path d="M ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2}" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>`;
+}
+function tickAt(x, y) {
+  return `<line x1="${x - 5}" y1="${y - 5}" x2="${x + 5}" y2="${y + 5}" stroke="#1a1a1a" stroke-width="1.5"/>`;
+}
+function ptsStr(arr) {
+  return arr.map((p) => p[0] + "," + p[1]).join(" ");
+}
+function regPoly(cx, cy, r, n, rotDeg) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = ((rotDeg || -90) + (360 / n) * i) * Math.PI / 180;
+    pts.push([Math.round(cx + r * Math.cos(a)), Math.round(cy + r * Math.sin(a))]);
+  }
+  return pts;
+}
+
+// Generic apex-top triangle. A=(160,55) apex, B=(70,205) bottom-left,
+// C=(250,205) bottom-right. o.v renames the vertices [apex, bl, br].
+// o.on: {name: ['AB'|'AC'|'BC', t]} — point on a side at fraction t from first vertex.
+// o.pts: {name: [x,y]} explicit points. o.segs: [[a, b, dash?]].
+// o.lab: {name: [dx, dy]} label offsets (defaults: apex above, BL left-below,
+// BR right-below, side points supplied by caller). o.texts: [[x,y,s,anchor]].
+// o.ra: [[x,y,dx,dy]] right-angle squares. o.arcs: [[cx,cy,r,a1,a2]].
+function tri(o) {
+  const A = [160, 55], B = [70, 205], C = [250, 205];
+  const nm = o.v || ["A", "B", "C"];
+  const lerp = (p, q, t) => [Math.round(p[0] + (q[0] - p[0]) * t), Math.round(p[1] + (q[1] - p[1]) * t)];
+  const P = {};
+  P[nm[0]] = A; P[nm[1]] = B; P[nm[2]] = C;
+  for (const [n, st] of Object.entries(o.on || {})) {
+    const side = st[0], t = st[1];
+    const pq = side === "AB" ? [A, B] : side === "AC" ? [A, C] : [B, C];
+    P[n] = lerp(pq[0], pq[1], t);
+  }
+  Object.assign(P, o.pts || {});
+  let p = line(A[0], A[1], B[0], B[1]) + line(B[0], B[1], C[0], C[1]) + line(C[0], C[1], A[0], A[1]);
+  for (const sg of (o.segs || [])) p += line(P[sg[0]][0], P[sg[0]][1], P[sg[1]][0], P[sg[1]][1], 2, sg[2]);
+  const def = {};
+  def[nm[0]] = [0, -14]; def[nm[1]] = [-16, 22]; def[nm[2]] = [16, 22];
+  const lab = Object.assign({}, def, o.lab || {});
+  for (const n of Object.keys(lab)) if (P[n]) p += txt(P[n][0] + lab[n][0], P[n][1] + lab[n][1], n);
+  for (const t of (o.texts || [])) p += txt(t[0], t[1], t[2], t[3], t[4]);
+  for (const t of (o.rtexts || [])) p += rtxt(t[0], t[1], t[2], t[3], t[4]);
+  for (const r of (o.ra || [])) p += raSquare(r[0], r[1], r[2], r[3]);
+  for (const a of (o.arcs || [])) p += arcAt(a[0], a[1], a[2], a[3], a[4]);
+  return svgOpen() + p + "</svg>";
+}
+
+// ---- Triangle specs (apex-top canonical triangle) ----
+const SPECS = {
+  // ¹⁴.¹
+  mathCh14s1Q4: { on: { P: ["AB", 0.45], Q: ["AC", 0.45] }, segs: [["B", "Q"], ["P", "Q"]], lab: { P: [-18, 0], Q: [18, 0] } },
+  mathCh14s1Q5: { v: ["P", "Q", "R"], on: { S: ["BC", 0.5] }, segs: [["P", "S"]], lab: { S: [0, 24] } },
+  mathCh14s1Q6: { on: { E: ["AB", 0.45], F: ["AC", 0.45] }, segs: [["E", "F"]], lab: { E: [-18, 0], F: [18, 0] } },
+  mathCh14s1Q7: { on: { E: ["AB", 0.45], F: ["AC", 0.45] }, segs: [["E", "F"]], lab: { E: [-18, 0], F: [18, 0] }, texts: [[160, 232, "BC = 20 সে.মি."]] },
+  mathCh14s1Q8: { on: { P: ["AB", 0.45], Q: ["AC", 0.45] }, segs: [["P", "Q"]], lab: { P: [-18, 0], Q: [18, 0] } },
+  mathCh14s1Q10: { on: { D: ["BC", 0.45] }, segs: [["A", "D"]], lab: { D: [0, 24] }, arcs: [[160, 55, 26, 55, 125]] },
+  mathCh14s1Q12: { v: ["A", "D", "E"], on: { B: ["AB", 0.5], C: ["AC", 0.5] }, segs: [["B", "C"]], lab: { B: [-18, 0], C: [18, 0] } },
+  mathCh14s1Q13: { on: { D: ["BC", 0.3] }, pts: { E: [212, 18] }, segs: [["A", "D"], ["A", "E"]], lab: { D: [0, 24], E: [12, -4] } },
+  mathCh14s1Q14: { on: { D: ["AB", 0.45], E: ["AC", 0.45] }, segs: [["D", "E"]], lab: { D: [-18, 0], E: [18, 0] } },
+  mathCh14s1Q16: { on: { E: ["AB", 0.45], F: ["AC", 0.45] }, segs: [["E", "F"]], lab: { E: [-18, 0], F: [18, 0] }, texts: [[128, 92, "AE = 5 মি.", "end"], [192, 92, "AF = 4 মি.", "start"]] },
+  mathCh14s1Q18: { on: { P: ["AB", 0.5], Q: ["AC", 0.5] }, pts: { O: [160, 155] }, segs: [["P", "Q"], ["B", "Q"], ["C", "P"]], lab: { P: [-18, 0], Q: [18, 0], O: [14, 4] } },
+  // Q is on the OB line (not on OC): A at t=0.55, P at t=0.65 put the parallel
+  // through C on OB at u=0.31 (Q=(132,101)); CQ slope 0.881 = AP slope 0.882.
+  mathCh14s1Q25Q26: { v: ["O", "B", "C"], on: { A: ["AB", 0.55], P: ["BC", 0.65] }, pts: { Q: [132, 101] }, segs: [["A", "P"], ["C", "Q"]], lab: { A: [-18, 0], P: [0, 24], Q: [18, 0] }, arcs: [[110, 138, 20, -59, 41]] },
+  mathCh14s1Q30: { v: ["L", "M", "N"], on: { X: ["AB", 0.45], Y: ["AC", 0.45] }, segs: [["X", "Y"]], lab: { X: [-18, 0], Y: [18, 0] } },
+  mathCh14s1Q33: { on: { D: ["AB", 0.55], E: ["AC", 0.55] }, segs: [["D", "E"]], lab: { D: [-18, 0], E: [18, 0] }, texts: [[160, 108, "DE = 6"]], rtexts: [[125, 90, "AD = 4 সে.মি.", 121, 13], [80, 165, "DB = 3 সে.মি.", 121, 13]] },
+  mathCh14s1Q34: { v: ["P", "Q", "R"], on: { D: ["AB", 0.45], E: ["AC", 0.45] }, segs: [["D", "E"]], lab: { D: [-18, 0], E: [18, 0] } },
+  // ¹⁴.²
+  mathCh14s2Q4: { on: { D: ["AB", 0.55], E: ["AC", 0.55] }, segs: [["D", "E"]], lab: { D: [-18, 0], E: [18, 0] }, texts: [[160, 108, "DE = 6 cm"], [126, 96, "AD = 4 cm", "end"], [82, 171, "DB = 3 cm", "end"]] },
+  mathCh14s2Q7: { v: ["P", "Q", "R"], on: { A: ["AB", 0.5], B: ["AC", 0.5] }, segs: [["A", "B"], ["Q", "B"]], lab: { A: [-18, 0], B: [18, 0] } },
+  mathCh14s2Q8Q9: { v: ["P", "Q", "R"], on: { D: ["AB", 0.4], E: ["AC", 0.4] }, segs: [["D", "E"]], lab: { D: [-18, 0], E: [18, 0] }, texts: [[160, 108, "DE ∥ QR"], [160, 232, "QR = 6.5 সে.মি."], [170, 95, "55°"], [218, 182, "60°"]], rtexts: [[132, 79, "PD = 2 সে.মি.", 121, 13], [87, 154, "DQ = 3 সে.মি.", 121, 13]] },
+  mathCh14s2Q13: { on: { E: ["AB", 0.45], F: ["AC", 0.45] }, segs: [["E", "F"]], lab: { E: [-18, 0], F: [18, 0] }, texts: [[160, 108, "EF = 3 সে.মি."], [160, 232, "BC = 12 সে.মি."]] },
+  mathCh14s2Q17: { v: ["D", "E", "F"], on: { P: ["AB", 0.45], Q: ["AC", 0.45] }, segs: [["P", "Q"]], lab: { P: [-18, 0], Q: [18, 0] }, texts: [[160, 108, "PQ = 5 সে.মি."]], rtexts: [[105, 124, "DE = 11 সে.মি.", 121, 13]] },
+  mathCh14s2Q20: { on: { D: ["AB", 0.45], E: ["AC", 0.45] }, segs: [["D", "E"]], lab: { D: [-18, 0], E: [18, 0] } },
+  // S is the true foot of the perpendicular from Q to PR: t=0.471 (was 0.62).
+  mathCh14s2Q26: { v: ["P", "Q", "R"], on: { S: ["AC", 0.47] }, segs: [["Q", "S"]], lab: { S: [18, 0] }, ra: [[202, 126, -1, 1]], rtexts: [[105, 124, "PQ = 6 সে.মি.", 121, 13], [215, 124, "PR = 18 সে.মি.", 59, 13]] },
+  mathCh14s2Q27Q28: { on: { E: ["AB", 0.5], F: ["AC", 0.5] }, segs: [["E", "F"]], lab: { E: [-18, 0], F: [18, 0] }, texts: [[52, 112, "AE = 3", "end"], [52, 168, "BE = 2", "end"], [160, 108, "EF = 4"]] },
+  mathCh14s2Q29Q30: { on: { D: ["AB", 0.5], F: ["AC", 0.5] }, pts: { E: [258, 130] }, segs: [["D", "F"], ["F", "E"], ["E", "C"]], lab: { D: [-18, 0], F: [0, -18], E: [16, -4] }, texts: [[160, 108, "DF = 1.5 সে.মি."], [194, 90, "AF = 2 সে.মি.", "start", 13], [160, 232, "BC = 4.5 সে.মি."]] },
+  mathCh14s2Q31Q32: { on: { D: ["AB", 0.5], E: ["AC", 0.5] }, segs: [["D", "E"]], lab: { D: [-18, 0], E: [18, 0] }, ra: [[115, 130, 1, 1]], texts: [[60, 112, "AD = BD = 2 একক", "middle", 12], [240, 167, "CE = 2.5 একক", "start", 12]] },
+  mathCh14s2Q39Q40: { on: { D: ["BC", 0.55] }, segs: [["A", "D"]], lab: { D: [0, 24] }, ra: [[70, 205, 1, -1]], arcs: [[160, 55, 26, 55, 125]] },
+  mathCh14s2Q43: { on: { D: ["AB", 0.5], E: ["BC", 0.5] }, segs: [["D", "E"]], lab: { D: [-18, 0], E: [18, 6] } },
+  // ¹⁴.³ S1/S2 triangles
+  mathCh14s3Q64Q65: { v: ["A", "B", "C"], on: { D: ["AB", 0.5], E: ["AC", 0.5], F: ["BC", 0.5] }, segs: [["D", "E"], ["E", "F"], ["F", "D"]], lab: { D: [-18, 0], E: [18, 0], F: [0, 24] }, texts: [[160, 240, "AB = BC = CA = 6 সে.মি."]] },
+  // D is the true foot of the perpendicular from B to AC: t=0.471 (was 0.55).
+  mathCh14s3Q127: { on: { D: ["AC", 0.47] }, segs: [["B", "D"]], lab: { D: [18, 0] }, ra: [[70, 205, 1, -1], [202, 126, -1, 1]] },
+  mathCh14s3Q129Q130: { on: { D: ["AB", 0.45], E: ["AC", 0.45] }, segs: [["D", "E"]], lab: { D: [-18, 0], E: [18, 0] } },
+  mathCh14s3Q133: { v: ["X", "Y", "Z"], on: { Q: ["AB", 0.45], P: ["AC", 0.45] }, pts: { O: [160, 155] }, segs: [["Q", "P"], ["Q", "Z"], ["P", "Y"]], lab: { Q: [-18, 0], P: [18, 0], O: [14, 4] }, texts: [[160, 232, "YZ = 4 cm"]] },
+  mathCh14s3Q135Q136: { on: { D: ["BC", 0.5], E: ["AC", 0.55] }, segs: [["A", "D"], ["D", "E"]], lab: { D: [0, 24], E: [18, 0] }, arcs: [[160, 55, 26, 55, 125]] },
+  mathCh14s3Q141Q142: { on: { D: ["AB", 0.5], E: ["AC", 0.5], F: ["BC", 0.5] }, segs: [["D", "E"], ["E", "F"], ["F", "D"]], lab: { D: [-18, 0], E: [18, 0], F: [0, 24] }, texts: [[160, 240, "AB = BC = CA = 3 সে.মি."]] },
+  mathCh14s3Q145Q146: { on: { D: ["AB", 0.5], E: ["AC", 0.5] }, segs: [["D", "E"]], lab: { D: [-18, 0], E: [18, 0] }, texts: [[160, 240, "AB = AC"]] },
+};
+
+// ---- Custom triangle diagrams ----
+function customS1Q27Q28() {
+  // Right triangle, right angle at C (top), A bottom-left, B bottom-right,
+  // D on AB, CD ⊥ AB, AC = 5, BC = 12, AB = 13.
+  let p = "";
+  p += line(120, 60, 70, 205) + line(70, 205, 250, 205) + line(250, 205, 120, 60);
+  p += line(120, 60, 160, 205);
+  p += raSquare(120, 60, 1, 1) + raSquare(160, 205, -1, -1);
+  p += txt(120, 46, "C") + txt(58, 222, "A") + txt(262, 222, "B") + txt(160, 226, "D");
+  p += txt(74, 130, "AC = 5", "end") + txt(206, 130, "BC = 12", "start") + txt(160, 232, "AB = 13");
+  return svgOpen() + p + "</svg>";
+}
+function customS2Q10Q11() {
+  // Same figure as s1Q27Q28 (right triangle, right angle at C top, CD ⊥ AB).
+  return customS1Q27Q28();
+}
+function customS2Q15() {
+  // Two triangles sharing vertex C (vertical opposite angles):
+  // upper E-D-C, lower A-B-C.
+  let p = "";
+  p += line(90, 60, 230, 60) + line(90, 60, 160, 130) + line(230, 60, 160, 130);
+  p += line(90, 205, 230, 205) + line(90, 205, 160, 130) + line(230, 205, 160, 130);
+  p += txt(78, 56, "E") + txt(242, 56, "D") + txt(172, 126, "C") + txt(78, 222, "A") + txt(242, 222, "B");
+  return svgOpen() + p + "</svg>";
+}
+function customS2Q18() {
+  // Two triangles sharing vertex C: upper A-B-C, lower D-E-C.
+  // AC = 6, DC = 12, BC = 3, ∠B = ∠E = 80°.
+  let p = "";
+  p += line(160, 55, 240, 120) + line(160, 55, 160, 130) + line(240, 120, 160, 130);
+  p += line(90, 205, 230, 205) + line(90, 205, 160, 130) + line(230, 205, 160, 130);
+  p += txt(160, 41, "A") + txt(252, 116, "B") + txt(172, 126, "C") + txt(78, 222, "D") + txt(242, 222, "E");
+  p += txt(140, 96, "AC = 6", "end") + txt(110, 168, "DC = 12", "end") + txt(206, 96, "BC = 3", "start");
+  p += txt(222, 138, "80°") + txt(216, 188, "80°");
+  return svgOpen() + p + "</svg>";
+}
+function customS2Q19() {
+  // Two triangles sharing vertex L: A top-left, B bottom-left, D top-right,
+  // C bottom-right; A–C and B–D cross at L.
+  let p = "";
+  p += line(80, 60, 80, 200) + line(240, 60, 240, 200);
+  p += line(80, 60, 240, 200) + line(80, 200, 240, 60);
+  p += txt(68, 56, "A") + txt(68, 222, "B") + txt(252, 56, "D") + txt(252, 222, "C") + txt(172, 126, "L");
+  return svgOpen() + p + "</svg>";
+}
+function twoRightTri(o) {
+  // Two small right triangles side by side. o: {l:[apex,bl,br,labels...], r:[...]}
+  // Each entry: {v:[top,bl,br], ra:[x,y,dx,dy], texts:[[x,y,s,anchor]]}
+  let p = "";
+  for (const t of o) {
+    const A = t.A, B = t.B, C = t.C;
+    p += line(A[0], A[1], B[0], B[1]) + line(B[0], B[1], C[0], C[1]) + line(C[0], C[1], A[0], A[1]);
+    p += txt(A[0], A[1] - 12, t.v[0]) + txt(B[0] - 14, B[1] + 20, t.v[1]) + txt(C[0] + 14, C[1] + 20, t.v[2]);
+    if (t.ra) p += raSquare(t.ra[0], t.ra[1], t.ra[2], t.ra[3]);
+    for (const tx of (t.texts || [])) {
+      if (typeof tx[4] === "number") p += rtxt(tx[0], tx[1], tx[2], tx[4], tx[5]);
+      else p += txt(tx[0], tx[1], tx[2], tx[3]);
+    }
+  }
+  return svgOpen() + p + "</svg>";
+}
+function customS2Q24() {
+  return twoRightTri([
+    { v: ["A", "B", "C"], A: [80, 60], B: [40, 180], C: [140, 180], ra: [40, 180, 1, -1],
+      texts: [[49, 116, "AB = 6 সে.মি.", "middle", 108, 13], [90, 205, "BC = 8 সে.মি."]] },
+    { v: ["Z", "Y", "X"], A: [210, 60], B: [210, 180], C: [280, 180], ra: [210, 180, 1, -1],
+      texts: [[255, 114, "ZX = 25 সে.মি.", "middle", 60, 13]] },
+  ]);
+}
+function customS2Q25() {
+  return twoRightTri([
+    { v: ["A", "B", "C"], A: [80, 60], B: [40, 180], C: [140, 180], ra: [40, 180, 1, -1],
+      texts: [[49, 116, "AB = 3 সে.মি.", "middle", 108, 13], [90, 205, "BC = 4 সে.মি."]] },
+    { v: ["X", "Y", "Z"], A: [210, 60], B: [180, 180], C: [280, 180], ra: [180, 180, 1, -1],
+      texts: [[255, 114, "XZ = 10 সে.মি.", "middle", 60, 13]] },
+  ]);
+}
+function customS2Q33Q34Q35() {
+  // Right triangle, apex left, top-right vertex (right angle), bottom-right.
+  // Left slanted side 12 cm, top edge 3 cm, inner vertical segment 5 cm,
+  // right slanted side c cm, base split into a cm (left) and b cm (right).
+  let p = "";
+  p += line(60, 130, 250, 60) + line(250, 60, 250, 200) + line(250, 200, 60, 130);
+  p += line(180, 96, 180, 172);
+  p += raSquare(250, 60, -1, 1);
+  p += txt(140, 82, "12 cm") + txt(150, 48, "3 cm") + txt(194, 134, "5 cm") + txt(268, 140, "c cm", "start");
+  p += txt(120, 226, "a cm") + txt(215, 226, "b cm");
+  return svgOpen() + p + "</svg>";
+}
+function customS1Q36Q37Q38() {
+  // Two triangles: ABC base BC = b, height AQ = h; DEF base EF = a, height DM = h.
+  let p = "";
+  p += line(40, 200, 90, 70) + line(90, 70, 150, 200) + line(40, 200, 150, 200) + line(90, 70, 90, 200, 2, true);
+  p += txt(90, 56, "A") + txt(28, 222, "B") + txt(162, 222, "C") + txt(90, 222, "Q");
+  p += txt(95, 240, "BC = b") + txt(72, 130, "AQ = h", "end");
+  p += line(190, 200, 240, 70) + line(240, 70, 300, 200) + line(190, 200, 300, 200) + line(240, 70, 240, 200, 2, true);
+  p += txt(240, 56, "D") + txt(178, 222, "E") + txt(312, 222, "F") + txt(240, 222, "M");
+  p += txt(245, 240, "EF = a") + txt(222, 130, "DM = h", "end");
+  return svgOpen() + p + "</svg>";
+}
+function customS2Q36Q37Q38() {
+  // ΔXYZ (XY = 9, XZ = 12, YZ = 15) and ΔPQR (PQ = x, PR = 8, QR = y).
+  return twoRightTri([
+    { v: ["X", "Y", "Z"], A: [80, 60], B: [40, 180], C: [140, 180],
+      texts: [[56, 120, "XY = 9", "end"], [90, 205, "YZ = 15"], [120, 100, "XZ = 12", "start"]] },
+    { v: ["P", "Q", "R"], A: [230, 60], B: [190, 180], C: [290, 180],
+      texts: [[180, 120, "PQ = x", "end"], [240, 205, "QR = y"], [270, 100, "PR = 8", "start"]] },
+  ]);
+}
+function customS2Q42() {
+  // Triangle ABD, A bottom-left, B bottom-right, D top; E on AD, C on AB,
+  // EC vertical.
+  let p = "";
+  p += line(70, 205, 250, 205) + line(250, 205, 160, 55) + line(160, 55, 70, 205);
+  p += line(150, 72, 150, 205);
+  p += txt(58, 222, "A") + txt(262, 222, "B") + txt(160, 41, "D") + txt(138, 76, "E") + txt(150, 226, "C");
+  return svgOpen() + p + "</svg>";
+}
+function customS2Q45Q46Q47() {
+  // Trapezium LMNK (L top-left, K top-right, M bottom-left, N bottom-right),
+  // diagonals LN and MK cross, X on MN, LX and KX drawn.
+  let p = "";
+  p += line(100, 60, 220, 60) + line(220, 60, 270, 205) + line(270, 205, 50, 205) + line(50, 205, 100, 60);
+  p += line(100, 60, 270, 205) + line(220, 60, 50, 205);
+  p += line(100, 60, 200, 205) + line(220, 60, 200, 205);
+  p += txt(88, 56, "L") + txt(232, 56, "K") + txt(38, 222, "M") + txt(282, 222, "N") + txt(200, 226, "X");
+  return svgOpen() + p + "</svg>";
+}
+function segmentKind(names) {
+  // Horizontal segment with labelled points, e.g. A——D——B / A——M——N——B.
+  const n = names.length, x0 = 60, x1 = 260, step = (x1 - x0) / (n - 1);
+  let p = line(x0, 125, x1, 125, 3);
+  names.forEach((nm, i) => {
+    const x = x0 + step * i;
+    p += dot(x, 125, 4) + txt(x, 105, nm);
+  });
+  return svgOpen() + p + "</svg>";
+}
+function customS2Q41() { return segmentKind(["A", "D", "B"]); }
+function customS2Q44() { return segmentKind(["A", "M", "N", "B"]); }
+function customS3Q125() {
+  // Cyclic quadrilateral ABCD in a circle: A top, B bottom-left,
+  // C bottom-right, D right; diagonals AC and BD cross at E.
+  let p = circ(160, 125, 95);
+  const A = [160, 30], B = [85, 185], C = [235, 185], D = [250, 110], E = [160, 140];
+  p += line(A[0], A[1], B[0], B[1]) + line(B[0], B[1], C[0], C[1]) + line(C[0], C[1], D[0], D[1]) + line(D[0], D[1], A[0], A[1]);
+  p += line(A[0], A[1], C[0], C[1]) + line(B[0], B[1], D[0], D[1]);
+  p += txt(160, 18, "A") + txt(72, 202, "B") + txt(248, 202, "C") + txt(264, 106, "D") + txt(172, 136, "E");
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q126() {
+  // Triangle ABC with incircle (centre O) touching AB at E, AC at F, BC at D.
+  let p = "";
+  p += line(160, 55, 70, 205) + line(70, 205, 250, 205) + line(250, 205, 160, 55);
+  p += circ(160, 150, 42);
+  p += txt(160, 41, "A") + txt(58, 222, "B") + txt(262, 222, "C") + txt(160, 146, "O");
+  p += txt(104, 122, "E") + txt(216, 122, "F") + txt(160, 226, "D");
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q134() {
+  // Two triangles ABL and CDL sharing vertex L; A top-left, B bottom-left,
+  // L right; C bottom-right, D top-right, L left.
+  let p = "";
+  p += line(70, 60, 70, 200) + line(70, 60, 160, 130) + line(70, 200, 160, 130);
+  p += line(250, 200, 250, 60) + line(250, 200, 160, 130) + line(250, 60, 160, 130);
+  p += txt(58, 56, "A") + txt(58, 222, "B") + txt(172, 126, "L") + txt(262, 222, "C") + txt(262, 56, "D");
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q139Q140() {
+  // Triangle ABC, AD vertical median, G centroid on AD, F and E on AC
+  // (F above, E below), BE median through G to E, GE, DE; side 6 cm.
+  let p = "";
+  p += line(160, 55, 70, 205) + line(70, 205, 250, 205) + line(250, 205, 160, 55);
+  p += line(160, 55, 160, 205) + line(70, 205, 205, 130) + line(160, 205, 205, 130);
+  p += txt(160, 41, "A") + txt(58, 222, "B") + txt(262, 222, "C") + txt(160, 226, "D");
+  p += txt(148, 106, "G") + txt(220, 92, "F") + txt(220, 126, "E");
+  p += txt(160, 240, "AB = BC = CA = 6 cm");
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q143Q144() {
+  // Circle centre O, horizontal diameter BE, C on circle (bottom-left),
+  // F on circle (bottom-right), D just below O inside, OD vertical,
+  // CD and DF drawn, right angle at D; OD = 7, OC = 25, BE ∥ CF.
+  let p = circ(160, 125, 95);
+  const O = [160, 125], B = [65, 125], E = [255, 125], C = [95, 195], F = [225, 195], D = [160, 150];
+  p += line(B[0], B[1], E[0], E[1]);
+  p += line(O[0], O[1], D[0], D[1]) + line(C[0], C[1], D[0], D[1]) + line(D[0], D[1], F[0], F[1]);
+  p += line(C[0], C[1], F[0], F[1]);
+  p += raSquare(160, 150, -1, -1);
+  p += txt(160, 112, "O") + txt(52, 121, "B") + txt(268, 121, "E") + txt(82, 212, "C") + txt(238, 212, "F") + txt(174, 154, "D");
+  p += txt(146, 140, "OD = 7 সে.মি.", "end") + txt(126, 178, "OC = 25 সে.মি.", "end");
+  return svgOpen() + p + "</svg>";
+}
+
+// ---- Symmetry / letter / shape customs (¹⁴.³) ----
+function customS3Q1() {
+  // Vertical and horizontal ovals crossing at the centre (plus/cross shape).
+  return svgOpen() + ell(160, 125, 55, 95) + ell(160, 125, 95, 55) + "</svg>";
+}
+function customS3Q13() {
+  // Four circle options: a) 3 radii dividing circle into 3 equal parts;
+  // b) circle with + inside; c) circle with small filled dot outside centre + P;
+  // d) circle with small filled dot at centre.
+  let p = "";
+  const cx = [55, 130, 205, 280];
+  p += circ(cx[0], 100, 32);
+  for (const a of [-90, 30, 150]) {
+    const r = (a * Math.PI) / 180;
+    p += line(cx[0], 100, Math.round(cx[0] + 32 * Math.cos(r)), Math.round(100 + 32 * Math.sin(r)), 1.5);
+  }
+  p += circ(cx[1], 100, 32) + line(cx[1] - 18, 100, cx[1] + 18, 100, 1.5) + line(cx[1], 82, cx[1], 118, 1.5);
+  p += circ(cx[2], 100, 32) + dot(cx[2] + 14, 82, 4) + txt(cx[2] + 22, 72, "P");
+  p += circ(cx[3], 100, 32) + dot(cx[3], 100, 4);
+  p += txt(cx[0], 155, "ক") + txt(cx[1], 155, "খ") + txt(cx[2], 155, "গ") + txt(cx[3], 155, "ঘ");
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q24() {
+  // Regular hexagon, vertices top and bottom.
+  return svgOpen() + poly(ptsStr(regPoly(160, 125, 85, 6, -90))) + "</svg>";
+}
+function customS3Q29() { return svgOpen() + big(160, 180, "P", 140) + "</svg>"; }
+function quatrefoil(cx, cy, r, lines) {
+  // Four-petal flower: 4 circles around centre.
+  let p = "";
+  for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]])
+    p += circ(cx + dx * r * 0.55, cy + dy * r * 0.55, r * 0.55, "none", 1.5);
+  if (lines.includes("v")) p += line(cx, cy - r, cx, cy + r, 1.5);
+  if (lines.includes("h")) p += line(cx - r, cy, cx + r, cy, 1.5);
+  if (lines.includes("d1")) p += line(cx - r * 0.7, cy - r * 0.7, cx + r * 0.7, cy + r * 0.7, 1.5);
+  if (lines.includes("d2")) p += line(cx + r * 0.7, cy - r * 0.7, cx - r * 0.7, cy + r * 0.7, 1.5);
+  return p;
+}
+function customS3Q30() {
+  // Four quatrefoils: a) 4 lines, b) vertical+horizontal, c) 2 diagonals, d) 1 horizontal.
+  let p = "";
+  p += quatrefoil(80, 70, 45, ["v", "h", "d1", "d2"]) + txt(80, 140, "ক");
+  p += quatrefoil(240, 70, 45, ["v", "h"]) + txt(240, 140, "খ");
+  p += quatrefoil(80, 190, 45, ["d1", "d2"]) + txt(80, 240, "গ");
+  p += quatrefoil(240, 190, 45, ["h"]) + txt(240, 240, "ঘ");
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q31() {
+  // Lollipop/key: vertical stem with loop on top.
+  let p = circ(160, 70, 34) + line(160, 104, 160, 210);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q32() {
+  // Arrow pointing right.
+  let p = line(60, 125, 230, 125, 4) + poly("230,105 230,145 275,125", "none");
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q35() {
+  // Left half bow-tie: '>' shape with vertical fold line on the left.
+  let p = poly("110,60 110,190 230,125") + line(110, 60, 110, 190, 2, true);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q36() {
+  // Triangle with diagonal (dash) fold line.
+  let p = poly("160,50 70,205 250,205") + line(160, 50, 160, 205, 2, true);
+  return svgOpen() + p + "</svg>";
+}
+function house(cx, cy, w, h, win) {
+  // House: triangular roof, rectangular body, door in middle; win: 'left'|'both'|'none'.
+  let p = "";
+  p += poly(`${cx - w / 2},${cy - h * 0.45} ${cx},${cy - h * 0.85} ${cx + w / 2},${cy - h * 0.45}`);
+  p += poly(`${cx - w / 2},${cy - h * 0.45} ${cx + w / 2},${cy - h * 0.45} ${cx + w / 2},${cy + h / 2} ${cx - w / 2},${cy + h / 2}`);
+  p += poly(`${cx - w * 0.09},${cy + h * 0.1} ${cx + w * 0.09},${cy + h * 0.1} ${cx + w * 0.09},${cy + h / 2} ${cx - w * 0.09},${cy + h / 2}`);
+  if (win === "left" || win === "both")
+    p += `<rect x="${cx - w * 0.36}" y="${cy - h * 0.2}" width="22" height="22" fill="none" stroke="#1a1a1a" stroke-width="2"/>`;
+  if (win === "both")
+    p += `<rect x="${cx + w * 0.36 - 22}" y="${cy - h * 0.2}" width="22" height="22" fill="none" stroke="#1a1a1a" stroke-width="2"/>`;
+  return p;
+}
+function customS3Q37() {
+  // House with vertical dash symmetry line through roof apex and door,
+  // one small square window on the left wall.
+  let p = house(160, 140, 170, 130, "left");
+  p += line(160, 30, 160, 210, 2, true);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q38() {
+  // Anchor.
+  let p = "";
+  p += circ(160, 60, 18) + line(160, 78, 160, 200) + line(110, 90, 210, 90, 3);
+  p += path("M 90 130 Q 160 215 230 130", 3);
+  p += line(90, 130, 90, 112, 3) + line(230, 130, 230, 112, 3);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q39() {
+  // Plus/cross with a square outline at the centre.
+  let p = poly("140,30 180,30 180,105 255,105 255,145 180,145 180,220 140,220 140,145 65,145 65,105 140,105");
+  p += `<rect x="140" y="105" width="40" height="40" fill="none" stroke="#1a1a1a" stroke-width="2"/>`;
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q40() {
+  // Parallelogram slanting up-right, vertical dash fold line on the left.
+  let p = poly("110,200 200,60 260,60 170,200") + line(110, 60, 110, 200, 2, true);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q41() {
+  // Key-like shape: vertical stem with circular loop on top and a small
+  // horizontal bar.
+  let p = circ(160, 60, 26) + line(160, 86, 160, 215) + line(120, 120, 200, 120, 2);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q43() {
+  // Semicircle — left half of a circle, vertical dash diameter on the right.
+  let p = path("M 160 40 A 85 85 0 0 0 160 210 Z", 2) + line(160, 40, 160, 210, 2, true);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q45() {
+  // Coordinate system: X, X′, Y, Y′ axes, O origin, line AOB diagonal
+  // (A top-right through O to B bottom-left), zigzag 'W' in top-left quadrant.
+  let p = "";
+  p += line(30, 125, 290, 125) + line(160, 20, 160, 230);
+  p += txt(300, 130, "X", "start") + txt(22, 130, "X′", "end") + txt(168, 18, "Y") + txt(168, 238, "Y′");
+  p += txt(148, 140, "O");
+  p += line(240, 45, 80, 205) + txt(252, 42, "A") + txt(68, 222, "B");
+  p += path("M 80 60 L 100 90 L 120 60 L 140 90", 2);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q46() {
+  // Circle with inscribed equilateral triangle (apex top), tick marks on sides.
+  let p = circ(160, 130, 90);
+  const T = regPoly(160, 130, 90, 3, -90);
+  p += poly(ptsStr(T));
+  for (let i = 0; i < 3; i++) {
+    const a = T[i], b = T[(i + 1) % 3];
+    p += tickAt(Math.round((a[0] + b[0]) / 2), Math.round((a[1] + b[1]) / 2));
+  }
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q47() {
+  let p = "";
+  const letters = ["I", "E", "K", "F"], labs = ["a", "b", "c", "d"];
+  letters.forEach((L, i) => {
+    const x = 55 + i * 75;
+    p += big(x, 130, L, 80) + txt(x, 175, labs[i]);
+  });
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q49Q50Q51() {
+  // Fig ক: right triangle (vertical side right, base bottom, hypotenuse from
+  // top to bottom-left), arc inside, vertical dash fold line right.
+  // Fig খ: 'D'-like shape with vertical dash fold line right.
+  let p = "";
+  p += line(140, 50, 140, 200) + line(140, 200, 40, 200) + line(140, 50, 40, 200);
+  p += path("M 120 80 Q 90 130 95 190", 1.5) + line(152, 50, 152, 200, 2, true);
+  p += txt(90, 232, "চিত্র ক");
+  p += path("M 210 60 L 210 190 Q 280 190 280 125 Q 280 60 210 60 Z", 2) + line(292, 60, 292, 190, 2, true);
+  p += txt(245, 232, "চিত্র খ");
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q52Q53() {
+  let p = "";
+  const letters = ["A", "B", "H", "I"];
+  letters.forEach((L, i) => {
+    const x = 55 + i * 75;
+    p += big(x, 130, L, 80) + txt(x, 175, String(i + 1));
+  });
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q60() {
+  return svgOpen() + circ(160, 125, 90) + txt(160, 112, "O") + "</svg>";
+}
+function customS3Q69() {
+  // 3×3 grid; centre + 4 edge-midpoint squares filled (plus of 5 squares).
+  let p = "";
+  const filled = [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const x = 85 + c * 50, y = 50 + r * 50;
+    const f = filled.some(([fr, fc]) => fr === r && fc === c);
+    p += `<rect x="${x}" y="${y}" width="50" height="50" fill="${f ? "#1a1a1a" : "none"}" stroke="#1a1a1a" stroke-width="2"/>`;
+  }
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q78() {
+  const T = regPoly(160, 135, 90, 3, -90);
+  return svgOpen() + poly(ptsStr(T)) + "</svg>";
+}
+function customS3Q82() {
+  // Four options: a) diamond with small diamond inside; b) triangle with +;
+  // c) cube (3D); d) circle with Z inside.
+  let p = "";
+  p += poly("80,35 115,70 80,105 45,70") + poly("80,55 95,70 80,85 65,70");
+  p += txt(80, 140, "ক");
+  p += poly("240,35 205,105 275,105") + line(240, 70, 240, 92, 1.5) + line(229, 81, 251, 81, 1.5);
+  p += txt(240, 140, "খ");
+  p += poly("45,170 95,170 95,220 45,220") + poly("45,170 65,150 115,150 95,170") + poly("95,170 115,150 115,200 95,220") + line(65, 150, 65, 200, 1.5) + line(65, 200, 45, 220, 1.5);
+  p += txt(80, 245, "গ");
+  p += circ(240, 195, 35) + big(240, 212, "Z", 40);
+  p += txt(240, 245, "ঘ");
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q83() {
+  // 4-pointed star (paper-plane shape).
+  return svgOpen() + poly("160,35 180,105 245,125 180,145 160,215 140,145 75,125 140,105") + "</svg>";
+}
+function customS3Q85() {
+  // 6-pointed star with a dash line.
+  const a = regPoly(160, 125, 90, 3, -90), b = regPoly(160, 125, 90, 3, 90);
+  let p = poly(ptsStr(a)) + poly(ptsStr(b));
+  p += line(70, 125, 250, 125, 2, true);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q87() {
+  return svgOpen() + poly(ptsStr(regPoly(160, 125, 88, 8, 0))) + "</svg>";
+}
+function customS3Q88Q89() {
+  return svgOpen() + `<rect x="70" y="55" width="180" height="140" fill="none" stroke="#1a1a1a" stroke-width="2"/>` + "</svg>";
+}
+function customS3Q90Q91Q92() {
+  // Lemon cross-section: 8 segments radiating from the centre.
+  let p = ell(160, 125, 105, 70);
+  for (let i = 0; i < 8; i++) {
+    const a = (i * 45 * Math.PI) / 180;
+    p += line(160, 125, Math.round(160 + 100 * Math.cos(a)), Math.round(125 + 65 * Math.sin(a)), 1.5);
+  }
+  p += circ(160, 125, 8);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q93() {
+  return svgOpen() + house(160, 140, 170, 130, "none") + "</svg>";
+}
+function customS3Q94() {
+  // Four options: a) cube wireframe; b) concentric circles (target, 3);
+  // c) letter R; d) regular hexagon with horizontal line.
+  let p = "";
+  p += poly("45,55 95,55 95,105 45,105") + poly("45,55 65,35 115,35 95,55") + poly("95,55 115,35 115,85 95,105") + line(65, 35, 65, 85, 1.5) + line(65, 85, 45, 105, 1.5);
+  p += txt(80, 140, "ক");
+  p += circ(240, 80, 32) + circ(240, 80, 21) + circ(240, 80, 10);
+  p += txt(240, 140, "খ");
+  p += big(80, 215, "R", 64);
+  p += txt(80, 245, "গ");
+  p += poly(ptsStr(regPoly(240, 195, 38, 6, -90))) + line(202, 195, 278, 195, 1.5);
+  p += txt(240, 245, "ঘ");
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q96() {
+  // Thick diagonal arrow pointing up-right.
+  let p = line(70, 200, 200, 70, 10) + poly("200,45 200,105 260,45");
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q97() {
+  // Quarter circle (90° sector): vertical straight edge left, horizontal
+  // straight edge bottom, arc from top of vertical edge to right end of
+  // horizontal edge.
+  let p = path("M 80 50 L 80 200 L 240 200 A 160 160 0 0 1 80 50 Z", 2);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q102() { return svgOpen() + big(160, 185, "X", 150) + "</svg>"; }
+function customS3Q104() {
+  let p = `<rect x="80" y="45" width="160" height="160" fill="none" stroke="#1a1a1a" stroke-width="2"/>`;
+  p += line(80, 45, 240, 205) + line(240, 45, 80, 205);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q107Q108() {
+  // Four-armed pinwheel/swastika-like symbol: central square, four arms
+  // bent in the same rotational direction.
+  let p = `<rect x="140" y="105" width="40" height="40" fill="none" stroke="#1a1a1a" stroke-width="2"/>`;
+  p += path("M 140 105 L 140 55 L 190 55", 2) + path("M 180 105 L 230 105 L 230 155", 2);
+  p += path("M 180 145 L 180 195 L 130 195", 2) + path("M 140 145 L 90 145 L 90 95", 2);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q109Q110() {
+  // Square with diagonals (X), central regular hexagon (vertices top/bottom,
+  // vertices on the diagonals), small circle on the top-right→bottom-left
+  // diagonal near the top-right corner.
+  let p = `<rect x="80" y="45" width="160" height="160" fill="none" stroke="#1a1a1a" stroke-width="2"/>`;
+  p += line(80, 45, 240, 205) + line(240, 45, 80, 205);
+  p += poly(ptsStr(regPoly(160, 125, 52, 6, -90)));
+  p += circ(215, 70, 10);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q111Q112Q113() {
+  let p = "";
+  const letters = ["D", "V", "O", "N"];
+  letters.forEach((L, i) => {
+    const x = 50 + i * 75;
+    p += big(x, 130, L, 80) + txt(x, 175, "চিত্র-" + (i + 1));
+  });
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q114Q115Q116() {
+  let p = poly(ptsStr(regPoly(160, 125, 88, 8, 0)));
+  p += line(72, 125, 248, 125, 2, true);
+  return svgOpen() + p + "</svg>";
+}
+function customS3Q117Q118() {
+  // Angular bent arrow/chevron polygon pointing bottom-left, thick, notched.
+  return svgOpen() + poly("230,40 270,80 180,130 200,170 90,220 70,180 130,150 60,110 120,60") + "</svg>";
+}
+function customS3Q122Q123Q124() {
+  // Central small circle, three identical rhombus 'petals' at 120°
+  // (one up, one bottom-left, one bottom-right), each with a diagonal line.
+  let p = circ(160, 125, 16);
+  for (let i = 0; i < 3; i++) {
+    const a = (-90 + i * 120) * Math.PI / 180;
+    const cx = 160 + 55 * Math.cos(a), cy = 125 + 55 * Math.sin(a);
+    const ux = Math.cos(a), uy = Math.sin(a), vx = -uy, vy = ux;
+    const tip = [cx + 30 * ux, cy + 30 * uy], base = [cx - 30 * ux, cy - 30 * uy];
+    const s1 = [cx + 20 * vx, cy + 20 * vy], s2 = [cx - 20 * vx, cy - 20 * vy];
+    p += poly(ptsStr([tip, s1, base, s2]));
+    p += line(tip[0], tip[1], base[0], base[1], 1.5);
+  }
+  return svgOpen() + p + "</svg>";
+}
+
+// ---- Custom dispatch ----
+const CUSTOM = {
+  mathCh14s1Q27Q28: customS1Q27Q28,
+  mathCh14s1Q36Q37Q38: customS1Q36Q37Q38,
+  mathCh14s2Q10Q11: customS2Q10Q11,
+  mathCh14s2Q15: customS2Q15,
+  mathCh14s2Q18: customS2Q18,
+  mathCh14s2Q19: customS2Q19,
+  mathCh14s2Q24: customS2Q24,
+  mathCh14s2Q25: customS2Q25,
+  mathCh14s2Q33Q34Q35: customS2Q33Q34Q35,
+  mathCh14s2Q36Q37Q38: customS2Q36Q37Q38,
+  mathCh14s2Q41: customS2Q41,
+  mathCh14s2Q42: customS2Q42,
+  mathCh14s2Q44: customS2Q44,
+  mathCh14s2Q45Q46Q47: customS2Q45Q46Q47,
+  mathCh14s3Q1: customS3Q1,
+  mathCh14s3Q13: customS3Q13,
+  mathCh14s3Q24: customS3Q24,
+  mathCh14s3Q29: customS3Q29,
+  mathCh14s3Q30: customS3Q30,
+  mathCh14s3Q31: customS3Q31,
+  mathCh14s3Q32: customS3Q32,
+  mathCh14s3Q35: customS3Q35,
+  mathCh14s3Q36: customS3Q36,
+  mathCh14s3Q37: customS3Q37,
+  mathCh14s3Q38: customS3Q38,
+  mathCh14s3Q39: customS3Q39,
+  mathCh14s3Q40: customS3Q40,
+  mathCh14s3Q41: customS3Q41,
+  mathCh14s3Q43: customS3Q43,
+  mathCh14s3Q45: customS3Q45,
+  mathCh14s3Q46: customS3Q46,
+  mathCh14s3Q47: customS3Q47,
+  mathCh14s3Q49Q50Q51: customS3Q49Q50Q51,
+  mathCh14s3Q52Q53: customS3Q52Q53,
+  mathCh14s3Q60: customS3Q60,
+  mathCh14s3Q69: customS3Q69,
+  mathCh14s3Q78: customS3Q78,
+  mathCh14s3Q82: customS3Q82,
+  mathCh14s3Q83: customS3Q83,
+  mathCh14s3Q85: customS3Q85,
+  mathCh14s3Q87: customS3Q87,
+  mathCh14s3Q88Q89: customS3Q88Q89,
+  mathCh14s3Q90Q91Q92: customS3Q90Q91Q92,
+  mathCh14s3Q93: customS3Q93,
+  mathCh14s3Q94: customS3Q94,
+  mathCh14s3Q96: customS3Q96,
+  mathCh14s3Q97: customS3Q97,
+  mathCh14s3Q102: customS3Q102,
+  mathCh14s3Q104: customS3Q104,
+  mathCh14s3Q107Q108: customS3Q107Q108,
+  mathCh14s3Q109Q110: customS3Q109Q110,
+  mathCh14s3Q111Q112Q113: customS3Q111Q112Q113,
+  mathCh14s3Q114Q115Q116: customS3Q114Q115Q116,
+  mathCh14s3Q117Q118: customS3Q117Q118,
+  mathCh14s3Q122Q123Q124: customS3Q122Q123Q124,
+  mathCh14s3Q125: customS3Q125,
+  mathCh14s3Q126: customS3Q126,
+  mathCh14s3Q134: customS3Q134,
+  mathCh14s3Q139Q140: customS3Q139Q140,
+  mathCh14s3Q143Q144: customS3Q143Q144,
+};
+
+function drawMathCh14(kind) {
+  if (CUSTOM[kind]) return CUSTOM[kind]();
+  if (SPECS[kind]) return tri(SPECS[kind]);
+  return "";
+}
+    return drawMathCh14(kind);
+  })();
+  if (mathCh14Svg) return mathCh14Svg;
   return "";
 }
 
