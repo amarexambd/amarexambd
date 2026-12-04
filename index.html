@@ -4,7 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-credit" />
+    <meta name="app-build" content="2026-12-04-rewire" />
+    <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <meta name="description" content="Amar Exam BD — আমার এক্সাম বিডি। SSC, HSC, ভর্তি পরীক্ষা, BCS ও সরকারি চাকরির পরীক্ষার জন্য MCQ মক টেস্ট, বিগত বছরের প্রশ্ন ও PDF।" />
     <link rel="icon" href="data:," />
     <title>Amar Exam BD — আমার এক্সাম বিডি</title>
@@ -250,6 +251,7 @@
       .card[aria-expanded="true"] .open-line svg { transform: rotate(180deg); }
       .card .open-line svg.arr { transition: none; }
       .card[aria-expanded="true"] .open-line svg.arr { transform: none; }
+      .sheet-subopt { border-style: dashed; text-decoration: none; }
 
       .note {
         display: none;
@@ -379,22 +381,6 @@
       .search-result .sr-title { font-weight: 700; font-size: .97rem; line-height: 1.45; }
       .search-result .sr-sub { color: var(--ink-2); font-size: .82rem; font-weight: 600; line-height: 1.4; }
       .search-none { margin: 0; padding: 12px 14px; color: var(--ink-2); font-size: .92rem; }
-      /* ---------- আজকের প্রশ্ন — হোমপেজের কমপ্যাক্ট কার্ড ---------- */
-      .qotd-card {
-        background: var(--surface); border: 1px solid var(--line);
-        border-radius: 16px; box-shadow: var(--shadow);
-        padding: 20px 20px 18px; margin-top: 18px; max-width: 760px;
-      }
-      .qotd-meta {
-        margin: 0 0 10px; color: var(--green-deep); font-weight: 700;
-        font-size: .88rem; line-height: 1.5;
-      }
-      @media (prefers-color-scheme: dark) { .qotd-meta { color: var(--green); } }
-      .qotd-card .mcq-opts { display: grid; gap: 9px; }
-      .qotd-card .tips { margin-bottom: 4px; }
-      .qotd-loading { margin: 0; color: var(--ink-2); font-size: .95rem; }
-      #qotd-reveal { margin-top: 14px; }
-      @media (max-width: 640px) { .qotd-card { padding: 16px 15px 14px; } }
       /* ---------- টেস্টের পূর্ণমান বাছাই (সেটআপ) ---------- */
       .setup-opts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
       .setup-opt {
@@ -769,16 +755,6 @@
     </section>
 
     <main class="wrap-main">
-
-      <section id="qotd" aria-label="আজকের প্রশ্ন">
-        <div class="sec-head" style="margin-top:36px">
-          <h2>আজকের প্রশ্ন</h2>
-          <p>প্রতিদিন একটি করে প্রশ্ন — উত্তর দেখার আগে নিজে ভেবে নিন।</p>
-        </div>
-        <div class="qotd-card" id="qotd-card">
-          <p class="qotd-loading">প্রশ্ন লোড হচ্ছে…</p>
-        </div>
-      </section>
 
       <div class="sec-head">
         <h2>পরীক্ষার বিভাগসমূহ</h2>
@@ -1419,7 +1395,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-credit";
+          return v || "2026-12-04-rewire";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0 };
@@ -1449,6 +1425,7 @@
           sc.async = true;
           sc.onload = function () {
             bankState[which] = 2;
+            maybeApplySheetQuestions(which);
             bankUi[which] = false;
             bankOverlay("hide");
             var ws = bankWaiters[which];
@@ -1485,6 +1462,266 @@
           if (window.requestIdleCallback) requestIdleCallback(pf, { timeout: 5000 });
           else setTimeout(pf, 2500);
         });
+
+        /* ---------- নিয়ন্ত্রণ শিট (Google Sheet) — মেনু, লেখা ও নিজের প্রশ্ন ----------
+           ব্যবহারকারী নিজের Google Sheet থেকে সাইটের মেনু, লেখা আর
+           বাড়তি প্রশ্ন নিয়ন্ত্রণ করেন — শিটে বদলালেই সাইটে বদলে যায়।
+           শিট: "Amar Exam BD - নিজের প্রশ্ন" — তিনটি ট্যাব: মেনু, লেখা,
+           Sheet1 (প্রশ্ন)। শিটের CSV সরাসরি fetch করা যায় না — Google-এর
+           gviz ঠিকানায় CORS হেডার নেই, তাই ব্রাউজার fetch আটকে দেয়।
+           তাই gviz-এর JSON উত্তর <script> ট্যাগ দিয়ে আনা হয় (script
+           ট্যাগে CORS লাগে না) — একই শিট, একই ট্যাব, কোনো সার্ভার নেই।
+           শিট না খুললে, নেট না থাকলে বা শিট খালি থাকলে কিছুই বদলায় না —
+           সাইট আগের মতোই নিজের লেখা আর প্রশ্নব্যাংক দিয়ে চলবে। */
+        var SHEET_ID = "1LjcHeni6qbj28tSTtvD4qyvQzTH35qnFQ4calXKv6Cs";
+        var SHEET_TABS = { menu: "%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%81", lekhya: "%E0%A6%B2%E0%A7%87%E0%A6%96%E0%A6%BE", proshno: "Sheet1" };
+        var sheetData = { menu: null, lekhya: null, proshno: null };
+        var sheetAppliedBank = { ssc: false, bcs: false };
+        var sheetPendingFinish = null;
+        if (!window.google) window.google = {};
+        if (!window.google.visualization) window.google.visualization = {};
+        if (!window.google.visualization.Query) window.google.visualization.Query = {};
+        window.google.visualization.Query.setResponse = function (resp) {
+          if (sheetPendingFinish) { var f = sheetPendingFinish; sheetPendingFinish = null; f(resp); }
+        };
+        function sheetJsonUrl(tab) {
+          return "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=" + SHEET_TABS[tab] + "&_=" + Math.floor(Date.now() / 3600000);
+        }
+        function sheetRowsFromTable(resp) {
+          if (!resp || resp.status !== "ok" || !resp.table || !resp.table.rows) return [];
+          var rows = resp.table.rows;
+          var out = [];
+          rows.forEach(function (r) {
+            out.push((r.c || []).map(function (c) { return c && c.v != null ? String(c.v) : ""; }));
+          });
+          if (!out.length) return [];
+          var head = out[0].map(function (h) { return (h || "").trim(); });
+          var objs = [];
+          for (var i = 1; i < out.length; i++) {
+            var r = out[i];
+            if (r.every(function (c) { return !(c || "").trim(); })) continue;
+            var o = {};
+            head.forEach(function (h, j) { o[h] = (r[j] || "").trim(); });
+            objs.push(o);
+          }
+          return objs;
+        }
+        function loadOneSheetTab(tab, done) {
+          var finished = false;
+          var to = setTimeout(function () { finish(null); }, 15000);
+          function finish(resp) {
+            if (finished) return;
+            finished = true;
+            clearTimeout(to);
+            sheetData[tab] = resp ? sheetRowsFromTable(resp) : null;
+            if (tab === "menu" && sheetData.menu) applySheetMenu(sheetData.menu);
+            if (tab === "lekhya" && sheetData.lekhya) applySheetLekhya(sheetData.lekhya);
+            if (tab === "proshno") { maybeApplySheetQuestions("ssc"); maybeApplySheetQuestions("bcs"); }
+            done();
+          }
+          sheetPendingFinish = finish;
+          var sc = document.createElement("script");
+          sc.src = sheetJsonUrl(tab);
+          sc.async = true;
+          sc.onerror = function () { if (sc.parentNode) sc.parentNode.removeChild(sc); finish(null); };
+          sc.onload = function () { if (sc.parentNode) sc.parentNode.removeChild(sc); };
+          document.body.appendChild(sc);
+        }
+        function loadSheetTabs() {
+          var tabs = ["menu", "lekhya", "proshno"];
+          var i = 0;
+          function next() {
+            if (i >= tabs.length) return;
+            loadOneSheetTab(tabs[i++], next);
+          }
+          next();
+        }
+        var SHEET_NOTE_BY_SECTION = { "Admission": "note-admission", "Govt Jobs": "note-govt", "Daily Quiz": "note-daily", "PDF Library": "note-pdf", "Routine & Syllabus": "note-routine" };
+        function menuCardEl(name) {
+          if (name === "SSC") return el("card-ssc");
+          if (name === "HSC") return el("card-hsc");
+          if (name === "BCS") return el("card-bcs");
+          var note = SHEET_NOTE_BY_SECTION[name];
+          if (!note) return null;
+          return document.querySelector('#cards [data-note="' + note + '"]');
+        }
+        function menuPillEl(name) {
+          var map = { "SSC": '[data-goto="view-ssc"]', "HSC": '[data-goto="view-hsc"]', "BCS": '[data-goto="view-bcs"]', "Admission": '[data-goto-note="note-admission"]', "Govt Jobs": '[data-goto-note="note-govt"]', "Daily Quiz": '[data-goto-note="note-daily"]' };
+          var sel = map[name];
+          return sel ? document.querySelector(".hero-tags " + sel) : null;
+        }
+        function sheetHideValue(v) { return /^(না|no|false|0)$/i.test((v || "").trim()); }
+        var LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>';
+        function sheetSuboptCard(row, parentName) {
+          var name = (row["নাম"] || "").trim();
+          var link = (row["লিংক"] || "").trim();
+          if (!name) return null;
+          var card = link ? document.createElement("a") : document.createElement("div");
+          if (link) { card.href = link; card.target = "_blank"; card.rel = "noopener"; }
+          card.className = "card sheet-subopt";
+          card.innerHTML =
+            '<span class="card-top"><span class="card-icon" aria-hidden="true">' + LINK_ICON + '</span>' +
+            '<span class="badge">' + esc(parentName) + "</span></span>" +
+            "<h3>" + esc(name) + "</h3>" +
+            "<p>" + esc(parentName) + " বিভাগের ভিতরে</p>" +
+            (link ? '<span class="open-line">খুলুন ' + ARR + "</span>" : "");
+          return card;
+        }
+        function applySheetMenu(rows) {
+          var hidden = {};
+          rows.forEach(function (row) {
+            var name = (row["নাম"] || "").trim();
+            if (!name || (row["ধরন"] || "").trim() !== "বিভাগ") return;
+            var show = !sheetHideValue(row["দেখাবে"]);
+            var card = menuCardEl(name);
+            if (card) card.style.display = show ? "" : "none";
+            var pill = menuPillEl(name);
+            if (pill) pill.style.display = show ? "" : "none";
+            var noteId = SHEET_NOTE_BY_SECTION[name];
+            if (noteId && !show) { var n = el(noteId); if (n) n.classList.remove("show"); }
+            if (!show) hidden[name] = true;
+          });
+          document.querySelectorAll(".sheet-subopt").forEach(function (n) { n.remove(); });
+          var anchors = {};
+          rows.forEach(function (row) {
+            if ((row["ধরন"] || "").trim() !== "সাব-অপশন") return;
+            if (sheetHideValue(row["দেখাবে"])) return;
+            var parent = (row["ভিতরে"] || "").trim();
+            if (!parent || hidden[parent]) return;
+            var card = menuCardEl(parent);
+            if (!card || !card.parentNode) return;
+            var sub = sheetSuboptCard(row, parent);
+            if (!sub) return;
+            var anchor = anchors[parent] || card;
+            anchor.parentNode.insertBefore(sub, anchor.nextSibling);
+            anchors[parent] = sub;
+          });
+        }
+        function sheetCardDescEl(name) {
+          if (name === "SSC") return document.querySelector("#card-ssc p");
+          if (name === "HSC") return document.querySelector("#card-hsc p");
+          if (name === "BCS") return document.querySelector("#card-bcs p");
+          var note = SHEET_NOTE_BY_SECTION[name];
+          if (!note) return null;
+          var card = document.querySelector('#cards [data-note="' + note + '"]');
+          return card ? card.querySelector("p") : null;
+        }
+        function sheetNoteText(noteEl, v) {
+          if (!noteEl) return;
+          var i = v.indexOf("।");
+          if (i === -1) { noteEl.innerHTML = "<strong>" + esc(v) + "</strong>"; return; }
+          noteEl.innerHTML = "<strong>" + esc(v.slice(0, i + 1)) + "</strong>" + esc(v.slice(i + 1));
+        }
+        function sheetSecHead(idx) {
+          var heads = document.querySelectorAll("#view-home .sec-head");
+          return heads[idx] || null;
+        }
+        function sheetStep(idx, part) {
+          var steps = document.querySelectorAll("#view-home .step");
+          var st = steps[idx];
+          return st ? st.querySelector(part) : null;
+        }
+        var LEKHYA_TARGETS = {
+          "হোমপেজ|শিরোনাম": function (v) {
+            var h = document.querySelector(".hero h2");
+            if (!h) return;
+            var e = esc(v);
+            h.innerHTML = e.indexOf("এক জায়গায়") !== -1 ? e.replace("এক জায়গায়", '<span class="hl">এক জায়গায়</span>') : e;
+          },
+          "হোমপেজ|টিকার": function (v) { document.querySelectorAll(".ticker-item").forEach(function (t) { t.textContent = v; }); },
+          "হোমপেজ|ট্যাগলাইন": function (v) { var t = document.querySelector(".tagline"); if (t) t.textContent = v; },
+          "হোমপেজ|বিভাগের পরিচিতি": function (v) { var h = sheetSecHead(0); var p = h && h.querySelector("p"); if (p) p.textContent = v; },
+          "বিভাগসমূহ|শিরোনাম": function (v) { var h = sheetSecHead(0); var t = h && h.querySelector("h2"); if (t) t.textContent = v; },
+          "SSC|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("SSC"); if (p) p.textContent = v; },
+          "HSC|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("HSC"); if (p) p.textContent = v; },
+          "Admission|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("Admission"); if (p) p.textContent = v; },
+          "BCS|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("BCS"); if (p) p.textContent = v; },
+          "Govt Jobs|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("Govt Jobs"); if (p) p.textContent = v; },
+          "Daily Quiz|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("Daily Quiz"); if (p) p.textContent = v; },
+          "PDF Library|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("PDF Library"); if (p) p.textContent = v; },
+          "Routine & Syllabus|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("Routine & Syllabus"); if (p) p.textContent = v; },
+          "Admission|নোট": function (v) { sheetNoteText(el("note-admission"), v); },
+          "Govt Jobs|নোট": function (v) { sheetNoteText(el("note-govt"), v); },
+          "Daily Quiz|নোট": function (v) { sheetNoteText(el("note-daily"), v); },
+          "PDF Library|নোট": function (v) { sheetNoteText(el("note-pdf"), v); },
+          "Routine & Syllabus|নোট": function (v) { sheetNoteText(el("note-routine"), v); },
+          "কীভাবে কাজ করবে|শিরোনাম": function (v) { var h = sheetSecHead(1); var t = h && h.querySelector("h2"); if (t) t.textContent = v; },
+          "কীভাবে কাজ করবে|বিবরণ": function (v) { var h = sheetSecHead(1); var p = h && h.querySelector("p"); if (p) p.textContent = v; },
+          "কীভাবে কাজ করবে|ধাপ ১ শিরোনাম": function (v) { var t = sheetStep(0, "h3"); if (t) t.textContent = v; },
+          "কীভাবে কাজ করবে|ধাপ ১ বিবরণ": function (v) { var t = sheetStep(0, "p"); if (t) t.textContent = v; },
+          "কীভাবে কাজ করবে|ধাপ ২ শিরোনাম": function (v) { var t = sheetStep(1, "h3"); if (t) t.textContent = v; },
+          "কীভাবে কাজ করবে|ধাপ ২ বিবরণ": function (v) { var t = sheetStep(1, "p"); if (t) t.textContent = v; },
+          "কীভাবে কাজ করবে|ধাপ ৩ শিরোনাম": function (v) { var t = sheetStep(2, "h3"); if (t) t.textContent = v; },
+          "কীভাবে কাজ করবে|ধাপ ৩ বিবরণ": function (v) { var t = sheetStep(2, "p"); if (t) t.textContent = v; },
+          "ফুটার|বিবরণ": function (v) { var p = document.querySelector("footer p"); if (p) p.textContent = v; },
+          "ফুটার|ট্যাগ": function (v) { var t = document.querySelector("footer .f-tag"); if (t) t.textContent = v; }
+        };
+        function applySheetLekhya(rows) {
+          rows.forEach(function (row) {
+            var key = (row["কোথায়"] || "").trim() + "|" + (row["জায়গা"] || "").trim();
+            var fn = LEKHYA_TARGETS[key];
+            var v = (row["লেখা"] || "").trim();
+            if (fn && v) fn(v);
+          });
+        }
+        function sheetAllSubjects() {
+          var out = [];
+          SSC_COMPULSORY.forEach(function (s) { out.push({ s: s, bank: "ssc" }); });
+          SSC_GROUPS.forEach(function (g) { (g.subjects || []).forEach(function (s) { out.push({ s: s, bank: "ssc" }); }); });
+          BCS_SUBJECTS.forEach(function (s) { out.push({ s: s, bank: "bcs" }); });
+          return out;
+        }
+        function sheetFindChapter(subjectName, chapterName) {
+          var subs = sheetAllSubjects();
+          for (var i = 0; i < subs.length; i++) {
+            if (subs[i].s.name !== subjectName) continue;
+            var chs = subs[i].s.chapters || [];
+            for (var j = 0; j < chs.length; j++) {
+              if (chs[j][0] === chapterName) return { s: subs[i].s, idx: j, bank: subs[i].bank };
+            }
+            return null;
+          }
+          return null;
+        }
+        function sheetAnswerIndex(ans, opts) {
+          var v = (ans || "").trim();
+          var map = { "ক": 0, "খ": 1, "গ": 2, "ঘ": 3, "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3, "A": 0, "B": 1, "C": 2, "D": 3 };
+          if (v in map) return map[v];
+          for (var i = 0; i < 4; i++) if (opts[i] === v) return i;
+          return -1;
+        }
+        function sheetBuildQuestion(row) {
+          var q = (row["প্রশ্ন"] || "").trim();
+          var opts = [(row["ক"] || "").trim(), (row["খ"] || "").trim(), (row["গ"] || "").trim(), (row["ঘ"] || "").trim()];
+          if (!q) return null;
+          for (var i = 0; i < 4; i++) if (!opts[i]) return null;
+          var a = sheetAnswerIndex(row["সঠিক উত্তর"], opts);
+          if (a < 0) return null;
+          var label = (row["বোর্ড/স্কুল"] || "").trim();
+          var stem = q;
+          if (label) {
+            stem += (label.charAt(0) === "[" && label.charAt(label.length - 1) === "]") ? " " + label : " [" + label + "]";
+          }
+          return { q: stem, o: opts, a: a, t: "" };
+        }
+        function maybeApplySheetQuestions(which) {
+          if (sheetAppliedBank[which] || !sheetData.proshno) return;
+          var bank = which === "bcs"
+            ? (typeof BCS_QUESTIONS !== "undefined" ? BCS_QUESTIONS : null)
+            : (typeof SSC_QUESTIONS !== "undefined" ? SSC_QUESTIONS : null);
+          if (!bank) return;
+          sheetData.proshno.forEach(function (row) {
+            var found = sheetFindChapter((row["বিষয়"] || "").trim(), (row["অধ্যায়"] || "").trim());
+            if (!found || found.bank !== which) return;
+            var qq = sheetBuildQuestion(row);
+            if (!qq) return;
+            var bid = bankIdOf(found.s), key = chKeyOf(found.s, found.idx);
+            if (bank[bid] && bank[bid][key]) bank[bid][key].push(qq);
+          });
+          sheetAppliedBank[which] = true;
+        }
+        /* শিট পড়া শুরু — পেজ খোলার পরপরই, ব্যাংক লোডের সঙ্গে সঙ্গে। */
+        loadSheetTabs();
 
         /* ---------- BCS English বর্ণনার লেখা — BCS_QUESTIONS ডেটা থেকে স্বয়ংক্রিয় ----------
            হোমপেজের ভূমিকা, BCS কার্ডের টপিক-তালিকা ও BCS ভিউয়ের নোট — তিনটিই
@@ -1797,10 +2034,13 @@
             if (arr2 && arr2.length && chNumOf(s, i2) > newestNum) newestNum = chNumOf(s, i2);
           });
           var isNewest = !!hasQuiz && chNumOf(s, idx) === newestNum;
+          /* সারির সংখ্যা: ব্যাংকে যতগুলো প্রশ্ন আছে ততগুলোই দেখায় —
+             শিট থেকে যোগ করা প্রশ্ন থাকলে সেগুলোও গুনতিতে আসে। */
+          var shownCount = (hasQuiz && bank[bid][chKey].length) ? bank[bid][chKey].length : ch[1];
           var info =
             '<div class="ch-info"><span class="ch-num" aria-hidden="true">' + toBn(chNumOf(s, idx)) + "</span>" +
             "<div><h3>অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + esc(ch[0]) + (isNewest ? '<span class="badge-new">নতুন</span>' : "") + "</h3>" +
-            "<p>" + toBn(ch[1]) + (isBcs ? "টি প্রশ্ন" : "টি বোর্ড প্রশ্ন") + "</p></div></div>";
+            "<p>" + toBn(shownCount) + (isBcs ? "টি প্রশ্ন" : "টি বোর্ড প্রশ্ন") + "</p></div></div>";
           var row;
           if (hasQuiz) {
             /* যেসব অধ্যায়ের প্রশ্ন আছে, সেগুলোর সারির পাশেই দুটি বোতাম
@@ -1935,68 +2175,6 @@
             if (!box.hidden && !e.target.closest(".home-search")) hideResults();
           });
         })();
-
-        /* ---------- আজকের প্রশ্ন — তারিখ দিয়ে নির্ধারিত (প্রতিদিন
-           সবার জন্য একই প্রশ্ন, পরের দিন বদলে যায়)। SSC ব্যাংকের
-           সব লাইভ প্রশ্নের সমতল তালিকা থেকে তারিখের হ্যাশ দিয়ে
-           একটা বাছাই হয়; প্রশ্নের ডেটা বা টেস্ট-লজিকে ছোঁয়া নেই।
-           উত্তর প্রথমে লুকানো — "উত্তর দেখুন" চাপলে সঠিক অপশন ও
-           ব্যাখ্যা দেখা যায়। */
-        function renderQotd() {
-          var sec = el("qotd");
-          var card = el("qotd-card");
-          if (!sec || !card) return;
-          if (typeof SSC_QUESTIONS === "undefined") { sec.hidden = true; return; }
-          var pool = [];
-          function collect(s) {
-            if (!s.quiz || !s.chapters) return;
-            var bid = bankIdOf(s);
-            if (!SSC_QUESTIONS[bid]) return;
-            s.chapters.forEach(function (ch, idx) {
-              var arr = SSC_QUESTIONS[bid][chKeyOf(s, idx)];
-              if (!arr) return;
-              arr.forEach(function (q) { pool.push({ s: s, idx: idx, q: q }); });
-            });
-          }
-          SSC_COMPULSORY.forEach(collect);
-          SSC_GROUPS.forEach(function (g) { (g.subjects || []).forEach(collect); });
-          if (!pool.length) { sec.hidden = true; return; }
-          var now = new Date();
-          var dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-          var pick = pool[((dayNum * 2654435761) % 4294967296) % pool.length];
-          var q = pick.q;
-          var optsHtml = "";
-          q.o.forEach(function (opt, oi) {
-            optsHtml +=
-              '<div class="mcq-opt" data-oi="' + oi + '">' +
-              '<span class="opt-mark" aria-hidden="true">' + MARKS[oi] + "</span>" +
-              "<span>" + optHtml(opt) + "</span>" +
-              (oi === q.a ? '<span class="correct-tag" hidden>সঠিক উত্তর</span>' : "") +
-              "</div>";
-          });
-          card.innerHTML =
-            '<p class="qotd-meta">' + esc(pick.s.name) + " • অধ্যায় " + toBn(chNumOf(pick.s, pick.idx)) + ": " + esc(pick.s.chapters[pick.idx][0]) + "</p>" +
-            '<p class="mcq-q">' + esc(q.q) + "</p>" +
-            figHtml(q) +
-            '<div class="mcq-opts">' + optsHtml + "</div>" +
-            '<div class="tips" id="qotd-tips" hidden>' + tipsHtml(q.t) + "</div>" +
-            '<button class="btn btn-solid btn-sm" type="button" id="qotd-reveal">উত্তর দেখুন</button>';
-          el("qotd-reveal").addEventListener("click", function () {
-            var correct = card.querySelector('.mcq-opt[data-oi="' + q.a + '"]');
-            if (correct) {
-              correct.classList.add("correct");
-              var tag = correct.querySelector(".correct-tag");
-              if (tag) tag.hidden = false;
-            }
-            var tips = el("qotd-tips");
-            if (tips) tips.hidden = false;
-            this.hidden = true;
-          });
-        }
-        loadBank("ssc", function (ok) {
-          if (ok) renderQotd();
-          else { var sec = el("qotd"); if (sec) sec.hidden = true; }
-        }, true);
 
         /* ---------- Chapter view (অধ্যায়ভিত্তিক MCQ তালিকা) ----------
            অধ্যায়ের সারির "MCQ দেখুন" বোতামে চাপ দিলে এই ভিউ খোলে —
