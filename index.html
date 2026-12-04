@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-bio-ch12" />
+    <meta name="app-build" content="2026-12-04-design-polish" />
     <meta name="description" content="Amar Exam BD — আমার এক্সাম বিডি। SSC, HSC, ভর্তি পরীক্ষা, BCS ও সরকারি চাকরির পরীক্ষার জন্য MCQ মক টেস্ট, বিগত বছরের প্রশ্ন ও PDF।" />
     <link rel="icon" href="data:," />
     <title>Amar Exam BD — আমার এক্সাম বিডি</title>
@@ -28,7 +28,8 @@
         --line: #d9e2db;
         --badge-bg: #fdf3d7;
         --badge-ink: #7a5b00;
-        --shadow: 0 1px 2px rgba(14, 42, 71, .06), 0 8px 24px rgba(14, 42, 71, .07);
+        --shadow: 0 1px 3px rgba(14, 42, 71, .07), 0 10px 28px rgba(14, 42, 71, .09);
+        --shadow-hover: 0 2px 4px rgba(14, 42, 71, .08), 0 18px 38px rgba(14, 42, 71, .14);
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -47,6 +48,7 @@
           --red: #ff7d8f;
           --red-soft: #3d1620;
           --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+          --shadow-hover: 0 2px 4px rgba(0,0,0,.45), 0 18px 38px rgba(0,0,0,.5);
         }
       }
       * { box-sizing: border-box; }
@@ -57,6 +59,7 @@
         background: var(--bg);
         color: var(--ink);
         line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
       }
       button { font: inherit; cursor: pointer; min-height: 2.25rem; }
 
@@ -88,29 +91,61 @@
 
       /* ---------- Hero ---------- */
       .hero {
-        background: linear-gradient(180deg, var(--navy-deep) 0%, var(--green-deep) 130%);
+        background:
+          radial-gradient(130% 100% at 88% -10%, rgba(47, 191, 148, .22), rgba(47, 191, 148, 0) 55%),
+          linear-gradient(180deg, var(--navy-deep) 0%, var(--green-deep) 130%);
         color: #fff;
       }
       @media (prefers-color-scheme: dark) {
-        .hero { background: linear-gradient(180deg, #0a1f36 0%, #0d3a2c 130%); }
+        .hero {
+          background:
+            radial-gradient(130% 100% at 88% -10%, rgba(47, 191, 148, .16), rgba(47, 191, 148, 0) 55%),
+            linear-gradient(180deg, #0a1f36 0%, #0d3a2c 130%);
+        }
       }
       .hero .wrap {
         max-width: 1080px; margin: 0 auto;
-        padding: 34px 20px 40px;
+        padding: 40px 20px 44px;
       }
       .hero h2 {
-        margin: 0 0 12px;
-        font-size: clamp(1.55rem, 5.4vw, 2.35rem);
+        margin: 0 0 16px;
+        font-size: clamp(1.6rem, 5.4vw, 2.45rem);
         line-height: 1.35; font-weight: 800; max-width: 22em;
       }
       .hero h2 .hl { color: #8fe3c3; }
-      .hero p {
-        margin: 0; max-width: 46em;
-        font-size: clamp(.98rem, 2.6vw, 1.08rem);
-        color: #dcebe2; line-height: 1.75;
+      /* ---------- হিরোর নিউজ টিকার — টিভির খবরের মতো ডান থেকে বামে স্ক্রল ----------
+         একই লেখা দুইবার পাশাপাশি বসে; ট্র্যাক −50% সরলেই লুপটা নিরবচ্ছিন্ন হয়।
+         দুই প্রান্তে হালকা ফেড, যাতে লেখা ধার দিয়ে কেটে না যায়। */
+      .hero-ticker {
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,.22);
+        border-radius: 10px;
+        background: rgba(4, 24, 18, .28);
+        padding: 9px 0;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+      }
+      .ticker-track {
+        display: flex; width: max-content;
+        animation: hero-ticker-scroll 42s linear infinite;
+      }
+      .ticker-item {
+        flex: 0 0 auto; white-space: nowrap;
+        padding-right: 4rem;
+        font-size: clamp(.95rem, 2.6vw, 1.05rem);
+        font-weight: 500; color: #e4f2ea; line-height: 1.6;
+      }
+      @keyframes hero-ticker-scroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ticker-track { animation: none; width: auto; }
+        .ticker-item { white-space: normal; padding: 0 14px; }
+        .ticker-item + .ticker-item { display: none; }
       }
       .hero-tags {
-        display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;
+        display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;
       }
       .hero-tags span {
         border: 1px solid rgba(255,255,255,.35);
@@ -118,12 +153,48 @@
         padding: 5px 14px; font-size: .86rem; font-weight: 600;
         background: rgba(255,255,255,.08);
       }
+      /* হিরোর পিলগুলো এখন বোতাম — চাপ দিলে সরাসরি ওই বিভাগে নিয়ে যায় */
+      .hero-tags button {
+        border: 1px solid rgba(255,255,255,.35);
+        border-radius: 999px;
+        padding: 7px 16px; font-size: .9rem; font-weight: 600;
+        background: rgba(255,255,255,.08);
+        color: #fff; font-family: inherit; line-height: 1.5;
+        transition: background .15s ease, border-color .15s ease;
+      }
+      .hero-tags button:hover, .hero-tags button:focus-visible {
+        background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.65);
+      }
+      .hero-tags button:focus-visible { outline: 2px solid #8fe3c3; outline-offset: 2px; }
+
+      /* ---------- Created-by লাইন (হেডারের নিচে, ছোট ও শান্ত) ---------- */
+      .credit-line {
+        margin: 2px 0 0; font-size: .95rem; font-weight: 600;
+        color: #006a4e; letter-spacing: .01em; line-height: 1.5;
+      }
+
+      /* ---------- আবছা তালা — যেসব কার্ড/সারিতে এখনো কোনো প্রশ্ন নেই ----------
+         হালকা আবছা (কম opacity) + ছোট্ট তালার চিহ্ন, যাতে প্রশ্ন-আসা
+         কার্ডগুলো তুলনায় স্পষ্ট দেখায়। শুধু খালি আইটেমেই বসে। */
+      .card.is-locked { opacity: .62; }
+      .chapter-row.is-locked { opacity: .55; }
+      .lock-ic {
+        width: 13px; height: 13px; flex: 0 0 auto;
+        vertical-align: -2px; margin-right: 5px;
+      }
+      .badge .lock-ic { margin-right: 4px; }
+      .soon-txt .lock-ic { vertical-align: -2px; }
 
       /* ---------- Sections ---------- */
       .wrap-main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-      .sec-head { margin: 38px 0 6px; }
-      .sec-head h2 { margin: 0; font-size: 1.35rem; font-weight: 800; line-height: 1.4; }
-      .sec-head p { margin: 4px 0 0; color: var(--ink-2); font-size: .96rem; }
+      .sec-head { margin: 44px 0 8px; }
+      .sec-head h2 { margin: 0; font-size: 1.42rem; font-weight: 800; line-height: 1.4; }
+      .sec-head h2::before {
+        content: ""; display: block;
+        width: 36px; height: 4px; border-radius: 2px;
+        background: var(--green); margin-bottom: 10px;
+      }
+      .sec-head p { margin: 6px 0 0; color: var(--ink-2); font-size: .97rem; line-height: 1.7; max-width: 62em; }
 
       .cards {
         display: grid; gap: 16px; margin-top: 18px;
@@ -136,21 +207,21 @@
         text-align: left; width: 100%;
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 20px 20px 16px;
+        border-radius: 16px;
+        padding: 22px 22px 18px;
         box-shadow: var(--shadow);
         color: var(--ink);
-        display: flex; flex-direction: column; gap: 8px;
-        transition: border-color .15s ease, transform .15s ease;
+        display: flex; flex-direction: column; gap: 9px;
+        transition: border-color .15s ease, transform .15s ease, box-shadow .2s ease;
       }
-      .card:hover, .card:focus-visible { border-color: var(--green); }
+      .card:hover, .card:focus-visible { border-color: var(--green); box-shadow: var(--shadow-hover); }
       .card:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
       @media (prefers-reduced-motion: no-preference) {
         .card:hover { transform: translateY(-2px); }
       }
       .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
       .card-icon {
-        width: 44px; height: 44px; border-radius: 10px;
+        width: 46px; height: 46px; border-radius: 12px;
         background: var(--green-soft);
         display: grid; place-items: center; flex: 0 0 auto;
       }
@@ -158,7 +229,7 @@
       .badge {
         background: var(--badge-bg); color: var(--badge-ink);
         font-size: .78rem; font-weight: 700;
-        border-radius: 999px; padding: 3px 11px; white-space: nowrap;
+        border-radius: 999px; padding: 4px 12px; white-space: nowrap;
       }
       .badge-live { background: var(--green); color: #fff; }
       .card h3 { margin: 2px 0 0; font-size: 1.16rem; font-weight: 700; line-height: 1.4; }
@@ -178,7 +249,7 @@
         margin-top: 14px;
         background: var(--surface-2);
         border: 1px dashed var(--green);
-        border-radius: 12px;
+        border-radius: 14px;
         padding: 14px 18px;
         font-size: .95rem; color: var(--ink);
       }
@@ -195,8 +266,9 @@
       .step {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 18px;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: var(--shadow);
         display: flex; gap: 14px; align-items: flex-start;
       }
       .step-num {
@@ -216,9 +288,11 @@
         background: var(--surface);
         border: 1px solid var(--line);
         border-radius: 999px;
-        padding: 7px 16px;
+        padding: 8px 18px;
         font-weight: 700; font-size: .92rem; color: var(--green-deep);
         display: inline-flex; align-items: center; gap: 7px;
+        box-shadow: var(--shadow);
+        transition: border-color .15s ease;
       }
       @media (prefers-color-scheme: dark) { .back-btn { color: var(--green); } }
       .back-btn:hover, .back-btn:focus-visible { border-color: var(--green); }
@@ -230,12 +304,14 @@
       .chapter-row {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 13px 16px;
+        border-radius: 14px;
+        padding: 14px 18px;
         display: flex; align-items: center; justify-content: space-between;
         gap: 12px; flex-wrap: wrap;
         box-shadow: var(--shadow);
+        transition: border-color .15s ease;
       }
+      .chapter-row:hover { border-color: var(--green); }
       .ch-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
       .ch-num {
         flex: 0 0 auto;
@@ -248,12 +324,24 @@
       .ch-info p { margin: 1px 0 0; color: var(--ink-2); font-size: .88rem; }
       .ch-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .soon-txt { color: var(--ink-2); font-size: .88rem; font-weight: 600; }
-      /* ---------- Paper groups (বাংলা ১ম/২য় পত্রের মতো ভাগ) ---------- */
-      .paper-group { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-      .paper-group:first-child { margin-top: 0; }
-      .paper-title { margin: 8px 2px 0; font-size: 1.25rem; font-weight: 800; color: var(--green-deep); }
-      @media (prefers-color-scheme: dark) { .paper-title { color: var(--green); } }
-      .paper-sub { margin: 0 2px; color: var(--ink-2); font-size: .9rem; font-weight: 600; }
+      /* ---------- বিষয়ের শেষে ১০০ নম্বরের চূড়ান্ত পরীক্ষার সারি ---------- */
+      .final-exam-row { border: 1.5px solid var(--green); background: var(--green-soft); }
+      .final-exam-row .ch-num { background: var(--green); color: #fff; font-size: .8rem; }
+      /* ---------- টেস্টের পূর্ণমান বাছাই (সেটআপ) ---------- */
+      .setup-opts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+      .setup-opt {
+        flex: 1 1 150px;
+        display: flex; flex-direction: column; align-items: center; gap: 4px;
+        background: var(--surface); color: var(--ink);
+        border: 1.5px solid var(--green); border-radius: 16px;
+        padding: 18px 14px; cursor: pointer;
+        box-shadow: var(--shadow);
+      }
+      .setup-opt:hover, .setup-opt:focus-visible { background: var(--green-soft); }
+      .setup-opt:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      .setup-marks { font-size: 1.25rem; font-weight: 800; color: var(--green-deep); line-height: 1.3; }
+      @media (prefers-color-scheme: dark) { .setup-marks { color: var(--green); } }
+      .setup-detail { font-size: .9rem; font-weight: 600; color: var(--ink-2); }
       /* ---------- Chapter view (chapter-wise MCQ list) ---------- */
       .mcq-search { margin-top: 24px; }
       .mcq-search input {
@@ -270,9 +358,9 @@
       .mcq-item {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 14px;
+        border-radius: 16px;
         box-shadow: var(--shadow);
-        padding: 18px 20px;
+        padding: 20px 22px;
       }
       .mcq-q { margin: 0 0 14px; font-size: 1.05rem; font-weight: 600; line-height: 1.75; }
       .mcq-opts { display: flex; flex-direction: column; gap: 8px; }
@@ -392,12 +480,13 @@
       .mcq-empty { margin-top: 18px; color: var(--ink-2); font-size: .98rem; }
 
       .btn {
-        border-radius: 10px; padding: 8px 18px;
+        border-radius: 12px; padding: 8px 18px;
         font-weight: 700; font-size: .94rem;
         border: 1px solid var(--green);
         min-height: 2.5rem;
+        transition: background .15s ease, box-shadow .15s ease;
       }
-      .btn-solid { background: var(--green); color: #fff; }
+      .btn-solid { background: var(--green); color: #fff; box-shadow: 0 2px 8px rgba(14, 42, 71, .14); }
       .btn-solid:hover, .btn-solid:focus-visible { background: var(--green-deep); }
       .btn-ghost { background: transparent; color: var(--green-deep); }
       @media (prefers-color-scheme: dark) { .btn-ghost { color: var(--green); } }
@@ -431,9 +520,9 @@
         margin-top: 18px;
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 14px;
+        border-radius: 16px;
         box-shadow: var(--shadow);
-        padding: 20px;
+        padding: 22px;
       }
       .q-text { margin: 0 0 16px; font-size: 1.08rem; font-weight: 600; line-height: 1.75; }
       .opts { display: flex; flex-direction: column; gap: 10px; }
@@ -473,15 +562,25 @@
       .tips .tips-label { font-weight: 800; color: var(--green-deep); }
       @media (prefers-color-scheme: dark) { .tips .tips-label { color: var(--green); } }
       .quiz-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+      .opt.locked { cursor: default; }
+      .opt.dim { opacity: .55; }
+      .q-locked-note {
+        margin: 12px 0 0; font-size: .88rem; font-weight: 700;
+        color: var(--green-deep);
+      }
+      @media (prefers-color-scheme: dark) { .q-locked-note { color: var(--green); } }
+      .quiz-submit { margin-top: 22px; text-align: center; }
+      .submit-note { margin: 0 0 10px; color: var(--ink-2); font-weight: 600; font-size: .95rem; }
+      .btn-submit { width: 100%; max-width: 420px; min-height: 3.2rem; font-size: 1.1rem; }
 
       /* ---------- Result ---------- */
       .result-card {
         margin-top: 18px;
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 14px;
+        border-radius: 16px;
         box-shadow: var(--shadow);
-        padding: 22px 20px;
+        padding: 24px 22px;
         text-align: center;
       }
       .result-card .r-label { color: var(--ink-2); font-size: .95rem; font-weight: 600; }
@@ -503,8 +602,8 @@
       .review-item {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 15px 17px;
+        border-radius: 14px;
+        padding: 16px 18px;
       }
       .review-item .rq { margin: 0 0 8px; font-weight: 600; line-height: 1.7; }
       .review-item p { margin: 3px 0; font-size: .94rem; line-height: 1.65; }
@@ -515,8 +614,9 @@
 
       /* ---------- Footer ---------- */
       footer {
-        margin-top: 44px;
+        margin-top: 48px;
         background: var(--navy-deep); color: #c8dcea;
+        border-top: 3px solid var(--green);
       }
       @media (prefers-color-scheme: dark) { footer { background: #081826; } }
       footer .wrap {
@@ -535,7 +635,7 @@
       button, a { touch-action: manipulation; }
       @media (max-width: 400px) {
         .site-head .wrap { padding: 16px 14px 14px; }
-        .hero .wrap { padding: 26px 14px 30px; }
+        .hero .wrap { padding: 30px 14px 34px; }
         .wrap-main { padding: 0 14px; }
         .card { padding: 16px 16px 13px; }
         footer .wrap { padding: 22px 14px 26px; }
@@ -567,6 +667,7 @@
           <img src="assets/logo-full.png" alt="Amar Exam BD — আমার এক্সাম বিডি" width="128" height="108" />
         </h1>
         <p class="tagline">SSC • HSC • Admission • BCS • Govt Jobs — MCQ Mock Tests, Previous Questions &amp; PDFs</p>
+        <p class="credit-line">Created by Abhijit Sarkar</p>
       </div>
     </header>
 
@@ -575,18 +676,19 @@
     <section class="hero">
       <div class="wrap">
         <h2>পরীক্ষার প্রস্তুতি হোক <span class="hl">এক জায়গায়</span>, নিজের গতিতে</h2>
-        <p>
-          বাংলাদেশের SSC, HSC, ভর্তি পরীক্ষা, BCS আর সরকারি চাকরির পরীক্ষার্থীদের জন্য —
-          বিগত বছরের প্রশ্ন, অধ্যায়ভিত্তিক প্র্যাকটিস, টাইম দেওয়া মডেল টেস্ট,
-          ব্যাখ্যাসহ সমাধান আর PDF একই সাইটে। কোনো লগইন লাগবে না, মোবাইলেই সব চলবে।
-        </p>
+        <div class="hero-ticker" role="note" aria-label="বাংলাদেশের SSC, HSC, ভর্তি পরীক্ষা, BCS আর সরকারি চাকরির পরীক্ষার্থীদের জন্য — বিগত বছরের প্রশ্ন, অধ্যায়ভিত্তিক প্র্যাকটিস, টাইম দেওয়া মডেল টেস্ট, ব্যাখ্যাসহ সমাধান আর PDF একই সাইটে। কোনো লগইন লাগবে না, মোবাইলেই সব চলবে।">
+          <div class="ticker-track" aria-hidden="true">
+            <span class="ticker-item">বাংলাদেশের SSC, HSC, ভর্তি পরীক্ষা, BCS আর সরকারি চাকরির পরীক্ষার্থীদের জন্য — বিগত বছরের প্রশ্ন, অধ্যায়ভিত্তিক প্র্যাকটিস, টাইম দেওয়া মডেল টেস্ট, ব্যাখ্যাসহ সমাধান আর PDF একই সাইটে। কোনো লগইন লাগবে না, মোবাইলেই সব চলবে।</span>
+            <span class="ticker-item">বাংলাদেশের SSC, HSC, ভর্তি পরীক্ষা, BCS আর সরকারি চাকরির পরীক্ষার্থীদের জন্য — বিগত বছরের প্রশ্ন, অধ্যায়ভিত্তিক প্র্যাকটিস, টাইম দেওয়া মডেল টেস্ট, ব্যাখ্যাসহ সমাধান আর PDF একই সাইটে। কোনো লগইন লাগবে না, মোবাইলেই সব চলবে।</span>
+          </div>
+        </div>
         <div class="hero-tags" aria-label="পরীক্ষার বিভাগসমূহ">
-          <span>SSC</span>
-          <span>HSC</span>
-          <span>ভর্তি পরীক্ষা</span>
-          <span>BCS প্রিলিমিনারি</span>
-          <span>সরকারি চাকরি</span>
-          <span>প্রতিদিনের কুইজ</span>
+          <button type="button" data-goto="view-ssc">SSC</button>
+          <button type="button" data-goto="view-hsc">HSC</button>
+          <button type="button" data-goto-note="note-admission">ভর্তি পরীক্ষা</button>
+          <button type="button" data-goto="view-bcs">BCS প্রিলিমিনারি</button>
+          <button type="button" data-goto-note="note-govt">সরকারি চাকরি</button>
+          <button type="button" data-goto-note="note-daily">প্রতিদিনের কুইজ</button>
         </div>
       </div>
     </section>
@@ -608,35 +710,35 @@
             <span class="badge badge-live">চালু হয়েছে</span>
           </span>
           <h3>SSC <span class="en">— এসএসসি</span></h3>
-          <p>সব বিষয়ের অধ্যায়ভিত্তিক বোর্ড প্রশ্ন, MCQ আর টেস্ট — পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, হিসাববিজ্ঞান, ফিন্যান্স ও ব্যাংকিং, বাংলা ১ম ও ২য় পত্র, গার্হস্থ্য বিজ্ঞান ও উচ্চতর গণিতসহ <span id="ssc-live-count">১৮টি</span> বিষয়ের কুইজ এখনই দেওয়া যাবে।</p>
+          <p>মোট <span id="ssc-card-total">৪২,৪২৫</span>টি প্রশ্ন।</p>
           <span class="open-line">বিভাগটি খুলুন
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </span>
         </button>
 
-        <button class="card" type="button" id="card-hsc">
+        <button class="card is-locked" type="button" id="card-hsc">
           <span class="card-top">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
             </span>
-            <span class="badge">কাঠামো তৈরি</span>
+            <span class="badge"><svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>কাঠামো তৈরি</span>
           </span>
           <h3>HSC <span class="en">— এইচএসসি</span></h3>
-          <p>আবশ্যিক বিষয় আর বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা — তিন বিভাগের বিষয়ের তালিকা। প্রশ্নব্যাংক ধাপে ধাপে আসছে।</p>
+          <p>শীঘ্রই আসছে।</p>
           <span class="open-line">বিভাগটি খুলুন
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </span>
         </button>
 
-        <button class="card" type="button" aria-expanded="false" data-note="note-admission">
+        <button class="card is-locked" type="button" aria-expanded="false" data-note="note-admission">
           <span class="card-top">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
             </span>
-            <span class="badge">শীঘ্রই আসছে</span>
+            <span class="badge"><svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>শীঘ্রই আসছে</span>
           </span>
           <h3>Admission <span class="en">— ভর্তি পরীক্ষা</span></h3>
-          <p>মেডিকেল, বিশ্ববিদ্যালয়সহ সব ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন, বিষয়ভিত্তিক প্র্যাকটিস আর মডেল টেস্ট।</p>
+          <p>শীঘ্রই আসছে।</p>
           <span class="open-line">বিস্তারিত দেখুন
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </span>
@@ -650,63 +752,63 @@
             <span class="badge badge-live">কুইজ চালু</span>
           </span>
           <h3>BCS Preliminary <span class="en">— বিসিএস প্রিলিমিনারি</span></h3>
-          <p>প্রিলিমিনারির ১০টি বিষয়ের তালিকা ও নম্বরবণ্টন — English Language and Literature-এ <span id="bcs-card-topics">Parts of Speech, Noun, Number, Gender, Pronoun, Verb, Adjective, Articles, Degree of Comparison, Adverb, Conjunction &amp; Linkers, Interjection, Identification of Parts of Speech, Interchange of Parts of Speech, Derivatives, Latin Adjectives, Suffix &amp; Prefix, Position of Parts of Speech, Same Word used as Different Parts of Speech, Preposition, Appropriate Prepositions, Group Verbs, Identification of Tense, Active and Passive Voice, Narration/Speech, Subject-Verb Agreement, Right Form of Verb, Sequence of Tenses, Conditional Sentence, Parallelism &amp; Structure Agreement, Redundancy, Inversion of Verbs, Affirmative &amp; Negative Agreement, Present Subjunctive, Dangling Modifier, Identification of Phrase ও Identification of Clause</span> অধ্যায়ের কুইজ চালু হয়েছে। বাকি প্রশ্নব্যাংক ধাপে ধাপে আসছে।</p>
+          <p>English Language and Literature-এ মোট ৭,০৯২টি প্রশ্ন। প্রিলিমিনারি পরীক্ষা মোট ২০০ নম্বরের।</p>
           <span class="open-line">বিভাগটি খুলুন
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </span>
         </button>
 
-        <button class="card" type="button" aria-expanded="false" data-note="note-govt">
+        <button class="card is-locked" type="button" aria-expanded="false" data-note="note-govt">
           <span class="card-top">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
             </span>
-            <span class="badge">শীঘ্রই আসছে</span>
+            <span class="badge"><svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>শীঘ্রই আসছে</span>
           </span>
           <h3>Govt Jobs <span class="en">— সরকারি চাকরি</span></h3>
-          <p>ব্যাংক, প্রাইমারি, NTRCA-সহ সরকারি চাকরির পরীক্ষার প্রশ্নব্যাংক আর সাধারণ জ্ঞান প্র্যাকটিস।</p>
+          <p>শীঘ্রই আসছে।</p>
           <span class="open-line">বিস্তারিত দেখুন
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </span>
         </button>
 
-        <button class="card" type="button" aria-expanded="false" data-note="note-daily">
+        <button class="card is-locked" type="button" aria-expanded="false" data-note="note-daily">
           <span class="card-top">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
             </span>
-            <span class="badge">শীঘ্রই আসছে</span>
+            <span class="badge"><svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>শীঘ্রই আসছে</span>
           </span>
           <h3>Daily Quiz <span class="en">— প্রতিদিনের কুইজ</span></h3>
-          <p>প্রতিদিনের ছোট্ট কুইজ — অল্প সময়ে নিয়মিত প্র্যাকটিসের অভ্যাস গড়ার জন্য।</p>
+          <p>শীঘ্রই আসছে।</p>
           <span class="open-line">বিস্তারিত দেখুন
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </span>
         </button>
 
-        <button class="card" type="button" aria-expanded="false" data-note="note-pdf">
+        <button class="card is-locked" type="button" aria-expanded="false" data-note="note-pdf">
           <span class="card-top">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
             </span>
-            <span class="badge">শীঘ্রই আসছে</span>
+            <span class="badge"><svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>শীঘ্রই আসছে</span>
           </span>
           <h3>PDF Library <span class="en">— PDF লাইব্রেরি</span></h3>
-          <p>গাইড, নোট আর প্রশ্নব্যাংকের PDF — বিভাগ অনুযায়ী সাজানো, যেকোনো সময় পড়ার জন্য।</p>
+          <p>শীঘ্রই আসছে।</p>
           <span class="open-line">বিস্তারিত দেখুন
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </span>
         </button>
 
-        <button class="card" type="button" aria-expanded="false" data-note="note-routine">
+        <button class="card is-locked" type="button" aria-expanded="false" data-note="note-routine">
           <span class="card-top">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
             </span>
-            <span class="badge">শীঘ্রই আসছে</span>
+            <span class="badge"><svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>শীঘ্রই আসছে</span>
           </span>
           <h3>Routine &amp; Syllabus <span class="en">— রুটিন ও সিলেবাস</span></h3>
-          <p>পরীক্ষার রুটিন, সিলেবাস আর পড়ার পরিকল্পনা — প্রস্তুতি গুছিয়ে রাখার জন্য।</p>
+          <p>শীঘ্রই আসছে।</p>
           <span class="open-line">বিস্তারিত দেখুন
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </span>
@@ -771,7 +873,7 @@
         </button>
         <div class="sec-head" style="margin-top:22px">
           <h2>SSC — এসএসসি</h2>
-          <p>মোট ২০টি বিষয় — প্রথমে সবার জন্য আবশ্যিক বিষয়, তারপর বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা বিভাগ আর ঐচ্ছিক বিষয়। <span id="ssc-view-list">বাংলা, গণিত, বাংলাদেশ ও বিশ্বপরিচয়, তথ্য ও যোগাযোগ প্রযুক্তি, ধর্ম ও নৈতিক শিক্ষা, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, উচ্চতর গণিত, ইতিহাস ও বিশ্বসভ্যতা, ভূগোল ও পরিবেশ, অর্থনীতি, পৌরনীতি ও নাগরিকতা, হিসাববিজ্ঞান, ব্যবসায় উদ্যোগ, ফিন্যান্স ও ব্যাংকিং, কৃষিশিক্ষা ও গার্হস্থ্য বিজ্ঞান</span> — এই <span id="ssc-view-count">১৮টি</span> বিষয়ে অধ্যায়ভিত্তিক বোর্ড প্রশ্নের কুইজ চালু আছে (<span id="ssc-view-total-count">১৮</span> বিষয়ে মোট <span id="ssc-view-total">১৭,৮৩৫</span>টি প্রশ্ন)। বাকি বিষয়গুলো ধাপে ধাপে আসছে।</p>
+          <p>মোট ২২টি বিষয় — প্রথমে সবার জন্য আবশ্যিক বিষয়, তারপর বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা বিভাগ আর ঐচ্ছিক বিষয়। <span id="ssc-view-list">বাংলা, গণিত, বাংলাদেশ ও বিশ্বপরিচয়, তথ্য ও যোগাযোগ প্রযুক্তি, ধর্ম ও নৈতিক শিক্ষা, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, উচ্চতর গণিত, ইতিহাস ও বিশ্বসভ্যতা, ভূগোল ও পরিবেশ, অর্থনীতি, পৌরনীতি ও নাগরিকতা, হিসাববিজ্ঞান, ব্যবসায় উদ্যোগ, ফিন্যান্স ও ব্যাংকিং, কৃষিশিক্ষা ও গার্হস্থ্য বিজ্ঞান</span> — এই <span id="ssc-view-count">১৮টি</span> বিষয়ে অধ্যায়ভিত্তিক বোর্ড প্রশ্নের কুইজ চালু আছে (<span id="ssc-view-total-count">১৮</span> বিষয়ে মোট <span id="ssc-view-total">১৭,৮৩৫</span>টি প্রশ্ন)। বাকি বিষয়গুলো ধাপে ধাপে আসছে।</p>
         </div>
         <div class="sec-head" style="margin-top:26px">
           <h2 style="font-size:1.12rem">আবশ্যিক বিষয় (সবার জন্য)</h2>
@@ -902,6 +1004,14 @@
           অধ্যায়ের তালিকায় ফিরুন
         </button>
 
+        <div id="quiz-setup" hidden>
+          <div class="quiz-head">
+            <h2 id="setup-title"></h2>
+            <p class="quiz-rule" id="setup-sub"></p>
+          </div>
+          <div class="setup-opts" id="setup-opts"></div>
+        </div>
+
         <div id="quiz-main">
           <div class="quiz-head">
             <h2 id="quiz-title"></h2>
@@ -913,14 +1023,10 @@
             <p class="quiz-rule" id="quiz-rule"></p>
             <div class="progress-bar"><span id="progress-fill"></span></div>
           </div>
-          <div class="q-card">
-            <p class="q-text" id="q-text"></p>
-            <div class="q-fig" id="q-fig" hidden></div>
-            <div class="opts" id="q-opts"></div>
-            <div class="tips" id="q-tips" hidden><span class="tips-label">ব্যাখ্যা: </span><span id="q-tips-text"></span></div>
-            <div class="quiz-nav">
-              <button class="btn btn-solid" type="button" id="q-next" hidden>পরের প্রশ্ন</button>
-            </div>
+          <div id="q-list"></div>
+          <div class="quiz-submit">
+            <p class="submit-note" id="q-answered"></p>
+            <button class="btn btn-solid btn-submit" type="button" id="q-submit">জমা দিন</button>
           </div>
         </div>
 
@@ -966,7 +1072,7 @@
          ওই অধ্যায়ের তালিকা যোগ করলেই চলবে; বাকি কোড বদলাতে হবে না।
          ============================================================ */
 
-      /* SSC-র ২০টি বিষয় — HSC-র মতোই বিভাগ অনুযায়ী সাজানো:
+      /* SSC-র ২২টি বিষয় — HSC-র মতোই বিভাগ অনুযায়ী সাজানো:
          আবশ্যিক বিষয় + বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা বিভাগ
          + ঐচ্ছিক বিষয়। চারু ও কারুকলা ও শারীরিক শিক্ষা ও ক্রীড়া
          বিষয়ে পরীক্ষা হয় না, তাই সেগুলো তালিকা থেকে বাদ দেওয়া হয়েছে।
@@ -974,13 +1080,20 @@
          বাকি বিষয়গুলোর প্রশ্নের ফাইল এখনো তৈরি হয়নি — তাই সেগুলোতে
          শুধু "শীঘ্রই আসছে" দেখানো হয়, কোনো অধ্যায় বা সংখ্যা বসানো হয়নি। */
       var SSC_COMPULSORY = [
-        { id: "bangla",    name: "বাংলা", sub: "১ম ও ২য় পত্র", quiz: true,
-          /* papers: পত্র অনুযায়ী অধ্যায়ের ভাগ — প্রতিটি তালিকায় chapters অ্যারের
-             index (০ থেকে) থাকে। নতুন অধ্যায় যোগ হলে তার index সংশ্লিষ্ট পত্রের
-             তালিকায় যোগ করতে হবে: গদ্য-৭ → ১ম পত্র, বাংলা ২য় পত্রের পরের অধ্যায় → ২য় পত্র। */
-          papers: [["বাংলা ১ম পত্র", [0, 3, 4, 7, 9, 10, 11, 12]], ["বাংলা ২য় পত্র", [1, 2, 5, 6, 8]]],
-          chapters: [["প্রত্যুপকার (গদ্য-১)",213],["ভাষা ও বাংলা ব্যাকরণ (বাংলা ২য় পত্র)",68],["ধ্বনিতত্ত্ব",313],["গদ্য ২ — ফুলের বিবাহ (১ম পত্র)",171],["গদ্য ৩ — সুভা (১ম পত্র)",231],["শব্দতত্ত্ব/রূপতত্ত্ব",639],["বাক্যতত্ত্ব",319],["গদ্য ৫ — বই পড়া (১ম পত্র)",169],["বাগর্থ",221],["গদ্য ৬ — অভাগীর স্বর্গ (১ম পত্র)",148],["গদ্য ৭ — নিরীহ বাঙালি (১ম পত্র)",162],["গদ্য ৮ — পল্লিসাহিত্য (১ম পত্র)",152],["গদ্য ১১ — আম-আঁটির ভেঁপু (১ম পত্র)",160]] },
-        { id: "english",   name: "ইংরেজি", sub: "১ম ও ২য় পত্র" },
+        /* বাংলা এখন দুটি আলাদা বিষয়-কার্ড — ১ম পত্র ও ২য় পত্র। প্রশ্নব্যাংকে
+           দুটি পত্রের প্রশ্নই আগের মতো SSC_QUESTIONS["bangla"]-এর ch1–ch13
+           চাবিতেই আছে; তাই প্রতিটি পত্রে bankId: "bangla" (ব্যাংকের চাবি) আর
+           chNums (এই পত্রের অধ্যায়গুলোর আসল অধ্যায়-নম্বর, ব্যাংকের চাবি
+           অনুযায়ী) দেওয়া আছে। chapters-এর নাম/সংখ্যা আগের তালিকা থেকেই
+           হুবহু ভাগ করা — কোনো অধ্যায় বা সংখ্যা বদলায়নি। */
+        { id: "bangla-1",  name: "বাংলা ১ম পত্র", quiz: true, bankId: "bangla",
+          chNums: [1, 4, 5, 8, 10, 11, 12, 13],
+          chapters: [["প্রত্যুপকার (গদ্য-১)",213],["গদ্য ২ — ফুলের বিবাহ (১ম পত্র)",171],["গদ্য ৩ — সুভা (১ম পত্র)",231],["গদ্য ৫ — বই পড়া (১ম পত্র)",169],["গদ্য ৬ — অভাগীর স্বর্গ (১ম পত্র)",148],["গদ্য ৭ — নিরীহ বাঙালি (১ম পত্র)",162],["গদ্য ৮ — পল্লিসাহিত্য (১ম পত্র)",152],["গদ্য ১১ — আম-আঁটির ভেঁপু (১ম পত্র)",160]] },
+        { id: "bangla-2",  name: "বাংলা ২য় পত্র", quiz: true, bankId: "bangla",
+          chNums: [2, 3, 6, 7, 9],
+          chapters: [["ভাষা ও বাংলা ব্যাকরণ (বাংলা ২য় পত্র)",68],["ধ্বনিতত্ত্ব",313],["শব্দতত্ত্ব/রূপতত্ত্ব",639],["বাক্যতত্ত্ব",319],["বাগর্থ",221]] },
+        { id: "english-1", name: "ইংরেজি ১ম পত্র" },
+        { id: "english-2", name: "ইংরেজি ২য় পত্র" },
         { id: "math",      name: "গণিত", quiz: true,
           chapters: [["বাস্তব সংখ্যা",213], ["সেট ও ফাংশন",162],["বীজগাণিতিক রাশি",506],["সূচক ও লগারিদম",112],["এক চলকবিশিষ্ট সমীকরণ",177],["রেখা, কোণ ও ত্রিভুজ",204], ["ব্যবহারিক জ্যামিতি",146], ["বৃত্ত",317]] },
         { id: "bgs",       name: "বাংলাদেশ ও বিশ্বপরিচয়", quiz: true,
@@ -998,7 +1111,7 @@
           { id: "physics",   name: "পদার্থবিজ্ঞান", quiz: true,
             chapters: [["ভৌত রাশি এবং তাদের পরিমাপ",232],["গতি",313],["বল",250],["কাজ, ক্ষমতা ও শক্তি",342],["পদার্থের অবস্থা ও চাপ",120],["বস্তুর ওপর তাপের প্রভাব",215],["তরঙ্গ ও শব্দ",255],["আলোর প্রতিফলন",50],["আলোর প্রতিসরণ",30],["স্থির তড়িৎ",40],["চল বিদ্যুৎ",50],["বিদ্যুতের চৌম্বক ক্রিয়া",24],["তেজস্ক্রিয়তা ও ইলেকট্রনিক্স",24]] },
           { id: "chemistry", name: "রসায়ন", quiz: true,
-            chapters: [["রসায়নের ধারণা",159],["পদার্থের অবস্থা",251],["পদার্থের গঠন",361],["পর্যায় সারণি",311],["রাসায়নিক বন্ধন",50],["মোলের ধারণা ও রাসায়নিক গণনা",50],["রাসায়নিক বিক্রিয়া",55],["রসায়ন ও শক্তি",50],["এসিড-ক্ষারক সমতা",50],["খনিজ সম্পদ : ধাতু-অধাতু",50],["খনিজ সম্পদ : জীবাশ্ম",50],["আমাদের জীবনে রসায়ন",50]] },
+            chapters: [["রসায়নের ধারণা",159],["পদার্থের অবস্থা",251],["পদার্থের গঠন",361],["পর্যায় সারণি",311],["রাসায়নিক বন্ধন",335],["মোলের ধারণা ও রাসায়নিক গণনা",50],["রাসায়নিক বিক্রিয়া",55],["রসায়ন ও শক্তি",50],["এসিড-ক্ষারক সমতা",50],["খনিজ সম্পদ : ধাতু-অধাতু",50],["খনিজ সম্পদ : জীবাশ্ম",50],["আমাদের জীবনে রসায়ন",50]] },
           { id: "biology",   name: "জীববিজ্ঞান", quiz: true,
             chapters: [["জীবনপাঠ",280],["জীবকোষ ও টিস্যু",378],["কোষ বিভাজন",163],["জীবনীশক্তি",248],["খাদ্য, পুষ্টি এবং পরিপাক",504],["জীবে পরিবহন",346],["গ্যাসীয় বিনিময়",215],["রেচন প্রক্রিয়া",181],["দৃঢ়তা প্রদান ও চলন",160],["সমন্বয়",288],["জীবের প্রজনন",242],["জীবের বংশগতি ও জৈব অভিব্যক্তি",273],["জীবের পরিবেশ",57],["জীবপ্রযুক্তি",33]] },
           { id: "higher-math", name: "উচ্চতর গণিত", quiz: true,
@@ -1006,9 +1119,9 @@
         ] },
         { id: "humanities", name: "মানবিক বিভাগ", subjects: [
           { id: "history",   name: "ইতিহাস ও বিশ্বসভ্যতা", quiz: true,
-            chapters: [["ইতিহাস পরিচিতি",157],["বিশ্বসভ্যতা",263],["প্রাচীন বাংলার জনপদ",131],["প্রাচীন বাংলার রাজনৈতিক ইতিহাস",172],["প্রাচীন বাংলার সামাজিক, অর্থনৈতিক ও সাংস্কৃতিক ইতিহাস",168],["মধ্যযুগের বাংলার রাজনৈতিক ইতিহাস",275],["মধ্যযুগের বাংলার সামাজিক, অর্থনৈতিক ও সাংস্কৃতিক ইতিহাস",201],["বাংলায় ইংরেজ শাসনের সূচনাপর্ব",182],["ইংরেজ শাসন আমলে বাংলায় প্রতিরোধ, নবজাগরণ ও সংস্কার আন্দোলন",157],["ইংরেজ শাসন আমলে বাংলার স্বাধিকার আন্দোলন",174],["ভাষা আন্দোলন ও পরবর্তী রাজনৈতিক ঘটনাপ্রবাহ",134],["সামরিক শাসন ও স্বাধিকার আন্দোলন (১৯৫৮-১৯৬৯ খ্রিষ্টাব্দ)",135]] },
+            chapters: [["ইতিহাস পরিচিতি",157],["বিশ্বসভ্যতা",263],["প্রাচীন বাংলার জনপদ",131],["প্রাচীন বাংলার রাজনৈতিক ইতিহাস",172],["প্রাচীন বাংলার সামাজিক, অর্থনৈতিক ও সাংস্কৃতিক ইতিহাস",168],["মধ্যযুগের বাংলার রাজনৈতিক ইতিহাস",275],["মধ্যযুগের বাংলার সামাজিক, অর্থনৈতিক ও সাংস্কৃতিক ইতিহাস",201],["বাংলায় ইংরেজ শাসনের সূচনাপর্ব",182],["ইংরেজ শাসন আমলে বাংলায় প্রতিরোধ, নবজাগরণ ও সংস্কার আন্দোলন",157],["ইংরেজ শাসন আমলে বাংলার স্বাধিকার আন্দোলন",174],["ভাষা আন্দোলন ও পরবর্তী রাজনৈতিক ঘটনাপ্রবাহ",134],["সামরিক শাসন ও স্বাধিকার আন্দোলন (১৯৫৮-১৯৬৯ খ্রিষ্টাব্দ)",135],["৭০-এর নির্বাচন ও মুক্তিযুদ্ধ",170]] },
           { id: "geography", name: "ভূগোল ও পরিবেশ", quiz: true,
-            chapters: [["ভূগোল ও পরিবেশ",72],["মহাবিশ্ব ও আমাদের পৃথিবী",268],["মানচিত্র পঠন ও ব্যবহার",181],["পৃথিবীর অভ্যন্তরীণ ও বাহ্যিক গঠন",352],["বায়ুমণ্ডল",269],["বারিমণ্ডল",224],["জনসংখ্যা",220],["মানব বসতি",219],["সম্পদ ও অর্থনৈতিক কার্যাবলি",152],["বাংলাদেশের ভৌগোলিক বিবরণ",240],["বাংলাদেশের সম্পদ ও শিল্প",400]] },
+            chapters: [["ভূগোল ও পরিবেশ",72],["মহাবিশ্ব ও আমাদের পৃথিবী",268],["মানচিত্র পঠন ও ব্যবহার",181],["পৃথিবীর অভ্যন্তরীণ ও বাহ্যিক গঠন",352],["বায়ুমণ্ডল",269],["বারিমণ্ডল",224],["জনসংখ্যা",220],["মানব বসতি",219],["সম্পদ ও অর্থনৈতিক কার্যাবলি",152],["বাংলাদেশের ভৌগোলিক বিবরণ",240],["বাংলাদেশের সম্পদ ও শিল্প",400],["বাংলাদেশের যোগাযোগ ব্যবস্থা ও বাণিজ্য",178]] },
           { id: "economics", name: "অর্থনীতি", quiz: true,
             chapters: [["অর্থনীতি পরিচয়",396],["অর্থনীতির গুরুত্বপূর্ণ ধারণাসমূহ",353],["উপযোগ, চাহিদা, যোগান ও ভারসাম্য",246],["উৎপাদন ও সংগঠন",293],["বাজার",249],["জাতীয় আয় ও এর পরিমাপ",273],["অর্থ ও ব্যাংকব্যবস্থা",282],["বাংলাদেশের অর্থনীতি",253],["বাংলাদেশের গুরুত্বপূর্ণ অর্থনৈতিক প্রসঙ্গ",367],["বাংলাদেশ সরকারের অর্থব্যবস্থা",193]] },
           { id: "civics",    name: "পৌরনীতি ও নাগরিকতা", quiz: true,
@@ -1016,7 +1129,7 @@
         ] },
         { id: "business", name: "ব্যবসায় শিক্ষা বিভাগ", subjects: [
           { id: "accounting", name: "হিসাববিজ্ঞান", quiz: true,
-            chapters: [["হিসাববিজ্ঞান পরিচিতি",258],["লেনদেন",512],["দু' তরফা দাখিলা পদ্ধতি",352],["মূলধন ও মুনাফাজাতীয় লেনদেন",428],["হিসাব",302],["জাবেদা",555],["খতিয়ান",421],["নগদান বই",356]] },
+            chapters: [["হিসাববিজ্ঞান পরিচিতি",258],["লেনদেন",512],["দু' তরফা দাখিলা পদ্ধতি",352],["মূলধন ও মুনাফাজাতীয় লেনদেন",428],["হিসাব",302],["জাবেদা",555],["খতিয়ান",421],["নগদান বই",356],["রেওয়ামিল",454]] },
           { id: "business",  name: "ব্যবসায় উদ্যোগ", quiz: true,
             chapters: [["ব্যবসায় পরিচিতি",304],["ব্যবসায় উদ্যোগ ও উদ্যোক্তা",244],["আত্মকর্মসংস্থান",152],["মালিকানার ভিত্তিতে ব্যবসায়",440],["ব্যবসায়ের আইনগত দিক",228],["ব্যবসায় পরিকল্পনা",269],["বাংলাদেশের শিল্প",196],["ব্যবসায় প্রতিষ্ঠানের ব্যবস্থাপনা",194],["বিপণন",254],["ব্যবসায় উদ্যোগ উন্নয়নে সহায়ক সেবা",234],["ব্যবসায় নৈতিকতা ও সামাজিক দায়বদ্ধতা",150],["সফল উদ্যোক্তাদের জীবনী থেকে শিক্ষণীয়",217]] },
           { id: "finance",   name: "ফিন্যান্স ও ব্যাংকিং", quiz: true,
@@ -1026,7 +1139,7 @@
           { id: "agriculture", name: "কৃষিশিক্ষা", quiz: true,
             chapters: [["কৃষি প্রযুক্তি",400],["কৃষি উপকরণ",433],["কৃষি ও জলবায়ু",259],["কৃষিজ উৎপাদন",521],["বনায়ন",242],["কৃষি সমবায়",113],["পারিবারিক খামার",177]] },
           { id: "home-science", name: "গার্হস্থ্য বিজ্ঞান", quiz: true,
-            chapters: [["গৃহ ব্যবস্থাপনা",98],["গৃহ ব্যবস্থাপক",47],["গৃহসম্পদ",81]] }
+            chapters: [["গৃহ ব্যবস্থাপনা",98],["গৃহ ব্যবস্থাপক",47],["গৃহসম্পদ",81],["গৃহসম্পদের ব্যবস্থাপনা",158]] }
         ] }
       ];
 
@@ -1179,6 +1292,25 @@
         el("card-hsc").addEventListener("click", function () { showView("view-hsc"); });
         el("card-bcs").addEventListener("click", function () { showView("view-bcs"); });
 
+        /* ---------- হিরোর পিল বোতাম — চাপ দিলে সরাসরি ওই বিভাগে ----------
+           SSC/HSC/BCS পিলে চাপ দিলে ওই বিভাগের পাতা খোলে; যেসব বিভাগের
+           আলাদা পাতা নেই (ভর্তি পরীক্ষা, সরকারি চাকরি, প্রতিদিনের কুইজ),
+           সেগুলোর পিলে চাপ দিলে হোমপেজের ওই কার্ডের কাছে স্ক্রল করে
+           কার্ডটা খুলে (নোট দেখিয়ে) দেয়। */
+        document.querySelectorAll(".hero-tags button").forEach(function (pill) {
+          pill.addEventListener("click", function () {
+            var view = pill.getAttribute("data-goto");
+            if (view) { showView(view); return; }
+            var noteId = pill.getAttribute("data-goto-note");
+            var card = document.querySelector('#cards .card[data-note="' + noteId + '"]');
+            if (!card) return;
+            card.scrollIntoView({ block: "center", behavior: "smooth" });
+            if (card.getAttribute("aria-expanded") !== "true") {
+              setTimeout(function () { card.click(); }, 350);
+            }
+          });
+        });
+
         /* ---------- Back buttons ---------- */
         var BACK_VIEWS = { home: "view-home", ssc: "view-ssc", hsc: "view-hsc", bcs: "view-bcs" };
         document.querySelectorAll("[data-back]").forEach(function (b) {
@@ -1202,7 +1334,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-bio-ch12";
+          return v || "2026-12-04-design-polish";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0 };
@@ -1293,11 +1425,6 @@
           var countWord = WORDS[items.length] || (toBn(items.length) + "টি");
           var cw = el("bcs-count-word");
           if (cw) cw.textContent = countWord;
-          var cardTopics = el("bcs-card-topics");
-          if (cardTopics) {
-            var names = items.map(function (it) { return it.name; });
-            cardTopics.textContent = names.slice(0, names.length - 1).join(", ") + " ও " + names[names.length - 1];
-          }
           var note = el("bcs-intro-note");
           if (note) {
             var parts = items.map(function (it, i) {
@@ -1337,6 +1464,8 @@
           var listText = names.slice(0, names.length - 1).join(", ") + " ও " + names[names.length - 1];
           var c1 = el("ssc-live-count");
           if (c1) c1.textContent = toBn(live.length) + "টি";
+          var c0 = el("ssc-card-total");
+          if (c0) c0.textContent = toBn(String(total).replace(/\B(?=(\d{3})+(?!\d))/g, ","));
           var c2 = el("ssc-view-list");
           if (c2) c2.textContent = listText;
           var c3 = el("ssc-view-count");
@@ -1356,13 +1485,23 @@
         var ICON_GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
         var ICON_BRIEFCASE = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>';
         var ICON_BANK = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5H3z"/><path d="M5 22h14"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/></svg>';
-        var ICONS = { physics: ICON_ATOM, chemistry: ICON_FLASK, biology: ICON_LEAF, math: ICON_CALC, "higher-math": ICON_CALC, bgs: ICON_BOOK, geography: ICON_GLOBE, accounting: ICON_BRIEFCASE, finance: ICON_BANK, "home-science": ICON_BOOK, agriculture: ICON_LEAF, religion: ICON_BOOK, hindu: ICON_BOOK, economics: ICON_BANK, history: ICON_BOOK, civics: ICON_BOOK, bangla: ICON_BOOK, business: ICON_BRIEFCASE, ict: ICON_CALC };
+        var ICONS = { physics: ICON_ATOM, chemistry: ICON_FLASK, biology: ICON_LEAF, math: ICON_CALC, "higher-math": ICON_CALC, bgs: ICON_BOOK, geography: ICON_GLOBE, accounting: ICON_BRIEFCASE, finance: ICON_BANK, "home-science": ICON_BOOK, agriculture: ICON_LEAF, religion: ICON_BOOK, hindu: ICON_BOOK, economics: ICON_BANK, history: ICON_BOOK, civics: ICON_BOOK, "bangla-1": ICON_BOOK, "bangla-2": ICON_BOOK, business: ICON_BRIEFCASE, ict: ICON_CALC };
+        var LOCK = '<svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
         var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
         var ARR = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
 
         function subjectTotal(s) {
           return s.chapters.reduce(function (a, c) { return a + c[1]; }, 0);
         }
+
+        /* যেসব বিষয় অন্য বিষয়ের প্রশ্নব্যাংক ভাগ করে নেয় (যেমন বাংলা
+           ১ম/২য় পত্র — দুটোরই ব্যাংক SSC_QUESTIONS["bangla"]), সেগুলোতে
+           bankId থাকে; না থাকলে বিষয়ের নিজের id-ই ব্যাংকের চাবি।
+           chNums থাকলে অধ্যায়ের আসল নম্বর (ব্যাংকের ch-চাবি) ওই তালিকা
+           থেকে আসে; না থাকলে chapters-এর ক্রমিক নম্বরই (idx + 1) ব্যবহৃত হয়। */
+        function bankIdOf(s) { return s.bankId || s.id; }
+        function chNumOf(s, idx) { return s.chNums ? s.chNums[idx] : idx + 1; }
+        function chKeyOf(s, idx) { return "ch" + chNumOf(s, idx); }
 
         /* SSC-র বিষয়ের কার্ড — আবশ্যিক তালিকা আর বিভাগের পাতা, দুই
            জায়গাতেই একই কার্ড বসে। যেসব বিষয়ে কুইজ চালু, সেগুলোতে
@@ -1378,14 +1517,15 @@
               '<span class="card-top"><span class="card-icon" aria-hidden="true">' + (ICONS[s.id] || ICON_BOOK) + '</span>' +
               '<span class="badge badge-live">কুইজ চালু</span></span>' +
               "<h3>" + esc(s.name) + "</h3>" +
-              "<p>" + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(total) + "টি বোর্ড প্রশ্ন। " + ((s.id === "math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭ ও ৮-এর" : (s.id === "agriculture") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬ ও ৭-এর" : (s.id === "civics") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬ ও ৭-এর" : (s.id === "accounting") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭ ও ৮-এর" : (s.id === "higher-math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮ ও ৯-এর" : (s.id === "religion") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "hindu") ? "অধ্যায় ১, ২ ও ৩-এর" : (s.id === "economics") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : (s.id === "bgs") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : (s.id === "history") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : (s.id === "geography") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০ ও ১১-এর" : s.id === "home-science" ? "অধ্যায় ১, ২ ও ৩-এর": s.id === "chemistry" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "biology" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : s.id === "ict" ? "অধ্যায় ১, ২, ৩, ৪, ৫ ও ৬-এর" : s.id === "physics" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "finance" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : s.id === "bangla" ? "১ম পত্রের ৮টি ও ২য় পত্রের ৫টি অধ্যায়ের" : s.id === "business" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : "অধ্যায় ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর") + " কুইজ এখনই দেওয়া যাবে।</p>" +
+              "<p>" + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(total) + ((s.id === "bangla-1" || s.id === "bangla-2") ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + ((s.id === "math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭ ও ৮-এর" : (s.id === "agriculture") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬ ও ৭-এর" : (s.id === "civics") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬ ও ৭-এর" : (s.id === "accounting") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮ ও ৯-এর" : (s.id === "higher-math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮ ও ৯-এর" : (s.id === "religion") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "hindu") ? "অধ্যায় ১, ২ ও ৩-এর" : (s.id === "economics") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : (s.id === "bgs") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : (s.id === "history") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : (s.id === "geography") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "home-science" ? "অধ্যায় ১, ২, ৩ ও ৪-এর": s.id === "chemistry" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "biology" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : s.id === "ict" ? "অধ্যায় ১, ২, ৩, ৪, ৫ ও ৬-এর" : s.id === "physics" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "finance" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : s.id === "bangla-1" ? "গদ্য-১, গদ্য-২, সুভা, গদ্য-৫, গদ্য-৬, গদ্য-৭, গদ্য-৮ ও গদ্য-১১-এর" : s.id === "bangla-2" ? "অধ্যায় ১, ধ্বনিতত্ত্ব, শব্দতত্ত্ব, বাক্যতত্ত্ব ও বাগর্থ-এর" : s.id === "business" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : "অধ্যায় ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর") + " কুইজ এখনই দেওয়া যাবে।</p>" +
               '<span class="open-line">অধ্যায়ের তালিকা ' + ARR + "</span>";
             btn.addEventListener("click", function () { openSubject(s); });
           } else {
+            btn.classList.add("is-locked");
             btn.setAttribute("aria-expanded", "false");
             btn.innerHTML =
               '<span class="card-top"><span class="card-icon" aria-hidden="true">' + ICON_BOOK + '</span>' +
-              '<span class="badge">শীঘ্রই আসছে</span></span>' +
+              '<span class="badge">' + LOCK + 'শীঘ্রই আসছে</span></span>' +
               "<h3>" + esc(s.name) + (s.sub ? ' <span class="en">— ' + esc(s.sub) + "</span>" : "") + "</h3>" +
               "<p>এই বিষয়ের প্রশ্নব্যাংক আর কুইজ এখন তৈরি হচ্ছে।</p>" +
               '<span class="open-line">বিস্তারিত দেখুন ' + CHEV + "</span>";
@@ -1420,9 +1560,10 @@
           var btn = document.createElement("button");
           btn.className = "card";
           btn.type = "button";
+          if (!liveCount) btn.classList.add("is-locked");
           btn.innerHTML =
             '<span class="card-top"><span class="card-icon" aria-hidden="true">' + SSC_GROUP_ICONS[g.id] + '</span>' +
-            (liveCount ? '<span class="badge badge-live">কুইজ চালু</span>' : '<span class="badge">শীঘ্রই আসছে</span>') + "</span>" +
+            (liveCount ? '<span class="badge badge-live">কুইজ চালু</span>' : '<span class="badge">' + LOCK + 'শীঘ্রই আসছে</span>') + "</span>" +
             "<h3>" + esc(g.name) + "</h3>" +
             "<p>মোট " + toBn(g.subjects.length) + "টি বিষয়। " + (liveCount ? toBn(liveCount) + "টি বিষয়ে অধ্যায়ভিত্তিক কুইজ চালু আছে; বাকি বিষয়গুলো ধাপে ধাপে আসছে।" : "সব বিষয়ের প্রশ্নব্যাংক এখন তৈরি হচ্ছে।") + "</p>" +
             '<span class="open-line">বিষয়ের তালিকা ' + ARR + "</span>";
@@ -1449,12 +1590,12 @@
 
         function hscSubjectCard(name, grid, note) {
           var btn = document.createElement("button");
-          btn.className = "card";
+          btn.className = "card is-locked";
           btn.type = "button";
           btn.setAttribute("aria-expanded", "false");
           btn.innerHTML =
             '<span class="card-top"><span class="card-icon" aria-hidden="true">' + ICON_BOOK + '</span>' +
-            '<span class="badge">শীঘ্রই আসছে</span></span>' +
+            '<span class="badge">' + LOCK + 'শীঘ্রই আসছে</span></span>' +
             "<h3>" + esc(name) + "</h3>" +
             "<p>এই বিষয়ের প্রশ্নব্যাংক আর কুইজ এখন তৈরি হচ্ছে।</p>" +
             '<span class="open-line">বিস্তারিত দেখুন ' + CHEV + "</span>";
@@ -1479,11 +1620,11 @@
         var hscGroupGrid = el("hsc-groups");
         HSC_GROUPS.forEach(function (g) {
           var btn = document.createElement("button");
-          btn.className = "card";
+          btn.className = "card is-locked";
           btn.type = "button";
           btn.innerHTML =
             '<span class="card-top"><span class="card-icon" aria-hidden="true">' + HSC_GROUP_ICONS[g.id] + '</span>' +
-            '<span class="badge">শীঘ্রই আসছে</span></span>' +
+            '<span class="badge">' + LOCK + 'শীঘ্রই আসছে</span></span>' +
             "<h3>" + esc(g.name) + "</h3>" +
             "<p>মোট " + toBn(g.subjects.length) + "টি বিষয় (১ম ও ২য় পত্রসহ)। সব বিষয়ের প্রশ্নব্যাংক এখন তৈরি হচ্ছে।</p>" +
             '<span class="open-line">বিষয়ের তালিকা ' + ARR + "</span>";
@@ -1524,10 +1665,11 @@
               '<span class="open-line">অধ্যায়ের তালিকা ' + ARR + "</span>";
             btn.addEventListener("click", function () { openSubject(s); });
           } else {
+            btn.classList.add("is-locked");
             btn.setAttribute("aria-expanded", "false");
             btn.innerHTML =
               '<span class="card-top"><span class="card-icon" aria-hidden="true">' + ICON_BOOK + '</span>' +
-              '<span class="badge">শীঘ্রই আসছে</span></span>' +
+              '<span class="badge">' + LOCK + 'শীঘ্রই আসছে</span></span>' +
               "<h3>" + esc(s.name) + (s.bn ? ' <span class="en">— ' + esc(s.bn) + "</span>" : "") + "</h3>" +
               "<p>পূর্ণমান: " + toBn(s.marks) + " নম্বর। এই বিষয়ের প্রশ্নব্যাংক আর মডেল টেস্ট এখন তৈরি হচ্ছে।</p>" +
               '<span class="open-line">বিস্তারিত দেখুন ' + CHEV + "</span>";
@@ -1547,23 +1689,23 @@
         });
 
         /* ---------- Subject (chapter list) ----------
-           যেসব বিষয়ে "papers" আছে (যেমন বাংলা — ১ম ও ২য় পত্র), সেগুলোর
-           অধ্যায়ের তালিকা পত্র অনুযায়ী ভাগ করে দেখানো হয়। papers-এর
-           প্রতিটি তালিকায় chapters অ্যারের index (০ থেকে) থাকে; অধ্যায়ের
-           নম্বর আর প্রশ্নের চাবি (ch1, ch2 …) আগের মতোই সার্বিক ক্রমে
-           থাকে — শুধু দেখানোর সময় পত্র অনুযায়ী সাজানো হয়। */
+           প্রতিটি বিষয়ই এখন আলাদা কার্ড — বাংলা ১ম পত্র ও ২য় পত্রও
+           দুটি আলাদা বিষয় (আগের মতো এক বিষয়ের ভেতরে পত্রের ভাগ নেই)।
+           যেসব বিষয় অন্য ব্যাংক ভাগ করে (বাংলা পত্রদ্বয়), সেগুলোর
+           অধ্যায়-নম্বর ও প্রশ্নের চাবি chNums/bankId দিয়ে আসে
+           (bankIdOf/chKeyOf দেখুন); বাকি সব বিষয়ে আগের মতোই। */
         var currentSubject = null;
 
-        /* একটি অধ্যায়ের সারি তৈরি করে তালিকায় যোগ করে — পত্রের ভাগ
-           থাকলে পত্রের ভেতরের তালিকায়, না থাকলে মূল তালিকায়। */
+        /* একটি অধ্যায়ের সারি তৈরি করে বিষয়ের অধ্যায়-তালিকায় যোগ করে। */
         function addChapterRow(list, s, idx, bank) {
           var ch = s.chapters[idx];
           var isBcs = s.section === "bcs";
-          var chKey = "ch" + (idx + 1);
-          var hasQuiz = bank[s.id] && bank[s.id][chKey];
+          var chKey = chKeyOf(s, idx);
+          var bid = bankIdOf(s);
+          var hasQuiz = bank[bid] && bank[bid][chKey];
           var info =
-            '<div class="ch-info"><span class="ch-num" aria-hidden="true">' + toBn(idx + 1) + "</span>" +
-            "<div><h3>অধ্যায় " + toBn(idx + 1) + ": " + esc(ch[0]) + "</h3>" +
+            '<div class="ch-info"><span class="ch-num" aria-hidden="true">' + toBn(chNumOf(s, idx)) + "</span>" +
+            "<div><h3>অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + esc(ch[0]) + "</h3>" +
             "<p>" + toBn(ch[1]) + (isBcs ? "টি প্রশ্ন" : "টি বোর্ড প্রশ্ন") + "</p></div></div>";
           var row;
           if (hasQuiz) {
@@ -1578,12 +1720,37 @@
               '<button class="btn btn-solid btn-sm" type="button" data-act="test">টেস্ট</button>' +
               "</div>";
             row.querySelector('[data-act="view"]').addEventListener("click", function () { openChapter(s, idx); });
-            row.querySelector('[data-act="test"]').addEventListener("click", function () { startQuiz(s, idx); });
+            row.querySelector('[data-act="test"]').addEventListener("click", function () { showTestSetup(s, idx); });
           } else {
             row = document.createElement("div");
-            row.className = "chapter-row";
-            row.innerHTML = info + '<div class="ch-actions"><span class="soon-txt">কুইজ শীঘ্রই আসছে</span></div>';
+            row.className = "chapter-row is-locked";
+            row.innerHTML = info + '<div class="ch-actions"><span class="soon-txt">' + LOCK + 'কুইজ শীঘ্রই আসছে</span></div>';
           }
+          list.appendChild(row);
+        }
+
+        /* বিষয়ের অধ্যায়-তালিকার একদম শেষে ১০০ নম্বরের চূড়ান্ত
+           পরীক্ষার সারি — সব অধ্যায় মিলিয়ে প্রশ্ন আসে। এটি শুধু
+           UI-এর সারি; প্রশ্নের ডেটায় কোনো ভুয়া অধ্যায় যোগ হয় না।
+           যেসব বিষয়ের কোনো অধ্যায়েই প্রশ্ন নেই, সেখানে সারি আসে না। */
+        function addFinalExamRow(list, s, bank) {
+          var total = 0;
+          s.chapters.forEach(function (ch, idx) {
+            var arr = bank[bankIdOf(s)] && bank[bankIdOf(s)][chKeyOf(s, idx)];
+            if (arr && arr.length) total += arr.length;
+          });
+          if (!total) return;
+          var isBcs = s.section === "bcs";
+          var n = Math.min(100, total);
+          var mins = finalExamMinutes(s, n);
+          var row = document.createElement("div");
+          row.className = "chapter-row final-exam-row";
+          row.innerHTML =
+            '<div class="ch-info"><span class="ch-num" aria-hidden="true">১০০</span>' +
+            "<div><h3>সব " + (isBcs ? "টপিকের" : "অধ্যায়ের") + " পরীক্ষা — ১০০টি প্রশ্নের পরীক্ষা</h3>" +
+            "<p>পূর্ণমান ১০০ • সব " + (isBcs ? "টপিক" : "অধ্যায়") + " থেকে প্রশ্ন • " + toBn(n) + "টি প্রশ্ন • সময় " + toBn(mins) + " মিনিট</p></div></div>" +
+            '<div class="ch-actions"><button class="btn btn-solid btn-sm" type="button" data-act="final-exam">পরীক্ষা দিন</button></div>';
+          row.querySelector('[data-act="final-exam"]').addEventListener("click", function () { startSubjectExam(s); });
           list.appendChild(row);
         }
 
@@ -1597,32 +1764,9 @@
           el("subj-title").textContent = s.name;
           var list = el("chapter-list");
           list.innerHTML = "";
-          if (s.papers) {
-            /* পত্র অনুযায়ী ভাগ: প্রতিটি পত্রের নাম, তার অধ্যায়-সংখ্যা
-               ও প্রশ্ন-সংখ্যা, তারপর ওই পত্রের অধ্যায়গুলোর সারি। */
-            var paperBits = s.papers.map(function (p) {
-              return p[0] + " — " + toBn(p[1].length) + "টি অধ্যায়";
-            });
-            el("subj-sub").textContent = paperBits.join(" • ") + " • মোট " + toBn(subjectTotal(s)) + (isBcs ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।";
-            s.papers.forEach(function (p) {
-              var group = document.createElement("div");
-              group.className = "paper-group";
-              var head = document.createElement("h2");
-              head.className = "paper-title";
-              head.textContent = p[0];
-              group.appendChild(head);
-              var paperTotal = p[1].reduce(function (a, i) { return a + s.chapters[i][1]; }, 0);
-              var sub = document.createElement("p");
-              sub.className = "paper-sub";
-              sub.textContent = toBn(p[1].length) + "টি অধ্যায় • " + toBn(paperTotal) + (isBcs ? "টি প্রশ্ন" : "টি বোর্ড প্রশ্ন");
-              group.appendChild(sub);
-              p[1].forEach(function (idx) { addChapterRow(group, s, idx, bank); });
-              list.appendChild(group);
-            });
-          } else {
-            el("subj-sub").textContent = "মোট " + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(subjectTotal(s)) + (isBcs ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।";
-            s.chapters.forEach(function (ch, idx) { addChapterRow(list, s, idx, bank); });
-          }
+          el("subj-sub").textContent = "মোট " + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(subjectTotal(s)) + (isBcs ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।";
+          s.chapters.forEach(function (ch, idx) { addChapterRow(list, s, idx, bank); });
+          addFinalExamRow(list, s, bank);
           showView("view-subject");
         }
 
@@ -1636,8 +1780,8 @@
         function openChapter(s, idx) {
           if (!bankReady(s.section === "bcs" ? "bcs" : "ssc")) { needBank(s.section === "bcs" ? "bcs" : "ssc", function () { openChapter(s, idx); }); return; }
           currentChapter = { subject: s, chIdx: idx };
-          var qs = (s.section === "bcs" ? BCS_QUESTIONS : SSC_QUESTIONS)[s.id]["ch" + (idx + 1)];
-          el("chapter-title").textContent = s.name + " — অধ্যায় " + toBn(idx + 1) + ": " + s.chapters[idx][0];
+          var qs = (s.section === "bcs" ? BCS_QUESTIONS : SSC_QUESTIONS)[bankIdOf(s)][chKeyOf(s, idx)];
+          el("chapter-title").textContent = s.name + " — অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + s.chapters[idx][0];
           el("chapter-count").textContent = "মোট " + toBn(qs.length) + "টি প্রশ্ন";
           el("chapter-extra").innerHTML = (s.id === "biology" && idx === 0) ? classChartHtml() : "";
           var input = el("mcq-search");
@@ -3178,6 +3322,812 @@ function chemDrawSvg(kind) {
               '<circle cx="440.0" cy="160.0" r="2" fill="#111" stroke="none"/>' +
               '<circle cx="445.6" cy="146.6" r="2" fill="#111" stroke="none"/>' +
               '<circle cx="459.0" cy="135.0" r="2" fill="#111" stroke="none"/>' +
+              '</svg>';
+          }
+          /* রসায়ন অধ্যায় ৫ (রাসায়নিক বন্ধন)-এর চিত্র — বোর মডেল, অণুর গঠন ও সারণি। সাদা পাতায় কালো কালিতে আঁকা। */
+          if (kind === "chemCh5Q3BohrABD") {
+            /* Q3–Q4: তিনটি বোর মডেল — A (১টি শক্তিস্তর, ১টি ইলেকট্রন), B (২, ৮, ১), D (২, ৮, ৬)। */
+            return '<svg viewBox="0 0 360 140" aria-hidden="true">' +
+              '<circle cx="60" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="60" cy="75" r="9" ' + B + '/>' +
+              '<text x="60" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="60.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<text x="60" y="48" font-size="15" text-anchor="middle" ' + T + '>A</text>' +
+              '<circle cx="180" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="180" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="180" cy="75" r="33" ' + S + '/>' +
+              '<circle cx="180" cy="75" r="9" ' + B + '/>' +
+              '<text x="180" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="180.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="180.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="180.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="196.3" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="203.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="196.3" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="180.0" cy="98.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="163.7" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="157.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="163.7" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="180.0" cy="42.0" r="3" fill="#111" stroke="none"/>' +
+              '<text x="180" y="28" font-size="15" text-anchor="middle" ' + T + '>B</text>' +
+              '<circle cx="300" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="300" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="300" cy="75" r="33" ' + S + '/>' +
+              '<circle cx="300" cy="75" r="9" ' + B + '/>' +
+              '<text x="300" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="300.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="300.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="300.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="316.3" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="323.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="316.3" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="300.0" cy="98.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="283.7" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="277.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="283.7" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="300.0" cy="42.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="328.6" cy="58.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="328.6" cy="91.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="300.0" cy="108.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="271.4" cy="91.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="271.4" cy="58.5" r="3" fill="#111" stroke="none"/>' +
+              '<text x="300" y="28" font-size="15" text-anchor="middle" ' + T + '>D</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q14BohrABCD") {
+            /* Q14: চারটি বোর মডেল — A (২, ৬), B (২, ৮, ১), C (২, ৫), D (১টি ইলেকট্রন)। */
+            return '<svg viewBox="0 0 440 140" aria-hidden="true">' +
+              '<circle cx="55" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="55" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="55" cy="75" r="9" ' + B + '/>' +
+              '<text x="55" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="55.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="55.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="55.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="74.9" cy="63.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="74.9" cy="86.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="55.0" cy="98.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="35.1" cy="86.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="35.1" cy="63.5" r="3" fill="#111" stroke="none"/>' +
+              '<text x="55" y="38" font-size="15" text-anchor="middle" ' + T + '>A</text>' +
+              '<circle cx="165" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="165" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="165" cy="75" r="33" ' + S + '/>' +
+              '<circle cx="165" cy="75" r="9" ' + B + '/>' +
+              '<text x="165" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="165.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="165.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="165.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="181.3" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="188.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="181.3" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="165.0" cy="98.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="148.7" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="142.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="148.7" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="165.0" cy="42.0" r="3" fill="#111" stroke="none"/>' +
+              '<text x="165" y="28" font-size="15" text-anchor="middle" ' + T + '>B</text>' +
+              '<circle cx="275" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="275" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="275" cy="75" r="9" ' + B + '/>' +
+              '<text x="275" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="275.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="275.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="275.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="296.9" cy="67.9" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="288.5" cy="93.6" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="261.5" cy="93.6" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="253.1" cy="67.9" r="3" fill="#111" stroke="none"/>' +
+              '<text x="275" y="38" font-size="15" text-anchor="middle" ' + T + '>C</text>' +
+              '<circle cx="385" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="385" cy="75" r="9" ' + B + '/>' +
+              '<text x="385" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="385.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<text x="385" y="48" font-size="15" text-anchor="middle" ' + T + '>D</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q85Methane") {
+            /* Q85: মিথেনের গাঠনিক সংকেতের দুটি চিত্র — (খ) C-এর চারপাশে চারটি H; (গ) তিনটি H (উপরে, ডানে, নিচে)। */
+            return '<svg viewBox="0 0 340 175" aria-hidden="true">' +
+              '<line x1="85" y1="64" x2="85" y2="43" ' + S + '/>' +
+              '<line x1="85" y1="96" x2="85" y2="117" ' + S + '/>' +
+              '<line x1="69" y1="80" x2="48" y2="80" ' + S + '/>' +
+              '<line x1="101" y1="80" x2="122" y2="80" ' + S + '/>' +
+              '<circle cx="85" cy="80" r="16" ' + B + '/>' +
+              '<text x="85" y="85" font-size="15" text-anchor="middle" ' + T + '>C</text>' +
+              '<circle cx="85" cy="30" r="13" ' + B + '/>' +
+              '<text x="85" y="35" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '<circle cx="85" cy="130" r="13" ' + B + '/>' +
+              '<text x="85" y="135" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '<circle cx="35" cy="80" r="13" ' + B + '/>' +
+              '<text x="35" y="85" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '<circle cx="135" cy="80" r="13" ' + B + '/>' +
+              '<text x="135" y="85" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '<text x="85" y="162" font-size="15" text-anchor="middle" ' + T + '>খ</text>' +
+              '<line x1="255" y1="64" x2="255" y2="43" ' + S + '/>' +
+              '<line x1="255" y1="96" x2="255" y2="117" ' + S + '/>' +
+              '<line x1="271" y1="80" x2="292" y2="80" ' + S + '/>' +
+              '<circle cx="255" cy="80" r="16" ' + B + '/>' +
+              '<text x="255" y="85" font-size="15" text-anchor="middle" ' + T + '>C</text>' +
+              '<circle cx="255" cy="30" r="13" ' + B + '/>' +
+              '<text x="255" y="35" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '<circle cx="255" cy="130" r="13" ' + B + '/>' +
+              '<text x="255" y="135" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '<circle cx="305" cy="80" r="13" ' + B + '/>' +
+              '<text x="305" y="85" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '<text x="255" y="162" font-size="15" text-anchor="middle" ' + T + '>গ</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q113Bohr") {
+            /* Q113: চারটি বোর মডেল (বিকল্প) — (ক) ১২+, ২, ৮; (খ) ১৬+, ২, ৮, ৬; (গ) ১৭+, ২, ৮, ৮; (ঘ) ১৮+, ২, ৮, ৮। */
+            return '<svg viewBox="0 0 440 150" aria-hidden="true">' +
+              '<circle cx="55" cy="78" r="13" ' + S + '/>' +
+              '<circle cx="55" cy="78" r="23" ' + S + '/>' +
+              '<circle cx="55" cy="78" r="11" ' + B + '/>' +
+              '<text x="55" y="83" font-size="11" text-anchor="middle" ' + T + '>12+</text>' +
+              '<circle cx="55.0" cy="65.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="55.0" cy="91.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="55.0" cy="55.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="71.3" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="78.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="71.3" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="55.0" cy="101.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="38.7" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="32.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="38.7" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<text x="55" y="41" font-size="15" text-anchor="middle" ' + T + '>ক</text>' +
+              '<circle cx="165" cy="78" r="13" ' + S + '/>' +
+              '<circle cx="165" cy="78" r="23" ' + S + '/>' +
+              '<circle cx="165" cy="78" r="33" ' + S + '/>' +
+              '<circle cx="165" cy="78" r="11" ' + B + '/>' +
+              '<text x="165" y="83" font-size="11" text-anchor="middle" ' + T + '>16+</text>' +
+              '<circle cx="165.0" cy="65.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="165.0" cy="91.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="165.0" cy="55.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="181.3" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="188.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="181.3" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="165.0" cy="101.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="148.7" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="142.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="148.7" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="165.0" cy="45.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="193.6" cy="61.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="193.6" cy="94.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="165.0" cy="111.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="136.4" cy="94.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="136.4" cy="61.5" r="3" fill="#111" stroke="none"/>' +
+              '<text x="165" y="31" font-size="15" text-anchor="middle" ' + T + '>খ</text>' +
+              '<circle cx="275" cy="78" r="13" ' + S + '/>' +
+              '<circle cx="275" cy="78" r="23" ' + S + '/>' +
+              '<circle cx="275" cy="78" r="33" ' + S + '/>' +
+              '<circle cx="275" cy="78" r="11" ' + B + '/>' +
+              '<text x="275" y="83" font-size="11" text-anchor="middle" ' + T + '>17+</text>' +
+              '<circle cx="275.0" cy="65.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="275.0" cy="91.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="275.0" cy="55.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="291.3" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="298.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="291.3" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="275.0" cy="101.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="258.7" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="252.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="258.7" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="275.0" cy="45.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="298.3" cy="54.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="308.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="298.3" cy="101.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="275.0" cy="111.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="251.7" cy="101.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="242.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="251.7" cy="54.7" r="3" fill="#111" stroke="none"/>' +
+              '<text x="275" y="31" font-size="15" text-anchor="middle" ' + T + '>গ</text>' +
+              '<circle cx="385" cy="78" r="13" ' + S + '/>' +
+              '<circle cx="385" cy="78" r="23" ' + S + '/>' +
+              '<circle cx="385" cy="78" r="33" ' + S + '/>' +
+              '<circle cx="385" cy="78" r="11" ' + B + '/>' +
+              '<text x="385" y="83" font-size="11" text-anchor="middle" ' + T + '>18+</text>' +
+              '<circle cx="385.0" cy="65.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="385.0" cy="91.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="385.0" cy="55.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="401.3" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="408.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="401.3" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="385.0" cy="101.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="368.7" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="362.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="368.7" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="385.0" cy="45.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="408.3" cy="54.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="418.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="408.3" cy="101.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="385.0" cy="111.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="361.7" cy="101.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="352.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="361.7" cy="54.7" r="3" fill="#111" stroke="none"/>' +
+              '<text x="385" y="31" font-size="15" text-anchor="middle" ' + T + '>ঘ</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q115Bohr") {
+            /* Q115: চারটি বোর মডেল — Na (১১টি প্রোটন; ২, ৮, ১), Cl (১৭টি প্রোটন; ২, ৮, ৭), Ne (১০টি প্রোটন; ২, ৮), O (৮টি প্রোটন; ২, ৬)। */
+            return '<svg viewBox="0 0 440 150" aria-hidden="true">' +
+              '<circle cx="55" cy="78" r="13" ' + S + '/>' +
+              '<circle cx="55" cy="78" r="23" ' + S + '/>' +
+              '<circle cx="55" cy="78" r="33" ' + S + '/>' +
+              '<circle cx="55" cy="78" r="11" ' + B + '/>' +
+              '<text x="55" y="83" font-size="11" text-anchor="middle" ' + T + '>11+</text>' +
+              '<circle cx="55.0" cy="65.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="55.0" cy="91.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="55.0" cy="55.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="71.3" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="78.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="71.3" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="55.0" cy="101.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="38.7" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="32.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="38.7" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="55.0" cy="45.0" r="3" fill="#111" stroke="none"/>' +
+              '<text x="55" y="31" font-size="15" text-anchor="middle" ' + T + '>Na</text>' +
+              '<circle cx="165" cy="78" r="13" ' + S + '/>' +
+              '<circle cx="165" cy="78" r="23" ' + S + '/>' +
+              '<circle cx="165" cy="78" r="33" ' + S + '/>' +
+              '<circle cx="165" cy="78" r="11" ' + B + '/>' +
+              '<text x="165" y="83" font-size="11" text-anchor="middle" ' + T + '>17+</text>' +
+              '<circle cx="165.0" cy="65.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="165.0" cy="91.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="165.0" cy="55.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="181.3" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="188.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="181.3" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="165.0" cy="101.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="148.7" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="142.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="148.7" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="165.0" cy="45.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="190.8" cy="57.4" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="197.2" cy="85.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="179.3" cy="107.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="150.7" cy="107.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="132.8" cy="85.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="139.2" cy="57.4" r="3" fill="#111" stroke="none"/>' +
+              '<text x="165" y="31" font-size="15" text-anchor="middle" ' + T + '>Cl</text>' +
+              '<circle cx="275" cy="78" r="13" ' + S + '/>' +
+              '<circle cx="275" cy="78" r="23" ' + S + '/>' +
+              '<circle cx="275" cy="78" r="11" ' + B + '/>' +
+              '<text x="275" y="83" font-size="11" text-anchor="middle" ' + T + '>10+</text>' +
+              '<circle cx="275.0" cy="65.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="275.0" cy="91.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="275.0" cy="55.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="291.3" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="298.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="291.3" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="275.0" cy="101.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="258.7" cy="94.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="252.0" cy="78.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="258.7" cy="61.7" r="3" fill="#111" stroke="none"/>' +
+              '<text x="275" y="41" font-size="15" text-anchor="middle" ' + T + '>Ne</text>' +
+              '<circle cx="385" cy="78" r="13" ' + S + '/>' +
+              '<circle cx="385" cy="78" r="23" ' + S + '/>' +
+              '<circle cx="385" cy="78" r="11" ' + B + '/>' +
+              '<text x="385" y="83" font-size="11" text-anchor="middle" ' + T + '>8+</text>' +
+              '<circle cx="385.0" cy="65.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="385.0" cy="91.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="385.0" cy="55.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="404.9" cy="66.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="404.9" cy="89.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="385.0" cy="101.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="365.1" cy="89.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="365.1" cy="66.5" r="3" fill="#111" stroke="none"/>' +
+              '<text x="385" y="41" font-size="15" text-anchor="middle" ' + T + '>O</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q140PCl3") {
+            /* Q141: PCl₃ যৌগের গঠন — কেন্দ্রে P, তিনটি P–Cl একক বন্ধন, P-এর উপর একটি মুক্তজোড় ইলেকট্রন। */
+            return '<svg viewBox="0 0 300 185" aria-hidden="true">' +
+              '<text x="150" y="20" font-size="14" text-anchor="middle" ' + T + '>চিত্র: PCl₃ যৌগের গঠন</text>' +
+              '<line x1="150" y1="89" x2="150" y2="57" ' + S + '/>' +
+              '<line x1="136" y1="112" x2="108" y2="128" ' + S + '/>' +
+              '<line x1="164" y1="112" x2="192" y2="128" ' + S + '/>' +
+              '<circle cx="142" cy="82" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="158" cy="82" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="150" cy="105" r="16" ' + B + '/>' +
+              '<text x="150" y="110" font-size="15" text-anchor="middle" ' + T + '>P</text>' +
+              '<circle cx="150" cy="42" r="15" ' + B + '/>' +
+              '<text x="150" y="47" font-size="15" text-anchor="middle" ' + T + '>Cl</text>' +
+              '<circle cx="95" cy="140" r="15" ' + B + '/>' +
+              '<text x="95" y="145" font-size="15" text-anchor="middle" ' + T + '>Cl</text>' +
+              '<circle cx="205" cy="140" r="15" ' + B + '/>' +
+              '<text x="205" y="145" font-size="15" text-anchor="middle" ' + T + '>Cl</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q190Water") {
+            /* Q190: H₂O অণু — O-এর উপর δ⁻, দুটি H-এর উপর δ⁺ চিহ্নিত। */
+            return '<svg viewBox="0 0 260 190" aria-hidden="true">' +
+              '<text x="130" y="52" font-size="17" text-anchor="middle" ' + T + '>δ⁻</text>' +
+              '<text x="52" y="132" font-size="16" text-anchor="middle" ' + T + '>δ⁺</text>' +
+              '<text x="208" y="132" font-size="16" text-anchor="middle" ' + T + '>δ⁺</text>' +
+              '<line x1="122" y1="108" x2="82" y2="140" ' + S + '/>' +
+              '<line x1="138" y1="108" x2="178" y2="140" ' + S + '/>' +
+              '<circle cx="130" cy="95" r="18" ' + B + '/>' +
+              '<text x="130" y="100" font-size="15" text-anchor="middle" ' + T + '>O</text>' +
+              '<circle cx="75" cy="150" r="14" ' + B + '/>' +
+              '<text x="75" y="155" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '<circle cx="185" cy="150" r="14" ' + B + '/>' +
+              '<text x="185" y="155" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q223SO3") {
+            /* Q223: SO₃ অণুর গঠন — কেন্দ্রে S, তিনটি O-এর সাথে দ্বিবন্ধন। */
+            return '<svg viewBox="0 0 300 185" aria-hidden="true">' +
+              '<line x1="153.5" y1="89.0" x2="153.5" y2="55.0" ' + S + '/>' +
+              '<line x1="146.5" y1="89.0" x2="146.5" y2="55.0" ' + S + '/>' +
+              '<line x1="134.2" y1="109.0" x2="104.2" y2="127.0" ' + S + '/>' +
+              '<line x1="137.8" y1="115.0" x2="107.8" y2="133.0" ' + S + '/>' +
+              '<line x1="162.2" y1="115.0" x2="192.2" y2="133.0" ' + S + '/>' +
+              '<line x1="165.8" y1="109.0" x2="195.8" y2="127.0" ' + S + '/>' +
+              '<circle cx="150" cy="105" r="16" ' + B + '/>' +
+              '<text x="150" y="110" font-size="15" text-anchor="middle" ' + T + '>S</text>' +
+              '<circle cx="150" cy="40" r="15" ' + B + '/>' +
+              '<text x="150" y="45" font-size="15" text-anchor="middle" ' + T + '>O</text>' +
+              '<circle cx="92" cy="140" r="15" ' + B + '/>' +
+              '<text x="92" y="145" font-size="15" text-anchor="middle" ' + T + '>O</text>' +
+              '<circle cx="208" cy="140" r="15" ' + B + '/>' +
+              '<text x="208" y="145" font-size="15" text-anchor="middle" ' + T + '>O</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q234NH4Cl") {
+            /* Q234: NH₄Cl যৌগের গঠন — কেন্দ্রে N, চারটি H; পাশে Cl⁻। */
+            return '<svg viewBox="0 0 340 180" aria-hidden="true">' +
+              '<line x1="110" y1="74" x2="110" y2="48" ' + S + '/>' +
+              '<line x1="110" y1="106" x2="110" y2="132" ' + S + '/>' +
+              '<line x1="94" y1="90" x2="68" y2="90" ' + S + '/>' +
+              '<line x1="126" y1="90" x2="152" y2="90" ' + S + '/>' +
+              '<circle cx="110" cy="90" r="16" ' + B + '/>' +
+              '<text x="110" y="95" font-size="15" text-anchor="middle" ' + T + '>N</text>' +
+              '<circle cx="110" cy="35" r="13" ' + B + '/>' +
+              '<text x="110" y="40" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '<circle cx="110" cy="145" r="13" ' + B + '/>' +
+              '<text x="110" y="150" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '<circle cx="55" cy="90" r="13" ' + B + '/>' +
+              '<text x="55" y="95" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '<circle cx="165" cy="90" r="13" ' + B + '/>' +
+              '<text x="165" y="95" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '<circle cx="265" cy="90" r="17" ' + B + '/>' +
+              '<text x="265" y="95" font-size="14" text-anchor="middle" ' + T + '>Cl⁻</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q238Water") {
+            /* Q238: H₂O অণুর গঠন — কেন্দ্রে O, দুটি H, O-এর উপর দুই জোড়া মুক্তজোড় ইলেকট্রন। */
+            return '<svg viewBox="0 0 260 180" aria-hidden="true">' +
+              '<line x1="122" y1="102" x2="84" y2="134" ' + S + '/>' +
+              '<line x1="138" y1="102" x2="176" y2="134" ' + S + '/>' +
+              '<circle cx="110" cy="70" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="118" cy="64" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="142" cy="64" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="150" cy="70" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="130" cy="90" r="18" ' + B + '/>' +
+              '<text x="130" y="95" font-size="15" text-anchor="middle" ' + T + '>O</text>' +
+              '<circle cx="78" cy="142" r="14" ' + B + '/>' +
+              '<text x="78" y="147" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '<circle cx="182" cy="142" r="14" ' + B + '/>' +
+              '<text x="182" y="147" font-size="15" text-anchor="middle" ' + T + '>H</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q240Cl2") {
+            /* Q240: Cl–Cl বন্ধনের চিত্র — দুটি Cl পরমাণুর মধ্যে একটি সমযোজী বন্ধন, বন্ধনে যুগ্ম ইলেকট্রন। */
+            return '<svg viewBox="0 0 300 120" aria-hidden="true">' +
+              '<line x1="126" y1="60" x2="174" y2="60" ' + S + '/>' +
+              '<circle cx="144" cy="50" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="156" cy="50" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="110" cy="60" r="16" ' + B + '/>' +
+              '<text x="110" y="65" font-size="15" text-anchor="middle" ' + T + '>Cl</text>' +
+              '<circle cx="190" cy="60" r="16" ' + B + '/>' +
+              '<text x="190" y="65" font-size="15" text-anchor="middle" ' + T + '>Cl</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q263Bohr") {
+            /* Q263b–Q264: দুটি বোর মডেল — বাম: ৪টি শক্তিস্তর (২, ৮, ৮, ১ = K); ডান: 'A' চিহ্নিত ৩টি শক্তিস্তর (২, ৮, ৭ = Cl)। */
+            return '<svg viewBox="0 0 330 170" aria-hidden="true">' +
+              '<circle cx="75" cy="82" r="13" ' + S + '/>' +
+              '<circle cx="75" cy="82" r="23" ' + S + '/>' +
+              '<circle cx="75" cy="82" r="33" ' + S + '/>' +
+              '<circle cx="75" cy="82" r="43" ' + S + '/>' +
+              '<circle cx="75" cy="82" r="9" ' + B + '/>' +
+              '<text x="75" y="87" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="75.0" cy="69.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="75.0" cy="95.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="75.0" cy="59.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="91.3" cy="65.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="98.0" cy="82.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="91.3" cy="98.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="75.0" cy="105.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="58.7" cy="98.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="52.0" cy="82.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="58.7" cy="65.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="75.0" cy="49.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="98.3" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="108.0" cy="82.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="98.3" cy="105.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="75.0" cy="115.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="51.7" cy="105.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="42.0" cy="82.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="51.7" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="75.0" cy="39.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="255" cy="82" r="13" ' + S + '/>' +
+              '<circle cx="255" cy="82" r="23" ' + S + '/>' +
+              '<circle cx="255" cy="82" r="33" ' + S + '/>' +
+              '<circle cx="255" cy="82" r="9" ' + B + '/>' +
+              '<text x="255" y="87" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="255.0" cy="69.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="255.0" cy="95.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="255.0" cy="59.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="271.3" cy="65.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="278.0" cy="82.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="271.3" cy="98.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="255.0" cy="105.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="238.7" cy="98.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="232.0" cy="82.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="238.7" cy="65.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="255.0" cy="49.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="280.8" cy="61.4" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="287.2" cy="89.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="269.3" cy="111.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="240.7" cy="111.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="222.8" cy="89.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="229.2" cy="61.4" r="3" fill="#111" stroke="none"/>' +
+              '<text x="255" y="35" font-size="15" text-anchor="middle" ' + T + '>A</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q265Table") {
+            /* Q265–Q267: সারণি — উপরের সারিতে Li; নিচের সারিতে a, b, c, d, e, f, g, m, Ar। */
+            return '<svg viewBox="0 0 416 124" aria-hidden="true">' +
+              '<rect x="10" y="10" width="44" height="38" ' + B + '/>' +
+              '<text x="32" y="34" font-size="14" text-anchor="middle" ' + T + '>Li</text>' +
+              '<rect x="54" y="10" width="44" height="38" ' + B + '/>' +
+              '<rect x="98" y="10" width="44" height="38" ' + B + '/>' +
+              '<rect x="142" y="10" width="44" height="38" ' + B + '/>' +
+              '<rect x="186" y="10" width="44" height="38" ' + B + '/>' +
+              '<rect x="230" y="10" width="44" height="38" ' + B + '/>' +
+              '<rect x="274" y="10" width="44" height="38" ' + B + '/>' +
+              '<rect x="318" y="10" width="44" height="38" ' + B + '/>' +
+              '<rect x="362" y="10" width="44" height="38" ' + B + '/>' +
+              '<rect x="10" y="48" width="44" height="38" ' + B + '/>' +
+              '<text x="32" y="72" font-size="14" text-anchor="middle" ' + T + '>a</text>' +
+              '<rect x="54" y="48" width="44" height="38" ' + B + '/>' +
+              '<text x="76" y="72" font-size="14" text-anchor="middle" ' + T + '>b</text>' +
+              '<rect x="98" y="48" width="44" height="38" ' + B + '/>' +
+              '<text x="120" y="72" font-size="14" text-anchor="middle" ' + T + '>c</text>' +
+              '<rect x="142" y="48" width="44" height="38" ' + B + '/>' +
+              '<text x="164" y="72" font-size="14" text-anchor="middle" ' + T + '>d</text>' +
+              '<rect x="186" y="48" width="44" height="38" ' + B + '/>' +
+              '<text x="208" y="72" font-size="14" text-anchor="middle" ' + T + '>e</text>' +
+              '<rect x="230" y="48" width="44" height="38" ' + B + '/>' +
+              '<text x="252" y="72" font-size="14" text-anchor="middle" ' + T + '>f</text>' +
+              '<rect x="274" y="48" width="44" height="38" ' + B + '/>' +
+              '<text x="296" y="72" font-size="14" text-anchor="middle" ' + T + '>g</text>' +
+              '<rect x="318" y="48" width="44" height="38" ' + B + '/>' +
+              '<text x="340" y="72" font-size="14" text-anchor="middle" ' + T + '>m</text>' +
+              '<rect x="362" y="48" width="44" height="38" ' + B + '/>' +
+              '<text x="384" y="72" font-size="14" text-anchor="middle" ' + T + '>Ar</text>' +
+              '<text x="10" y="112" font-size="13" text-anchor="start" ' + T + '>এখানে a, b, e, f, g, m প্রতীকী অর্থে ব্যবহৃত হয়েছে।</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q269Bohr") {
+            /* Q269–Q270: দুটি বোর মডেল — P: ৩টি শক্তিস্তর (২, ৮, ১ = Na); Q: ২টি শক্তিস্তর (২, ৭ = F)। */
+            return '<svg viewBox="0 0 290 150" aria-hidden="true">' +
+              '<circle cx="75" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="75" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="75" cy="75" r="33" ' + S + '/>' +
+              '<circle cx="75" cy="75" r="9" ' + B + '/>' +
+              '<text x="75" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="75.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="75.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="75.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="91.3" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="98.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="91.3" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="75.0" cy="98.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="58.7" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="52.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="58.7" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="75.0" cy="42.0" r="3" fill="#111" stroke="none"/>' +
+              '<text x="75" y="28" font-size="15" text-anchor="middle" ' + T + '>P</text>' +
+              '<circle cx="215" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="215" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="215" cy="75" r="9" ' + B + '/>' +
+              '<text x="215" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="215.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="215.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="215.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="233.0" cy="60.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="237.4" cy="80.1" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="225.0" cy="95.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="205.0" cy="95.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="192.6" cy="80.1" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="197.0" cy="60.7" r="3" fill="#111" stroke="none"/>' +
+              '<text x="215" y="38" font-size="15" text-anchor="middle" ' + T + '>Q</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q271Table") {
+            /* Q271–Q272: সারণি (মৌল | পর্যায় | গ্রুপ) — P ২, ২; Q ৩, ১৭; R ৪, ২। */
+            return '<svg viewBox="0 0 350 188" aria-hidden="true">' +
+              '<rect x="10" y="10" width="110" height="36" ' + B + '/>' +
+              '<text x="65" y="32" font-size="13" text-anchor="middle" ' + T + '>মৌল</text>' +
+              '<rect x="120" y="10" width="110" height="36" ' + B + '/>' +
+              '<text x="175" y="32" font-size="13" text-anchor="middle" ' + T + '>পর্যায়</text>' +
+              '<rect x="230" y="10" width="110" height="36" ' + B + '/>' +
+              '<text x="285" y="32" font-size="13" text-anchor="middle" ' + T + '>গ্রুপ</text>' +
+              '<rect x="10" y="46" width="110" height="36" ' + B + '/>' +
+              '<text x="65" y="69" font-size="14" text-anchor="middle" ' + T + '>P</text>' +
+              '<rect x="120" y="46" width="110" height="36" ' + B + '/>' +
+              '<text x="175" y="69" font-size="14" text-anchor="middle" ' + T + '>2</text>' +
+              '<rect x="230" y="46" width="110" height="36" ' + B + '/>' +
+              '<text x="285" y="69" font-size="14" text-anchor="middle" ' + T + '>2</text>' +
+              '<rect x="10" y="82" width="110" height="36" ' + B + '/>' +
+              '<text x="65" y="105" font-size="14" text-anchor="middle" ' + T + '>Q</text>' +
+              '<rect x="120" y="82" width="110" height="36" ' + B + '/>' +
+              '<text x="175" y="105" font-size="14" text-anchor="middle" ' + T + '>3</text>' +
+              '<rect x="230" y="82" width="110" height="36" ' + B + '/>' +
+              '<text x="285" y="105" font-size="14" text-anchor="middle" ' + T + '>17</text>' +
+              '<rect x="10" y="118" width="110" height="36" ' + B + '/>' +
+              '<text x="65" y="141" font-size="14" text-anchor="middle" ' + T + '>R</text>' +
+              '<rect x="120" y="118" width="110" height="36" ' + B + '/>' +
+              '<text x="175" y="141" font-size="14" text-anchor="middle" ' + T + '>4</text>' +
+              '<rect x="230" y="118" width="110" height="36" ' + B + '/>' +
+              '<text x="285" y="141" font-size="14" text-anchor="middle" ' + T + '>2</text>' +
+              '<text x="10" y="176" font-size="13" text-anchor="start" ' + T + '>[P, Q, R প্রতীকী অর্থে ব্যবহৃত]</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q273Bohr") {
+            /* Q273–Q274: তিনটি বোর মডেল — X (২, ৮, ১ = Na), Y (২, ৮, ৭ = Cl); তীর → দুটি ছোট চিত্র (Na⁺ ২, ৮ ও Cl⁻ ২, ৮, ৮), NaCl গঠন। */
+            return '<svg viewBox="0 0 500 150" aria-hidden="true">' +
+              '<circle cx="65" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="65" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="65" cy="75" r="33" ' + S + '/>' +
+              '<circle cx="65" cy="75" r="9" ' + B + '/>' +
+              '<text x="65" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="65.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="65.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="65.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="81.3" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="88.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="81.3" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="65.0" cy="98.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="48.7" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="42.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="48.7" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="65.0" cy="42.0" r="3" fill="#111" stroke="none"/>' +
+              '<text x="65" y="28" font-size="15" text-anchor="middle" ' + T + '>X</text>' +
+              '<circle cx="185" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="185" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="185" cy="75" r="33" ' + S + '/>' +
+              '<circle cx="185" cy="75" r="9" ' + B + '/>' +
+              '<text x="185" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="185.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="185.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="185.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="201.3" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="208.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="201.3" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="185.0" cy="98.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="168.7" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="162.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="168.7" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="185.0" cy="42.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="210.8" cy="54.4" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="217.2" cy="82.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="199.3" cy="104.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="170.7" cy="104.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="152.8" cy="82.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="159.2" cy="54.4" r="3" fill="#111" stroke="none"/>' +
+              '<text x="185" y="28" font-size="15" text-anchor="middle" ' + T + '>Y</text>' +
+              '<text x="252" y="82" font-size="26" text-anchor="middle" ' + T + '>→</text>' +
+              '<circle cx="322" cy="75" r="10" ' + S + '/>' +
+              '<circle cx="322" cy="75" r="18" ' + S + '/>' +
+              '<circle cx="322" cy="75" r="9" ' + B + '/>' +
+              '<text x="322" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="322.0" cy="65.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="322.0" cy="85.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="322.0" cy="57.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="334.7" cy="62.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="340.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="334.7" cy="87.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="322.0" cy="93.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="309.3" cy="87.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="304.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="309.3" cy="62.3" r="3" fill="#111" stroke="none"/>' +
+              '<text x="322" y="112" font-size="14" text-anchor="middle" ' + T + '>Na⁺</text>' +
+              '<circle cx="432" cy="75" r="10" ' + S + '/>' +
+              '<circle cx="432" cy="75" r="18" ' + S + '/>' +
+              '<circle cx="432" cy="75" r="26" ' + S + '/>' +
+              '<circle cx="432" cy="75" r="9" ' + B + '/>' +
+              '<text x="432" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="432.0" cy="65.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="432.0" cy="85.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="432.0" cy="57.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="444.7" cy="62.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="450.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="444.7" cy="87.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="432.0" cy="93.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="419.3" cy="87.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="414.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="419.3" cy="62.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="432.0" cy="49.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="450.4" cy="56.6" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="458.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="450.4" cy="93.4" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="432.0" cy="101.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="413.6" cy="93.4" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="406.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="413.6" cy="56.6" r="3" fill="#111" stroke="none"/>' +
+              '<text x="432" y="118" font-size="14" text-anchor="middle" ' + T + '>Cl⁻</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q293Bohr") {
+            /* Q293: তিনটি বোর মডেল — চিত্র-A (C, ২টি শক্তিস্তর ২, ৪), চিত্র-B (O, ২টি শক্তিস্তর ২, ৬), চিত্র-C (Na, ৩টি শক্তিস্তর ২, ৮, ১)। */
+            return '<svg viewBox="0 0 360 140" aria-hidden="true">' +
+              '<circle cx="60" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="60" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="60" cy="75" r="9" ' + B + '/>' +
+              '<text x="60" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="60.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="60.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="60.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="83.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="60.0" cy="98.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="37.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<text x="60" y="38" font-size="13" text-anchor="middle" ' + T + '>চিত্র-A</text>' +
+              '<circle cx="180" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="180" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="180" cy="75" r="9" ' + B + '/>' +
+              '<text x="180" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="180.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="180.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="180.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="199.9" cy="63.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="199.9" cy="86.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="180.0" cy="98.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="160.1" cy="86.5" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="160.1" cy="63.5" r="3" fill="#111" stroke="none"/>' +
+              '<text x="180" y="38" font-size="13" text-anchor="middle" ' + T + '>চিত্র-B</text>' +
+              '<circle cx="300" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="300" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="300" cy="75" r="33" ' + S + '/>' +
+              '<circle cx="300" cy="75" r="9" ' + B + '/>' +
+              '<text x="300" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="300.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="300.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="300.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="316.3" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="323.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="316.3" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="300.0" cy="98.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="283.7" cy="91.3" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="277.0" cy="75.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="283.7" cy="58.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="300.0" cy="42.0" r="3" fill="#111" stroke="none"/>' +
+              '<text x="300" y="28" font-size="13" text-anchor="middle" ' + T + '>চিত্র-C</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q295Table") {
+            /* Q295–Q296: সারণি (পর্যায় \ গ্রুপ; গ্রুপ ১ ও গ্রুপ ১৭) — ২য় পর্যায় A (গ্রুপ ১); ৩য় পর্যায় D (গ্রুপ ১৭); ৪র্থ পর্যায় E (গ্রুপ ১)। */
+            return '<svg viewBox="0 0 300 248" aria-hidden="true">' +
+              '<text x="10" y="20" font-size="13" text-anchor="start" ' + T + '>পর্যায় ↓</text>' +
+              '<text x="290" y="20" font-size="13" text-anchor="end" ' + T + '>গ্রুপ →</text>' +
+              '<rect x="10" y="30" width="110" height="36" ' + B + '/>' +
+              '<rect x="120" y="30" width="80" height="36" ' + B + '/>' +
+              '<text x="160" y="52" font-size="13" text-anchor="middle" ' + T + '>১</text>' +
+              '<rect x="200" y="30" width="80" height="36" ' + B + '/>' +
+              '<text x="240" y="52" font-size="13" text-anchor="middle" ' + T + '>১৭</text>' +
+              '<rect x="10" y="66" width="110" height="36" ' + B + '/>' +
+              '<text x="65" y="88" font-size="13" text-anchor="middle" ' + T + '>১ম</text>' +
+              '<rect x="120" y="66" width="80" height="36" ' + B + '/>' +
+              '<rect x="200" y="66" width="80" height="36" ' + B + '/>' +
+              '<rect x="10" y="102" width="110" height="36" ' + B + '/>' +
+              '<text x="65" y="124" font-size="13" text-anchor="middle" ' + T + '>২য়</text>' +
+              '<rect x="120" y="102" width="80" height="36" ' + B + '/>' +
+              '<text x="160" y="125" font-size="14" text-anchor="middle" ' + T + '>A</text>' +
+              '<rect x="200" y="102" width="80" height="36" ' + B + '/>' +
+              '<rect x="10" y="138" width="110" height="36" ' + B + '/>' +
+              '<text x="65" y="160" font-size="13" text-anchor="middle" ' + T + '>৩য়</text>' +
+              '<rect x="120" y="138" width="80" height="36" ' + B + '/>' +
+              '<rect x="200" y="138" width="80" height="36" ' + B + '/>' +
+              '<text x="240" y="161" font-size="14" text-anchor="middle" ' + T + '>D</text>' +
+              '<rect x="10" y="174" width="110" height="36" ' + B + '/>' +
+              '<text x="65" y="196" font-size="13" text-anchor="middle" ' + T + '>৪র্থ</text>' +
+              '<rect x="120" y="174" width="80" height="36" ' + B + '/>' +
+              '<text x="160" y="197" font-size="14" text-anchor="middle" ' + T + '>E</text>' +
+              '<rect x="200" y="174" width="80" height="36" ' + B + '/>' +
+              '<text x="10" y="236" font-size="13" text-anchor="start" ' + T + '>A, D ও E কোনো মৌলের প্রতীক নয়, প্রতীকী অর্থে ব্যবহৃত।</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q297Metallic") {
+            /* Q297b–Q298: চিত্র: ধাতব কেলাসে বিস্তৃত পরিবাহিতা — দুটি চিত্র, অ্যানোড ও ক্যাথোড চিহ্নিত। */
+            return '<svg viewBox="0 0 420 175" aria-hidden="true">' +
+              '<text x="210" y="20" font-size="14" text-anchor="middle" ' + T + '>চিত্র: ধাতব কেলাসে বিস্তৃত পরিবাহিতা</text>' +
+              '<rect x="15" y="35" width="180" height="100" ' + B + '/>' +
+              '<rect x="225" y="35" width="180" height="100" ' + B + '/>' +
+              '<circle cx="35" cy="51" r="7" ' + B + '/>' +
+              '<circle cx="55" cy="66" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="75" cy="51" r="7" ' + B + '/>' +
+              '<circle cx="95" cy="66" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="115" cy="51" r="7" ' + B + '/>' +
+              '<circle cx="135" cy="66" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="155" cy="51" r="7" ' + B + '/>' +
+              '<circle cx="175" cy="66" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="35" cy="81" r="7" ' + B + '/>' +
+              '<circle cx="55" cy="96" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="75" cy="81" r="7" ' + B + '/>' +
+              '<circle cx="95" cy="96" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="115" cy="81" r="7" ' + B + '/>' +
+              '<circle cx="135" cy="96" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="155" cy="81" r="7" ' + B + '/>' +
+              '<circle cx="175" cy="96" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="35" cy="111" r="7" ' + B + '/>' +
+              '<circle cx="55" cy="126" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="75" cy="111" r="7" ' + B + '/>' +
+              '<circle cx="95" cy="126" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="115" cy="111" r="7" ' + B + '/>' +
+              '<circle cx="135" cy="126" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="155" cy="111" r="7" ' + B + '/>' +
+              '<circle cx="175" cy="126" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="245" cy="51" r="7" ' + B + '/>' +
+              '<circle cx="265" cy="66" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="285" cy="51" r="7" ' + B + '/>' +
+              '<circle cx="305" cy="66" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="325" cy="51" r="7" ' + B + '/>' +
+              '<circle cx="345" cy="66" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="365" cy="51" r="7" ' + B + '/>' +
+              '<circle cx="385" cy="66" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="245" cy="81" r="7" ' + B + '/>' +
+              '<circle cx="265" cy="96" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="285" cy="81" r="7" ' + B + '/>' +
+              '<circle cx="305" cy="96" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="325" cy="81" r="7" ' + B + '/>' +
+              '<circle cx="345" cy="96" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="365" cy="81" r="7" ' + B + '/>' +
+              '<circle cx="385" cy="96" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="245" cy="111" r="7" ' + B + '/>' +
+              '<circle cx="265" cy="126" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="285" cy="111" r="7" ' + B + '/>' +
+              '<circle cx="305" cy="126" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="325" cy="111" r="7" ' + B + '/>' +
+              '<circle cx="345" cy="126" r="2" fill="#111" stroke="none"/>' +
+              '<circle cx="365" cy="111" r="7" ' + B + '/>' +
+              '<circle cx="385" cy="126" r="2" fill="#111" stroke="none"/>' +
+              '<text x="105" y="162" font-size="14" text-anchor="middle" ' + T + '>অ্যানোড</text>' +
+              '<text x="315" y="162" font-size="14" text-anchor="middle" ' + T + '>ক্যাথোড</text>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5Q344Bohr") {
+            /* Q344–Q345: বোর মডেল — ২টি শক্তিস্তর, ভিতরে ২টি ও বাইরে ১টি ইলেকট্রন (লিথিয়াম, ২, ১)। */
+            return '<svg viewBox="0 0 140 150" aria-hidden="true">' +
+              '<circle cx="70" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="70" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="70" cy="75" r="9" ' + B + '/>' +
+              '<text x="70" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="70.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="70.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="70.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '</svg>';
+          }
+          if (kind === "chemCh5MTQ11Bohr") {
+            /* MT12: বোর মডেল চিত্র (A) — F (২টি শক্তিস্তর: ২, ৭)। */
+            return '<svg viewBox="0 0 140 150" aria-hidden="true">' +
+              '<circle cx="70" cy="75" r="13" ' + S + '/>' +
+              '<circle cx="70" cy="75" r="23" ' + S + '/>' +
+              '<circle cx="70" cy="75" r="9" ' + B + '/>' +
+              '<text x="70" y="80" font-size="13" text-anchor="middle" ' + T + '>+</text>' +
+              '<circle cx="70.0" cy="62.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="70.0" cy="88.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="70.0" cy="52.0" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="88.0" cy="60.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="92.4" cy="80.1" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="80.0" cy="95.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="60.0" cy="95.7" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="47.6" cy="80.1" r="3" fill="#111" stroke="none"/>' +
+              '<circle cx="52.0" cy="60.7" r="3" fill="#111" stroke="none"/>' +
+              '<text x="70" y="38" font-size="15" text-anchor="middle" ' + T + '>A</text>' +
               '</svg>';
           }
           return "";
@@ -6123,6 +7073,112 @@ function bioDrawSvg(kind) {
               '<text x="170" y="186" font-size="14" text-anchor="middle" ' + T + '>F₂</text>' +
               '</svg>';
           }
+          if (kind === "hisCh13Q11Box") {
+            /* ইতিহাস অধ্যায় ১৩ (গাইড নম্বর ৭৭): বাক্সচিত্র — উপরে
+               "মোট আসন সংখ্যা ৩১৩"; নিচে দুটি বাক্স, বামে "বিজয়ী দল
+               ২৮৮" ও ডানে "অন্যান্য দল ১২", রেখা দিয়ে উপরের বাক্সের
+               সঙ্গে যুক্ত। */
+            return '<svg viewBox="0 0 460 170" aria-hidden="true">' +
+              '<rect x="130" y="12" width="200" height="40" ' + S + '/>' +
+              '<text x="230" y="38" font-size="13" text-anchor="middle" ' + T + '>মোট আসন সংখ্যা ৩১৩</text>' +
+              '<path d="M180 52 L115 90 M280 52 L345 90" ' + S + '/>' +
+              '<rect x="20" y="90" width="190" height="44" ' + S + '/>' +
+              '<text x="115" y="117" font-size="13" text-anchor="middle" ' + T + '>বিজয়ী দল ২৮৮</text>' +
+              '<rect x="250" y="90" width="190" height="44" ' + S + '/>' +
+              '<text x="345" y="117" font-size="13" text-anchor="middle" ' + T + '>অন্যান্য দল ১২</text></svg>';
+          }
+          if (kind === "hisCh13Q24Table") {
+            /* ইতিহাস অধ্যায় ১৩ (গাইড নম্বর ৭ ও ৮৮): তথ্য ছক — উপরে
+               একটি বাক্সে "৩১০টি আসন"; নিচে দুটি বাক্স, বামে "২৯৮" ও
+               ডানে "১২", রেখা দিয়ে উপরের বাক্সের সঙ্গে যুক্ত। */
+            return '<svg viewBox="0 0 460 170" aria-hidden="true">' +
+              '<rect x="160" y="12" width="140" height="40" ' + S + '/>' +
+              '<text x="230" y="38" font-size="13" text-anchor="middle" ' + T + '>৩১০টি আসন</text>' +
+              '<path d="M200 52 L115 90 M260 52 L345 90" ' + S + '/>' +
+              '<rect x="20" y="90" width="190" height="44" ' + S + '/>' +
+              '<text x="115" y="117" font-size="14" text-anchor="middle" ' + T + '>২৯৮</text>' +
+              '<rect x="250" y="90" width="190" height="44" ' + S + '/>' +
+              '<text x="345" y="117" font-size="14" text-anchor="middle" ' + T + '>১২</text></svg>';
+          }
+          if (kind === "hisCh13Q35Flow") {
+            /* ইতিহাস অধ্যায় ১৩ (গাইড নম্বর ৬১ ও ৬৪): ছক — তিনটি বাক্স
+               একের নিচে এক, নিচের দিকে তীরচিহ্ন দিয়ে যুক্ত — উপরে
+               "১৯৭১ সাল", মাঝে "রেসকোর্স ময়দান", নিচে "ভাষণ"। */
+            return '<svg viewBox="0 0 360 190" aria-hidden="true">' +
+              '<rect x="90" y="10" width="180" height="40" ' + S + '/>' +
+              '<text x="180" y="36" font-size="13" text-anchor="middle" ' + T + '>১৯৭১ সাল</text>' +
+              '<path d="M180 50 L180 70" ' + S + ' stroke-width="1.4"/><path d="M180 70 L174 60 M180 70 L186 60" ' + S + ' stroke-width="1.4"/>' +
+              '<rect x="60" y="74" width="240" height="40" ' + S + '/>' +
+              '<text x="180" y="100" font-size="13" text-anchor="middle" ' + T + '>রেসকোর্স ময়দান</text>' +
+              '<path d="M180 114 L180 134" ' + S + ' stroke-width="1.4"/><path d="M180 134 L174 124 M180 134 L186 124" ' + S + ' stroke-width="1.4"/>' +
+              '<rect x="90" y="138" width="180" height="40" ' + S + '/>' +
+              '<text x="180" y="164" font-size="13" text-anchor="middle" ' + T + '>ভাষণ</text></svg>';
+          }
+          if (kind === "hisCh13Q72Portrait") {
+            /* ইতিহাস অধ্যায় ১৩ (গাইড নম্বর ৩৫): টুপি পরা সাদা
+               দাড়িওয়ালা বৃদ্ধ ব্যক্তির প্রতিকৃতি — মওলানা আবদুল হামিদ
+               খান ভাসানী। নাম লেখা নেই (নামটাই প্রশ্নের উত্তর)। */
+            return '<svg viewBox="0 0 260 240" aria-hidden="true">' +
+              '<path d="M150 34 C168 34 180 50 178 72 C176 92 166 106 150 110 C134 106 124 92 122 72 C120 50 132 34 150 34 Z" ' + S + '/>' +
+              '<path d="M120 66 C116 40 130 24 150 22 C170 24 184 40 180 66 C172 52 162 46 150 46 C138 46 128 52 120 66 Z" ' + S + '/>' +
+              '<path d="M122 74 C116 72 112 78 114 84 C116 90 122 90 124 86" ' + S + '/>' +
+              '<path d="M168 72 C172 82 170 90 164 92" ' + S + '/>' +
+              '<circle cx="142" cy="70" r="2.2" ' + F + '/><circle cx="160" cy="70" r="2.2" ' + F + '/>' +
+              '<path d="M150 76 L148 88" ' + S + '/>' +
+              '<path d="M142 96 C146 100 154 100 158 96" ' + S + '/>' +
+              '<path d="M132 104 C128 128 130 152 142 168 C148 176 152 176 158 168 C170 152 172 128 168 104" ' + S + '/>' +
+              '<path d="M142 118 L140 150 M158 118 L160 150 M150 122 L150 156" ' + S + ' stroke-width="1.2"/>' +
+              '<path d="M138 128 L150 142 L162 128" ' + S + '/>' +
+              '<path d="M138 128 C110 136 84 150 70 176 M162 128 C190 136 216 150 230 176" ' + S + '/>' +
+              '<path d="M70 176 C70 200 72 218 74 234 M230 176 C230 200 228 218 226 234" ' + S + '/></svg>';
+          }
+          if (kind === "hisCh13Q110Photo") {
+            /* ইতিহাস অধ্যায় ১৩ (গাইড নম্বর ৬২; MT24): আত্মসমর্পণ
+               অনুষ্ঠানের দৃশ্য — একজন পাকিস্তানি সেনা কর্মকর্তা টেবিলে
+               বসে নথিতে স্বাক্ষর করছেন, পেছনে ও চারপাশে ভারতীয়/
+               মিত্রবাহিনীর সেনা কর্মকর্তারা দাঁড়িয়ে আছেন। */
+            return '<svg viewBox="0 0 360 210" aria-hidden="true">' +
+              '<path d="M10 200 L350 200" ' + S + '/>' +
+              '<circle cx="80" cy="52" r="13" ' + F + '/>' +
+              '<path d="M60 192 C62 158 68 146 80 146 C92 146 98 158 100 192" ' + S + '/>' +
+              '<circle cx="180" cy="48" r="13" ' + F + '/>' +
+              '<path d="M160 192 C162 156 168 144 180 144 C192 144 198 156 200 192" ' + S + '/>' +
+              '<circle cx="280" cy="52" r="13" ' + F + '/>' +
+              '<path d="M260 192 C262 158 268 146 280 146 C292 146 298 158 300 192" ' + S + '/>' +
+              '<rect x="120" y="150" width="120" height="10" ' + S + '/>' +
+              '<path d="M130 160 L130 200 M230 160 L230 200" ' + S + '/>' +
+              '<rect x="150" y="140" width="44" height="10" ' + S + '/>' +
+              '<circle cx="180" cy="128" r="11" ' + F + '/>' +
+              '<path d="M164 192 C166 162 172 148 180 148 C188 148 194 162 196 192" ' + S + '/>' +
+              '<path d="M196 158 L210 146" ' + S + ' stroke-width="1.4"/></svg>';
+          }
+          if (kind === "hisCh13Q126Photo") {
+            /* ইতিহাস অধ্যায় ১৩ (গাইড নম্বর ৩৪ ও ১২৩): রায়েরবাজার
+               বুদ্ধিজীবী স্মৃতিসৌধ — গোলাকার ভিত্তির উপর দাঁড়ানো একটি
+               উঁচু বাঁকানো স্তম্ভ, চারপাশে প্রাচীর। */
+            return '<svg viewBox="0 0 300 220" aria-hidden="true">' +
+              '<path d="M8 208 L292 208" ' + S + '/>' +
+              '<rect x="16" y="160" width="52" height="20" ' + S + '/>' +
+              '<rect x="232" y="160" width="52" height="20" ' + S + '/>' +
+              '<path d="M68 180 L232 180 M68 180 L68 194 M232 180 L232 194" ' + S + '/>' +
+              '<ellipse cx="150" cy="182" rx="86" ry="10" ' + S + '/>' +
+              '<path d="M138 180 C134 130 138 80 150 42 C152 34 158 34 160 42 C168 80 166 130 162 180 Z" ' + S + '/>' +
+              '<path d="M150 60 C146 90 146 130 148 168" ' + S + ' stroke-width="1.2"/></svg>';
+          }
+          if (kind === "hisCh13Q128Photo") {
+            /* ইতিহাস অধ্যায় ১৩ (গাইড নম্বর ৫৮ ও ১৩১): মুজিবনগর
+               স্মৃতিসৌধ — একটি উঁচু ত্রিভুজাকৃতি স্তম্ভ, পাশে
+               বাংলাদেশের পতাকা উড়ছে। */
+            return '<svg viewBox="0 0 300 220" aria-hidden="true">' +
+              '<path d="M8 208 L292 208" ' + S + '/>' +
+              '<path d="M150 28 L108 180 L192 180 Z" ' + S + '/>' +
+              '<path d="M150 60 L150 170" ' + S + ' stroke-width="1.2"/>' +
+              '<rect x="86" y="180" width="128" height="10" ' + S + '/>' +
+              '<rect x="66" y="192" width="168" height="10" ' + S + '/>' +
+              '<path d="M242 52 L242 200" ' + S + ' stroke-width="1.6"/>' +
+              '<rect x="242" y="52" width="48" height="26" ' + S + '/>' +
+              '<circle cx="262" cy="65" r="8" ' + S + '/></svg>';
+          }
 return "";
         }
 
@@ -8408,6 +9464,55 @@ return "";
               '<ellipse cx="222" cy="52" rx="13" ry="9" ' + S + '/>' +
               '<text x="222" y="57" font-size="14" text-anchor="middle" ' + T + '>B</text>' +
               '<text x="160" y="200" font-size="13.5" text-anchor="middle" ' + T + '>মানচিত্র : বাংলাদেশ</text></svg>';
+          }
+          /* ---------- ভূগোল অধ্যায় ১২ (বাংলাদেশের যোগাযোগ ব্যবস্থা ও বাণিজ্য)-এর ছবির প্রশ্ন ----------
+             গাইডে ছাপা চিত্র হুবহু SVG দিয়ে আঁকা হয় — কালো কালির
+             রেখাচিত্র; মানচিত্রে বাংলাদেশের রূপরেখা ও বিভাগ-সীমানা।
+             geoCh12MapQ6970: মানচিত্র (গাইড নম্বর ৬৯, ৭০) — আয়তাকার
+             ফ্রেমের ভেতরে বাংলাদেশের রূপরেখা (বিভাগ-সীমানাসহ);
+             ফ্রেমের উপরে ডানদিকে উত্তর-নির্দেশক তীর, তার উপরে "উ."
+             লেখা; উত্তর-পূর্বাঞ্চলে (সিলেট এলাকায়) একটি ছোট
+             উপ-অঞ্চলের রূপরেখার ভেতরে ভরাট কালো বিন্দু, বিন্দুর ঠিক
+             নিচে "ক" লেখা; রূপরেখার নিচে "বঙ্গোপসাগর" লেখা।
+             geoCh12MapQ110111: মানচিত্র (গাইড নম্বর ১১০, ১১১) —
+             আয়তাকার ফ্রেমের ভেতরে বাংলাদেশের রূপরেখা
+             (বিভাগ-সীমানাসহ); স্থানের নাম: উত্তর-পশ্চিমে
+             "সৈয়দপুর", পশ্চিমে "রাজশাহী", উত্তর-পূর্বে "সিলেট",
+             মাঝখানে "ঢাকা", দক্ষিণ-পশ্চিমে "খুলনা", দক্ষিণ-মাঝখানে
+             "বরিশাল", দক্ষিণ-পূর্বে "চট্টগ্রাম" এবং দক্ষিণ-পূর্ব
+             উপকূলে "কক্সবাজার"; ফ্রেমের উপরে ডানদিকে
+             উত্তর-নির্দেশক তীর, তার উপরে "উ." লেখা; রূপরেখার নিচে
+             "বঙ্গোপসাগর" লেখা। */
+          if (kind === "geoCh12MapQ6970") {
+            return '<svg viewBox="0 0 340 220" aria-hidden="true">' + ARR +
+              '<rect x="14" y="14" width="312" height="182" ' + S + '/>' +
+              '<path d="M150 22 L198 18 L232 34 L248 64 L244 96 L232 128 L212 152 L188 172 L168 158 L148 122 L136 84 L138 48 Z" ' + S + '/>' +
+              '<path d="M196 70 C192 96 188 122 182 148 M222 74 C218 98 212 124 204 148" ' + SD + '/>' +
+              '<path d="M304 44 L310 30 L316 44 Z" ' + F + '/>' +
+              '<text x="310" y="24" font-size="12" text-anchor="middle" ' + T + '>উ.</text>' +
+              '<ellipse cx="222" cy="52" rx="13" ry="9" ' + S + '/>' +
+              '<circle cx="222" cy="52" r="5" ' + F + '/>' +
+              '<text x="222" y="74" font-size="14" text-anchor="middle" ' + T + '>ক</text>' +
+              '<text x="170" y="206" font-size="13" text-anchor="middle" ' + T + '>বঙ্গোপসাগর</text>' +
+              '</svg>';
+          }
+          if (kind === "geoCh12MapQ110111") {
+            return '<svg viewBox="0 0 340 220" aria-hidden="true">' + ARR +
+              '<rect x="14" y="14" width="312" height="182" ' + S + '/>' +
+              '<path d="M150 22 L198 18 L232 34 L248 64 L244 96 L232 128 L212 152 L188 172 L168 158 L148 122 L136 84 L138 48 Z" ' + S + '/>' +
+              '<path d="M196 70 C192 96 188 122 182 148 M222 74 C218 98 212 124 204 148" ' + SD + '/>' +
+              '<path d="M304 44 L310 30 L316 44 Z" ' + F + '/>' +
+              '<text x="310" y="24" font-size="12" text-anchor="middle" ' + T + '>উ.</text>' +
+              dot(128, 58, "সৈয়দপুর", 8, 5) +
+              dot(118, 92, "রাজশাহী", 8, 5) +
+              dot(208, 56, "সিলেট", 8, 5) +
+              dot(162, 98, "ঢাকা", 8, 5) +
+              dot(128, 130, "খুলনা", 8, 5) +
+              dot(172, 132, "বরিশাল", 8, 5) +
+              dot(212, 118, "চট্টগ্রাম", 8, 5) +
+              dot(216, 142, "কক্সবাজার", 8, 5) +
+              '<text x="170" y="206" font-size="13" text-anchor="middle" ' + T + '>বঙ্গোপসাগর</text>' +
+              '</svg>';
           }
 return "";
         }
@@ -16090,17 +17195,44 @@ function mathDrawSvg(kind) {
         }
 
         /* ---------- টেস্টের নিয়ম ----------
-           টেস্টে সর্বোচ্চ ৩০টি MCQ থাকবে, সময় ৩০ মিনিট (প্রতি প্রশ্নে
-           ১ মিনিট)। প্রশ্ন আসে ওই অধ্যায়ের প্র্যাকটিস MCQ থেকে —
-           প্রতিবার টেস্ট শুরু হলেই প্রশ্নের ক্রম ও অপশনের ক্রম নতুন
-           করে উল্টাপাল্টা (shuffle) হয়, তাই যতবারই টেস্ট দেওয়া হোক
-           প্রতিবারই আলাদা সাজানো প্রশ্ন আসে। কোনো অধ্যায়ে ৩০টির কম
-           প্রশ্ন থাকলে যতগুলো আছে ততগুলো দিয়েই টেস্ট হবে, আর সময়ও
-           হবে তত মিনিট (যেমন ৫টি প্রশ্ন থাকলে ৫টি প্রশ্ন, ৫ মিনিট)।
-           নম্বর: প্রতিটা প্রশ্নের জন্য ১ মার্ক। SSC-তে ভুল উত্তরে কোনো
-           নম্বর কাটা যায় না (ভুল = ০); শুধু BCS-তে প্রতিটি ভুল উত্তরে
-           −০.২৫ নম্বর কাটা যায়। */
-        var TEST_LIMIT = 30;
+           অধ্যায়ের "টেস্ট" বোতামে চাপ দিলে পূর্ণমান বাছাই আসে —
+           SSC-তে পূর্ণমান ৩০ ও পূর্ণমান ৫০; BCS-তে পূর্ণমান ৩০, ৫০
+           ও ১০০। বাছাই করা সংখ্যার চেয়ে অধ্যায়ে প্রশ্ন কম থাকলে
+           যতগুলো আছে ততগুলো দিয়েই টেস্ট হবে।
+           সময়: SSC-তে প্রতি প্রশ্নে ১ মিনিট (৩০টি → ৩০ মিনিট,
+           ৫০টি → ৫০ মিনিট)। BCS-তে সময় SSC-র ৬০% — প্রতি প্রশ্নে
+           ০.৬ মিনিট (৩০টি → ১৮ মিনিট, ৫০টি → ৩০ মিনিট, ১০০টি →
+           ৬০ মিনিট)।
+           প্রতিটি বিষয়ের অধ্যায়-তালিকার একদম শেষে ১০০টি প্রশ্নের
+           চূড়ান্ত পরীক্ষা থাকে — সব অধ্যায়/টপিক থেকে প্রশ্ন আসে,
+           যে অধ্যায়ে প্রশ্ন বেশি সেখান থেকে তুলনামূলক বেশি, তবে
+           প্রতিটি অধ্যায় থেকে অন্তত ১টি করে (আনুপাতিক বণ্টন)।
+           সময়: SSC-তে গণিত ও পদার্থবিজ্ঞান ১০০ মিনিট, বাকি সব বিষয় ৬০ মিনিট; BCS ৬০ মিনিট।
+           প্রতিবার পরীক্ষা শুরু হলেই প্রশ্নের ক্রম ও অপশনের ক্রম
+           নতুন করে উল্টাপাল্টা (shuffle) হয়।
+           নম্বর: প্রতিটা প্রশ্নের জন্য ১ মার্ক। SSC-তে ভুল উত্তরে
+           কোনো নম্বর কাটা যায় না (ভুল = ০); শুধু BCS-তে প্রতিটি
+           ভুল উত্তরে −০.২৫ নম্বর কাটা যায়।
+           সব প্রশ্ন এক পেজে দেখানো হয় — স্ক্রল করে উত্তর দিয়ে
+           সবার শেষে একবার "জমা দিন" চাপলেই টেস্ট শেষ (একটা একটা
+           করে "পরের প্রশ্ন" চাপতে হয় না)। কোনো প্রশ্নে একবার
+           উত্তর দিলে তা লক হয়ে যায়, আর বদলানো যায় না। জমা
+           দেওয়ার পর রিভিউতে প্রতিটি প্রশ্নের সঠিক উত্তর এবং
+           নিজের উত্তর ঠিক না ভুল — দুটোই দেখা যায়। */
+
+        /* প্রতি প্রশ্নে কত মিনিট: SSC ১, BCS ০.৬ (SSC-র ৬০%)। */
+        function quizRate(subject) { return subject.section === "bcs" ? 0.6 : 1; }
+
+        /* বিষয়ের চূড়ান্ত পরীক্ষার (পূর্ণমান ১০০) মোট সময় (মিনিট):
+           SSC-তে গণিত ও পদার্থবিজ্ঞান ছাড়া সব বিষয়ে ১০০টি প্রশ্নে
+           ৬০ মিনিট (প্রতি প্রশ্নে ০.৬ মিনিট); গণিত ও পদার্থবিজ্ঞানে
+           প্রতি প্রশ্নে ১ মিনিট (১০০টি → ১০০ মিনিট)। BCS-তে সবসময়
+           প্রতি প্রশ্নে ০.৬ মিনিট (১০০টি → ৬০ মিনিট)। */
+        function finalExamMinutes(subject, n) {
+          if (subject.section === "bcs") return Math.round(n * 0.6);
+          if (subject.id === "math" || subject.id === "physics") return n;
+          return Math.round(n * 0.6);
+        }
 
         function shuffledCopy(arr) {
           var a = arr.slice();
@@ -16111,32 +17243,151 @@ function mathDrawSvg(kind) {
           return a;
         }
 
-        function buildTestQuestions(sourceQs) {
-          var picked = shuffledCopy(sourceQs).slice(0, Math.min(TEST_LIMIT, sourceQs.length));
-          return picked.map(function (q) {
-            var order = shuffledCopy(q.o.map(function (_, oi) { return oi; }));
-            var copy = {};
-            for (var k in q) { if (Object.prototype.hasOwnProperty.call(q, k)) copy[k] = q[k]; }
-            copy.o = order.map(function (oi) { return q.o[oi]; });
-            copy.a = order.indexOf(q.a);
-            return copy;
+        /* প্রশ্নের কপি বানিয়ে অপশনের ক্রম উল্টাপাল্টা করে, সঠিক
+           উত্তরের index নতুন ক্রম অনুযায়ী বদলে দেয়। */
+        function withShuffledOptions(q) {
+          var order = shuffledCopy(q.o.map(function (_, oi) { return oi; }));
+          var copy = {};
+          for (var k in q) { if (Object.prototype.hasOwnProperty.call(q, k)) copy[k] = q[k]; }
+          copy.o = order.map(function (oi) { return q.o[oi]; });
+          copy.a = order.indexOf(q.a);
+          return copy;
+        }
+
+        function buildTestQuestions(sourceQs, limit) {
+          var picked = shuffledCopy(sourceQs).slice(0, Math.min(limit, sourceQs.length));
+          return picked.map(withShuffledOptions);
+        }
+
+        /* আনুপাতিক বণ্টন: মোট limitটি প্রশ্ন pools-এর আকার অনুযায়ী
+           ভাগ করে — বড় অধ্যায় পায় বেশি, প্রতিটি অধ্যায় অন্তত
+           ১টি, কোনোটিই নিজের মোট প্রশ্নের বেশি নয়। মোট প্রশ্ন
+           limit-এর কম হলে সব প্রশ্নই নেওয়া হয়। */
+        function allocateProportional(lens, limit) {
+          var total = lens.reduce(function (a, b) { return a + b; }, 0);
+          if (total <= limit) return lens.slice();
+          var raw = lens.map(function (len) { return limit * len / total; });
+          var alloc = lens.map(function (len, i) {
+            return Math.min(len, Math.max(1, Math.floor(raw[i])));
+          });
+          var sum = alloc.reduce(function (a, b) { return a + b; }, 0);
+          /* ঘাটতি সবচেয়ে বেশি অধ্যায়টিকে এক এক করে বাড়ানো হয়,
+             বাড়তি থাকলে সবচেয়ে বেশি পাওয়া অধ্যায় থেকে কমানো
+             হয় — এতে বড় অধ্যায় কখনো ছোট অধ্যায়ের চেয়ে কম পায়
+             না (আনুপাতিক ক্রম ঠিক থাকে)। */
+          while (sum < limit) {
+            var bi = -1, bKey = -Infinity;
+            for (var i = 0; i < lens.length; i++) {
+              if (alloc[i] >= lens[i]) continue;
+              var deficit = raw[i] - alloc[i];
+              if (deficit > bKey || (deficit === bKey && lens[i] > lens[bi])) { bKey = deficit; bi = i; }
+            }
+            if (bi < 0) break;
+            alloc[bi] += 1; sum += 1;
+          }
+          while (sum > limit) {
+            var si = -1, sKey = -Infinity;
+            for (var j = 0; j < lens.length; j++) {
+              if (alloc[j] <= 1) continue;
+              var excess = alloc[j] - raw[j];
+              if (excess > sKey || (excess === sKey && lens[j] < lens[si])) { sKey = excess; si = j; }
+            }
+            if (si < 0) break;
+            alloc[si] -= 1; sum -= 1;
+          }
+          return alloc;
+        }
+
+        /* বিষয়ের সব অধ্যায় মিলিয়ে চূড়ান্ত পরীক্ষার প্রশ্ন —
+           প্রতিটি অধ্যায় থেকে আনুপাতিক হারে নেওয়া হয়। */
+        function buildSubjectExamQuestions(pools, limit) {
+          var alloc = allocateProportional(pools.map(function (p) { return p.length; }), limit);
+          var picked = [];
+          pools.forEach(function (pool, i) {
+            picked = picked.concat(shuffledCopy(pool).slice(0, alloc[i]));
+          });
+          return shuffledCopy(picked).map(withShuffledOptions);
+        }
+
+        /* অধ্যায়ের "টেস্ট" বোতামে চাপ দিলে পূর্ণমান বাছাইয়ের
+           প্যানেল দেখায় — SSC: ৩০/৫০, BCS: ৩০/৫০/১০০। */
+        function showTestSetup(subject, chIdx) {
+          if (!bankReady(subject.section === "bcs" ? "bcs" : "ssc")) { needBank(subject.section === "bcs" ? "bcs" : "ssc", function () { showTestSetup(subject, chIdx); }); return; }
+          stopTimer();
+          var isBcs = subject.section === "bcs";
+          var pool = (isBcs ? BCS_QUESTIONS : SSC_QUESTIONS)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
+          el("setup-title").textContent = subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0];
+          el("setup-sub").textContent = "কত নম্বরের টেস্ট দিতে চান, বেছে নিন। প্রতিটা প্রশ্নের জন্য ১ মার্ক।" +
+            (isBcs ? " প্রতিটি ভুল উত্তরে −০.২৫ নম্বর কাটা যাবে।" : " ভুল উত্তরে কোনো নম্বর কাটা যাবে না।");
+          var sizes = isBcs ? [30, 50, 100] : [30, 50];
+          var box = el("setup-opts");
+          box.innerHTML = "";
+          sizes.forEach(function (size) {
+            var n = Math.min(size, pool.length);
+            var mins = Math.round(n * quizRate(subject));
+            var b = document.createElement("button");
+            b.className = "setup-opt";
+            b.type = "button";
+            b.innerHTML = '<span class="setup-marks">পূর্ণমান ' + toBn(size) + "</span>" +
+              '<span class="setup-detail">' + toBn(n) + "টি প্রশ্ন • " + toBn(mins) + " মিনিট</span>";
+            b.addEventListener("click", function () { startQuiz(subject, chIdx, size); });
+            box.appendChild(b);
+          });
+          el("quiz-setup").hidden = false;
+          el("quiz-main").hidden = true;
+          el("quiz-result").hidden = true;
+          el("quiz-timer").hidden = true;
+          showView("view-quiz");
+          window.scrollTo(0, 0);
+        }
+
+        function startQuiz(subject, chIdx, size) {
+          if (!bankReady(subject.section === "bcs" ? "bcs" : "ssc")) { needBank(subject.section === "bcs" ? "bcs" : "ssc", function () { startQuiz(subject, chIdx, size); }); return; }
+          var sourceQs = (subject.section === "bcs" ? BCS_QUESTIONS : SSC_QUESTIONS)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
+          beginQuiz(subject, {
+            title: subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0],
+            label: subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + " (টেস্ট)",
+            mode: "টেস্ট • পূর্ণমান " + toBn(size),
+            qs: buildTestQuestions(sourceQs, size),
+            cfg: { kind: "chapter", chIdx: chIdx, size: size }
           });
         }
 
-        function startQuiz(subject, chIdx) {
-          if (!bankReady(subject.section === "bcs" ? "bcs" : "ssc")) { needBank(subject.section === "bcs" ? "bcs" : "ssc", function () { startQuiz(subject, chIdx); }); return; }
-          var sourceQs = (subject.section === "bcs" ? BCS_QUESTIONS : SSC_QUESTIONS)[subject.id]["ch" + (chIdx + 1)];
-          var qs = buildTestQuestions(sourceQs);
+        /* বিষয়ের সব অধ্যায়/টপিক মিলিয়ে ১০০টি প্রশ্নের চূড়ান্ত
+           পরীক্ষা — আনুপাতিক বণ্টনে প্রতিটি অধ্যায় থেকে প্রশ্ন। */
+        function startSubjectExam(subject) {
+          if (!bankReady(subject.section === "bcs" ? "bcs" : "ssc")) { needBank(subject.section === "bcs" ? "bcs" : "ssc", function () { startSubjectExam(subject); }); return; }
+          var bank = (subject.section === "bcs" ? BCS_QUESTIONS : SSC_QUESTIONS)[bankIdOf(subject)] || {};
+          var pools = [];
+          subject.chapters.forEach(function (ch, idx) {
+            var arr = bank[chKeyOf(subject, idx)];
+            if (arr && arr.length) pools.push(arr);
+          });
+          if (!pools.length) return;
+          beginQuiz(subject, {
+            title: subject.name + " — সব " + (subject.section === "bcs" ? "টপিকের" : "অধ্যায়ের") + " পরীক্ষা",
+            label: subject.name + " — ১০০টি প্রশ্নের পরীক্ষা",
+            mode: "পরীক্ষা • পূর্ণমান ১০০",
+            qs: buildSubjectExamQuestions(pools, 100),
+            cfg: { kind: "subject", size: 100 }
+          });
+        }
+
+        function beginQuiz(subject, plan) {
+          var qs = plan.qs;
+          var minutes = plan.cfg.kind === "subject"
+            ? finalExamMinutes(subject, qs.length)
+            : Math.round(qs.length * quizRate(subject));
           QZ = {
-            subject: subject, chIdx: chIdx, qs: qs,
-            i: 0, answers: new Array(qs.length).fill(null),
-            left: qs.length * 60
+            subject: subject, chIdx: plan.cfg.chIdx, qs: qs,
+            answers: new Array(qs.length).fill(null),
+            left: minutes * 60, label: plan.label, cfg: plan.cfg
           };
-          el("quiz-title").textContent = subject.name + " — অধ্যায় " + toBn(chIdx + 1) + ": " + subject.chapters[chIdx][0];
-          el("quiz-mode").textContent = "টেস্ট • " + toBn(qs.length) + "টি প্রশ্ন";
+          el("quiz-title").textContent = plan.title;
+          el("quiz-mode").textContent = plan.mode + " • " + toBn(qs.length) + "টি প্রশ্ন";
           el("quiz-rule").textContent = subject.section === "bcs"
-            ? "প্রতিটা প্রশ্নের জন্য ১ মার্ক। সময়: " + toBn(qs.length) + " মিনিট। প্রতিটি ভুল উত্তরে −০.২৫ নম্বর কাটা যাবে।"
-            : "প্রতিটা প্রশ্নের জন্য ১ মার্ক। সময়: " + toBn(qs.length) + " মিনিট।";
+            ? "প্রতিটা প্রশ্নের জন্য ১ মার্ক। সময়: " + toBn(minutes) + " মিনিট। প্রতিটি ভুল উত্তরে −০.২৫ নম্বর কাটা যাবে। সব প্রশ্ন এক পেজে আছে — একবার উত্তর দিলে আর বদলানো যাবে না।"
+            : "প্রতিটা প্রশ্নের জন্য ১ মার্ক। সময়: " + toBn(minutes) + " মিনিট। সব প্রশ্ন এক পেজে আছে — একবার উত্তর দিলে আর বদলানো যাবে না।";
           var t = el("quiz-timer");
           stopTimer();
           t.hidden = false;
@@ -16146,10 +17397,12 @@ function mathDrawSvg(kind) {
             if (QZ.left <= 0) { QZ.left = 0; paintTimer(); finishQuiz(); return; }
             paintTimer();
           }, 1000);
+          el("quiz-setup").hidden = true;
           el("quiz-result").hidden = true;
           el("quiz-main").hidden = false;
-          renderQ();
+          renderAll();
           showView("view-quiz");
+          window.scrollTo(0, 0);
         }
 
         function paintTimer() {
@@ -16157,42 +17410,62 @@ function mathDrawSvg(kind) {
           el("quiz-timer").textContent = "সময় বাকি: " + toBn(m) + ":" + toBn(s < 10 ? "0" + s : s);
         }
 
-        function renderQ() {
-          var q = QZ.qs[QZ.i];
-          el("quiz-progress").textContent = "প্রশ্ন " + toBn(QZ.i + 1) + " / " + toBn(QZ.qs.length);
-          el("progress-fill").style.width = ((QZ.i) / QZ.qs.length * 100) + "%";
-          el("q-text").textContent = q.q;
-          var qfig = el("q-fig");
-          qfig.innerHTML = figHtml(q);
-          qfig.hidden = !q.fig;
-          var box = el("q-opts");
-          box.innerHTML = "";
-          q.o.forEach(function (opt, oi) {
-            var b = document.createElement("button");
-            b.className = "opt";
-            b.type = "button";
-            b.innerHTML = '<span class="opt-mark" aria-hidden="true">' + MARKS[oi] + "</span><span>" + optHtml(opt) + "</span>";
-            if (QZ.answers[QZ.i] === oi) b.classList.add("selected");
-            b.addEventListener("click", function () { pickOption(oi); });
-            box.appendChild(b);
+        /* সব প্রশ্ন এক পেজে — প্রতিটি প্রশ্নের জন্য একটি কার্ড,
+           নিচে তার অপশনগুলো। কোনো অপশনে চাপ দিলেই সেই প্রশ্নের
+           উত্তর লক হয়ে যায়: সব অপশন নিষ্ক্রিয় (disabled) হয়ে
+           যায়, ফলে অন্য অপশন আর বাছাই করা যায় না। */
+        function renderAll() {
+          var list = el("q-list");
+          list.innerHTML = "";
+          QZ.qs.forEach(function (q, qi) {
+            var card = document.createElement("div");
+            card.className = "q-card";
+            var optsHtml = "";
+            q.o.forEach(function (opt, oi) {
+              optsHtml += '<button class="opt" type="button" data-q="' + qi + '" data-o="' + oi + '">' +
+                '<span class="opt-mark" aria-hidden="true">' + MARKS[oi] + "</span><span>" + optHtml(opt) + "</span></button>";
+            });
+            card.innerHTML =
+              '<p class="q-text">' + toBn(qi + 1) + ". " + esc(q.q) + "</p>" +
+              figHtml(q) +
+              '<div class="opts">' + optsHtml + "</div>" +
+              '<p class="q-locked-note" hidden>উত্তর লক হয়ে গেছে — আর বদলানো যাবে না।</p>';
+            list.appendChild(card);
           });
-          el("q-tips").hidden = true;
-          var next = el("q-next");
-          next.hidden = false;
-          next.textContent = QZ.i === QZ.qs.length - 1 ? "জমা দিন" : "পরের প্রশ্ন";
+          list.querySelectorAll(".opt").forEach(function (b) {
+            b.addEventListener("click", function () {
+              pickOption(parseInt(b.getAttribute("data-q"), 10), parseInt(b.getAttribute("data-o"), 10), b);
+            });
+          });
+          updateProgress();
         }
 
-        function pickOption(oi) {
-          QZ.answers[QZ.i] = oi;
-          el("q-opts").querySelectorAll(".opt").forEach(function (b, bi) {
-            b.classList.toggle("selected", bi === oi);
+        function pickOption(qi, oi, btn) {
+          if (QZ.answers[qi] !== null) return; /* উত্তর আগেই লক করা */
+          QZ.answers[qi] = oi;
+          var card = btn.closest(".q-card");
+          card.querySelectorAll(".opt").forEach(function (b, bi) {
+            b.disabled = true;
+            b.classList.add("locked");
+            if (bi === oi) b.classList.add("selected");
+            else b.classList.add("dim");
           });
+          card.querySelector(".q-locked-note").hidden = false;
+          updateProgress();
         }
 
-        el("q-next").addEventListener("click", function () {
-          if (QZ.i < QZ.qs.length - 1) { QZ.i += 1; renderQ(); }
-          else finishQuiz();
-        });
+        /* অগ্রগতি = কতগুলো প্রশ্নের উত্তর দেওয়া হয়েছে। */
+        function updateProgress() {
+          var done = 0;
+          QZ.answers.forEach(function (a) { if (a !== null) done += 1; });
+          el("quiz-progress").textContent = "উত্তর দিয়েছেন: " + toBn(done) + " / " + toBn(QZ.qs.length);
+          el("progress-fill").style.width = (done / QZ.qs.length * 100) + "%";
+          el("q-answered").textContent = done === QZ.qs.length
+            ? "সব প্রশ্নের উত্তর দেওয়া হয়েছে।"
+            : toBn(QZ.qs.length - done) + "টি প্রশ্নের উত্তর বাকি আছে।";
+        }
+
+        el("q-submit").addEventListener("click", function () { finishQuiz(); });
 
         function finishQuiz() {
           stopTimer();
@@ -16205,7 +17478,7 @@ function mathDrawSvg(kind) {
           var total = QZ.qs.length;
           var score = QZ.subject.section === "bcs" ? correct - wrong * 0.25 : correct;
           var pct = Math.max(0, Math.round(score / total * 1000) / 10);
-          el("r-label").textContent = QZ.subject.name + " — অধ্যায় " + toBn(QZ.chIdx + 1) + " (টেস্ট)";
+          el("r-label").textContent = QZ.label;
           el("r-score").textContent = fmtNum(score) + " / " + toBn(total);
           el("r-pct").textContent = "শতকরা: " + fmtNum(pct) + "%";
           el("r-correct").textContent = "সঠিক: " + toBn(correct) + "টি";
@@ -16245,7 +17518,9 @@ function mathDrawSvg(kind) {
           if (currentSubject) openSubject(currentSubject);
         });
         el("btn-again").addEventListener("click", function () {
-          startQuiz(QZ.subject, QZ.chIdx);
+          if (!QZ || !QZ.cfg) return;
+          if (QZ.cfg.kind === "subject") startSubjectExam(QZ.subject);
+          else startQuiz(QZ.subject, QZ.cfg.chIdx, QZ.cfg.size);
         });
       })();
     </script>
