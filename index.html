@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-hm-ch11" />
+    <meta name="app-build" content="2026-12-04-civ-ch10" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1418,7 +1418,7 @@
           { id: "economics", name: "অর্থনীতি", quiz: true,
             chapters: [["অর্থনীতি পরিচয়",396],["অর্থনীতির গুরুত্বপূর্ণ ধারণাসমূহ",353],["উপযোগ, চাহিদা, যোগান ও ভারসাম্য",246],["উৎপাদন ও সংগঠন",293],["বাজার",249],["জাতীয় আয় ও এর পরিমাপ",273],["অর্থ ও ব্যাংকব্যবস্থা",282],["বাংলাদেশের অর্থনীতি",253],["বাংলাদেশের গুরুত্বপূর্ণ অর্থনৈতিক প্রসঙ্গ",367],["বাংলাদেশ সরকারের অর্থব্যবস্থা",193]] },
           { id: "civics",    name: "পৌরনীতি ও নাগরিকতা", quiz: true,
-            chapters: [["পৌরনীতি ও নাগরিকতা",402],["নাগরিক ও নাগরিকতা",269],["আইন, স্বাধীনতা ও সাম্য",204],["রাষ্ট্র ও সরকারব্যবস্থা",390],["সংবিধান",225],["বাংলাদেশের সরকারব্যবস্থা",274],["গণতন্ত্রে রাজনৈতিক দল ও নির্বাচনব্যবস্থা",267],["বাংলাদেশের স্থানীয় সরকারব্যবস্থা",239],["নাগরিক সমস্যা ও আমাদের করণীয়",226]] },
+            chapters: [["পৌরনীতি ও নাগরিকতা",402],["নাগরিক ও নাগরিকতা",269],["আইন, স্বাধীনতা ও সাম্য",204],["রাষ্ট্র ও সরকারব্যবস্থা",390],["সংবিধান",225],["বাংলাদেশের সরকারব্যবস্থা",274],["গণতন্ত্রে রাজনৈতিক দল ও নির্বাচনব্যবস্থা",267],["বাংলাদেশের স্থানীয় সরকারব্যবস্থা",239],["নাগরিক সমস্যা ও আমাদের করণীয়",226],["বাংলাদেশ ও আন্তর্জাতিক সংগঠন",258]] },
         ] },
         { id: "business", name: "ব্যবসায় শিক্ষা বিভাগ", subjects: [
           { id: "accounting", name: "হিসাববিজ্ঞান", quiz: true,
@@ -1628,7 +1628,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-hm-ch11";
+          return v || "2026-12-04-civ-ch10";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0 };
@@ -2497,7 +2497,7 @@
               '<span class="card-top"><span class="card-icon" aria-hidden="true">' + (ICONS[s.id] || ICON_BOOK) + '</span>' +
               '<span class="badge badge-live">কুইজ চালু</span></span>' +
               "<h3>" + esc(s.name) + "</h3>" +
-              "<p>" + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(total) + ((s.id === "bangla-1" || s.id === "bangla-2") ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + ((s.id === "math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০ ও ১১-এর" : (s.id === "agriculture") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬ ও ৭-এর" : (s.id === "civics") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮ ও ৯-এর" : (s.id === "accounting") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : (s.id === "higher-math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০ ও ১১-এর" : (s.id === "religion") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "hindu") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "economics") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : (s.id === "bgs") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩, ১৪ ও ১৫-এর" : (s.id === "history") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : (s.id === "geography") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "home-science" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮ ও ৯-এর": s.id === "chemistry" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "biology" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : s.id === "ict" ? "অধ্যায় ১, ২, ৩, ৪, ৫ ও ৬-এর" : s.id === "physics" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "finance" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "bangla-1" ? "গদ্য-১, গদ্য-২, সুভা, গদ্য-৫, গদ্য-৬, গদ্য-৭, গদ্য-৮ ও গদ্য-১১-এর" : s.id === "bangla-2" ? "অধ্যায় ১, ধ্বনিতত্ত্ব, শব্দতত্ত্ব, বাক্যতত্ত্ব ও বাগর্থ-এর" : s.id === "business" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : "অধ্যায় ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর") + " কুইজ এখনই দেওয়া যাবে।</p>" +
+              "<p>" + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(total) + ((s.id === "bangla-1" || s.id === "bangla-2") ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + ((s.id === "math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০ ও ১১-এর" : (s.id === "agriculture") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬ ও ৭-এর" : (s.id === "civics") ? "অধ্যায় ১…১০-এর" : (s.id === "accounting") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : (s.id === "higher-math") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০ ও ১১-এর" : (s.id === "religion") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "hindu") ? "অধ্যায় ১, ২, ৩ ও ৪-এর" : (s.id === "economics") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯ ও ১০-এর" : (s.id === "bgs") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩, ১৪ ও ১৫-এর" : (s.id === "history") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : (s.id === "geography") ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "home-science" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮ ও ৯-এর": s.id === "chemistry" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : s.id === "biology" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩ ও ১৪-এর" : s.id === "ict" ? "অধ্যায় ১, ২, ৩, ৪, ৫ ও ৬-এর" : s.id === "physics" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "finance" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর" : s.id === "bangla-1" ? "গদ্য-১, গদ্য-২, সুভা, গদ্য-৫, গদ্য-৬, গদ্য-৭, গদ্য-৮ ও গদ্য-১১-এর" : s.id === "bangla-2" ? "অধ্যায় ১, ধ্বনিতত্ত্ব, শব্দতত্ত্ব, বাক্যতত্ত্ব ও বাগর্থ-এর" : s.id === "business" ? "অধ্যায় ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১ ও ১২-এর" : "অধ্যায় ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২ ও ১৩-এর") + " কুইজ এখনই দেওয়া যাবে।</p>" +
               '<span class="open-line">অধ্যায়ের তালিকা ' + ARR + "</span>";
             btn.addEventListener("click", function () { openSubject(s); });
           } else {
@@ -11553,6 +11553,246 @@ return "";
               + '<ellipse cx="160" cy="162" rx="34" ry="7"/>'
               + '<ellipse cx="160" cy="160" rx="22" ry="4"/>'
               + '</svg>';
+          }
+// Insertion code ONLY: paste these 11 `if (kind === ...)` blocks into
+// function civDrawSvg in index.html, immediately before its final
+// `return "";`. They use the function's own S / F / T / B / ARR / AM
+// variables (black-ink boxes/lines on white, geoDrawSvg/civDrawSvg style).
+// All labels are verbatim from the batch [ছবি:] markers (brief Pictures
+// table); arrow directions follow the markers (arrows point INTO the "?"
+// circle for Q4/Q112, OUT of the centre for Q8/Q91/Q165/Q183/Q196/Q197,
+// and TOWARD the oval for Q158/Q168; Q163 uses plain connector lines
+// because its marker names no arrow direction).
+
+          if (kind === "civCh10Q4Flow") {
+            /* অধ্যায় ১০, গাইড নম্বর ৪–৫: প্রবাহচিত্র — উপরে "আন্তর্জাতিক
+               মানবাধিকার বিষয়ে আলোচনা" বাক্স, তীর নিচে মাঝের "?" বৃত্তে;
+               বৃত্তের বামে "অধিবেশন আহ্বান" ও ডানে "মহাসচিব নিয়োগ" বাক্স;
+               নিচে "বিভিন্ন রাষ্ট্রের চাঁদার পরিমাণ নির্ণয়" বাক্স, তীর
+               উপরে "?" বৃত্তে। */
+            return '<svg viewBox="0 0 440 250" aria-hidden="true">' + ARR +
+              '<rect x="70" y="12" width="300" height="38" rx="4" ' + B + '/>' +
+              '<text x="220" y="37" font-size="12.5" text-anchor="middle" ' + T + '>আন্তর্জাতিক মানবাধিকার বিষয়ে আলোচনা</text>' +
+              '<line x1="220" y1="50" x2="220" y2="84" ' + AM + '/>' +
+              '<circle cx="220" cy="112" r="28" ' + B + '/>' +
+              '<text x="220" y="120" font-size="20" text-anchor="middle" ' + T + '>?</text>' +
+              '<rect x="8" y="92" width="140" height="40" rx="4" ' + B + '/>' +
+              '<text x="78" y="118" font-size="13" text-anchor="middle" ' + T + '>অধিবেশন আহ্বান</text>' +
+              '<rect x="292" y="92" width="140" height="40" rx="4" ' + B + '/>' +
+              '<text x="362" y="118" font-size="13" text-anchor="middle" ' + T + '>মহাসচিব নিয়োগ</text>' +
+              '<line x1="148" y1="112" x2="190" y2="112" ' + S + '/>' +
+              '<line x1="292" y1="112" x2="250" y2="112" ' + S + '/>' +
+              '<rect x="85" y="196" width="270" height="40" rx="4" ' + B + '/>' +
+              '<text x="220" y="222" font-size="12.5" text-anchor="middle" ' + T + '>বিভিন্ন রাষ্ট্রের চাঁদার পরিমাণ নির্ণয়</text>' +
+              '<line x1="220" y1="196" x2="220" y2="144" ' + AM + '/></svg>';
+          }
+          if (kind === "civCh10Q8Diagram") {
+            /* অধ্যায় ১০, গাইড নম্বর ৮–৯: মাঝখানে "?" বৃত্ত, চারদিকে ছয়টি
+               বাক্স — উপরে "জাতিসংঘ সাধারণ পরিষদ", উপরে ডানে "জাতিসংঘ
+               নিরাপত্তা পরিষদ", নিচে ডানে "সার্ক", নিচে "ওআইসি", নিচে বামে
+               "কমনওয়েলথ", উপরে বামে "আসিয়ান"; প্রতিটি বাক্স বৃত্তের সাথে
+               তীর দিয়ে যুক্ত, তীর বৃত্ত থেকে বাইরের দিকে। */
+            return '<svg viewBox="0 0 480 300" aria-hidden="true">' + ARR +
+              '<rect x="155" y="10" width="170" height="38" rx="4" ' + B + '/>' +
+              '<text x="240" y="35" font-size="12.5" text-anchor="middle" ' + T + '>জাতিসংঘ সাধারণ পরিষদ</text>' +
+              '<rect x="325" y="58" width="150" height="52" rx="4" ' + B + '/>' +
+              '<text x="400" y="80" font-size="12" text-anchor="middle" ' + T + '>জাতিসংঘ নিরাপত্তা</text>' +
+              '<text x="400" y="98" font-size="12" text-anchor="middle" ' + T + '>পরিষদ</text>' +
+              '<rect x="325" y="196" width="150" height="38" rx="4" ' + B + '/>' +
+              '<text x="400" y="221" font-size="13" text-anchor="middle" ' + T + '>সার্ক</text>' +
+              '<rect x="190" y="252" width="100" height="38" rx="4" ' + B + '/>' +
+              '<text x="240" y="277" font-size="13" text-anchor="middle" ' + T + '>ওআইসি</text>' +
+              '<rect x="5" y="196" width="150" height="38" rx="4" ' + B + '/>' +
+              '<text x="80" y="221" font-size="13" text-anchor="middle" ' + T + '>কমনওয়েলথ</text>' +
+              '<rect x="5" y="58" width="150" height="38" rx="4" ' + B + '/>' +
+              '<text x="80" y="83" font-size="13" text-anchor="middle" ' + T + '>আসিয়ান</text>' +
+              '<circle cx="240" cy="150" r="30" ' + B + '/>' +
+              '<text x="240" y="158" font-size="20" text-anchor="middle" ' + T + '>?</text>' +
+              '<line x1="240" y1="120" x2="240" y2="52" ' + AM + '/>' +
+              '<line x1="263" y1="128" x2="322" y2="90" ' + AM + '/>' +
+              '<line x1="263" y1="172" x2="322" y2="210" ' + AM + '/>' +
+              '<line x1="240" y1="180" x2="240" y2="248" ' + AM + '/>' +
+              '<line x1="217" y1="172" x2="158" y2="210" ' + AM + '/>' +
+              '<line x1="217" y1="128" x2="158" y2="90" ' + AM + '/></svg>';
+          }
+          if (kind === "civCh10Q91Diagram") {
+            /* অধ্যায় ১০, গাইড নম্বর ৯১–৯২: মাঝখানে "?" বৃত্ত, চারদিকে
+               পাঁচটি বাক্স — উপরে "বাজেট পাস", উপরে ডানে "নতুন সদস্য গ্রহণ",
+               নিচে ডানে "নিরাপত্তা পরিষদের অস্থায়ী সদস্য নির্বাচন", নিচে
+               বামে "বিভিন্ন সংস্থায় সদস্য নির্বাচন", উপরে বামে "মহাসচিব
+               নিয়োগ"; প্রতিটি বাক্সের দিকে বৃত্ত থেকে তীর। */
+            return '<svg viewBox="0 0 480 300" aria-hidden="true">' + ARR +
+              '<rect x="180" y="10" width="120" height="38" rx="4" ' + B + '/>' +
+              '<text x="240" y="35" font-size="13" text-anchor="middle" ' + T + '>বাজেট পাস</text>' +
+              '<rect x="330" y="58" width="145" height="38" rx="4" ' + B + '/>' +
+              '<text x="402" y="83" font-size="12.5" text-anchor="middle" ' + T + '>নতুন সদস্য গ্রহণ</text>' +
+              '<rect x="320" y="190" width="155" height="52" rx="4" ' + B + '/>' +
+              '<text x="397" y="212" font-size="12" text-anchor="middle" ' + T + '>নিরাপত্তা পরিষদের</text>' +
+              '<text x="397" y="230" font-size="12" text-anchor="middle" ' + T + '>অস্থায়ী সদস্য নির্বাচন</text>' +
+              '<rect x="5" y="190" width="155" height="52" rx="4" ' + B + '/>' +
+              '<text x="82" y="212" font-size="12.5" text-anchor="middle" ' + T + '>বিভিন্ন সংস্থায়</text>' +
+              '<text x="82" y="230" font-size="12.5" text-anchor="middle" ' + T + '>সদস্য নির্বাচন</text>' +
+              '<rect x="5" y="58" width="145" height="38" rx="4" ' + B + '/>' +
+              '<text x="77" y="83" font-size="12.5" text-anchor="middle" ' + T + '>মহাসচিব নিয়োগ</text>' +
+              '<circle cx="240" cy="150" r="30" ' + B + '/>' +
+              '<text x="240" y="158" font-size="20" text-anchor="middle" ' + T + '>?</text>' +
+              '<line x1="240" y1="120" x2="240" y2="52" ' + AM + '/>' +
+              '<line x1="263" y1="128" x2="325" y2="88" ' + AM + '/>' +
+              '<line x1="263" y1="172" x2="318" y2="210" ' + AM + '/>' +
+              '<line x1="217" y1="172" x2="162" y2="210" ' + AM + '/>' +
+              '<line x1="217" y1="128" x2="155" y2="88" ' + AM + '/></svg>';
+          }
+          if (kind === "civCh10Q112Diagram") {
+            /* অধ্যায় ১০, গাইড নম্বর ১১২–১১৩: উপরে দুটি বাক্স —
+               "শান্তিরক্ষা মিশন" ও "সিডও অনুমোদন", নিচের দিকে তীর দিয়ে
+               মাঝের "?" বৃত্তে; বৃত্তের নিচে "নারী অধিকার রক্ষা" বাক্স। */
+            return '<svg viewBox="0 0 440 230" aria-hidden="true">' + ARR +
+              '<rect x="10" y="12" width="200" height="38" rx="4" ' + B + '/>' +
+              '<text x="110" y="37" font-size="13" text-anchor="middle" ' + T + '>শান্তিরক্ষা মিশন</text>' +
+              '<rect x="230" y="12" width="200" height="38" rx="4" ' + B + '/>' +
+              '<text x="330" y="37" font-size="13" text-anchor="middle" ' + T + '>সিডও অনুমোদন</text>' +
+              '<line x1="110" y1="50" x2="192" y2="86" ' + AM + '/>' +
+              '<line x1="330" y1="50" x2="248" y2="86" ' + AM + '/>' +
+              '<circle cx="220" cy="112" r="28" ' + B + '/>' +
+              '<text x="220" y="120" font-size="20" text-anchor="middle" ' + T + '>?</text>' +
+              '<rect x="120" y="180" width="200" height="38" rx="4" ' + B + '/>' +
+              '<text x="220" y="205" font-size="13" text-anchor="middle" ' + T + '>নারী অধিকার রক্ষা</text>' +
+              '<line x1="220" y1="140" x2="220" y2="178" ' + S + '/></svg>';
+          }
+          if (kind === "civCh10Q158Diagram") {
+            /* অধ্যায় ১০, গাইড নম্বর ১৫৮ (ডান): মাঝখানে "?" লেখা ডিম্বাকৃতি,
+               চারদিকে তিনটি বাক্স — উপরে "সদস্য সংখ্যা ৫৪", বামে "ব্রিটেনের
+               রাজা বা রাণী এর প্রধান", ডানে "১৯৪৯ সালে প্রতিষ্ঠিত"; প্রতিটি
+               বাক্স তীর দিয়ে ডিম্বাকৃতির সাথে যুক্ত। */
+            return '<svg viewBox="0 0 480 260" aria-hidden="true">' + ARR +
+              '<rect x="160" y="12" width="160" height="38" rx="4" ' + B + '/>' +
+              '<text x="240" y="37" font-size="13" text-anchor="middle" ' + T + '>সদস্য সংখ্যা ৫৪</text>' +
+              '<rect x="5" y="104" width="160" height="52" rx="4" ' + B + '/>' +
+              '<text x="85" y="126" font-size="12" text-anchor="middle" ' + T + '>ব্রিটেনের রাজা বা রাণী</text>' +
+              '<text x="85" y="144" font-size="12" text-anchor="middle" ' + T + '>এর প্রধান</text>' +
+              '<rect x="315" y="104" width="160" height="38" rx="4" ' + B + '/>' +
+              '<text x="395" y="129" font-size="12.5" text-anchor="middle" ' + T + '>১৯৪৯ সালে প্রতিষ্ঠিত</text>' +
+              '<ellipse cx="240" cy="130" rx="42" ry="30" ' + B + '/>' +
+              '<text x="240" y="138" font-size="20" text-anchor="middle" ' + T + '>?</text>' +
+              '<line x1="240" y1="50" x2="240" y2="96" ' + AM + '/>' +
+              '<line x1="165" y1="130" x2="196" y2="130" ' + AM + '/>' +
+              '<line x1="315" y1="130" x2="284" y2="130" ' + AM + '/></svg>';
+          }
+          if (kind === "civCh10Q163Diagram") {
+            /* অধ্যায় ১০, গাইড নম্বর ১৬৩–১৬৪: উপরে "আন্তর্জাতিক সংগঠন"
+               বাক্স; বামে "২৪ মাস পর সম্মেলন" বাক্স; মাঝখানে "?" বৃত্ত; ডানে
+               "সদস্য ৫৩" বাক্স; নিচে "প্রধান অফিস লন্ডন" বাক্স। */
+            return '<svg viewBox="0 0 460 260" aria-hidden="true">' +
+              '<rect x="140" y="12" width="180" height="38" rx="4" ' + B + '/>' +
+              '<text x="230" y="37" font-size="13" text-anchor="middle" ' + T + '>আন্তর্জাতিক সংগঠন</text>' +
+              '<rect x="5" y="111" width="150" height="38" rx="4" ' + B + '/>' +
+              '<text x="80" y="136" font-size="12.5" text-anchor="middle" ' + T + '>২৪ মাস পর সম্মেলন</text>' +
+              '<rect x="305" y="111" width="150" height="38" rx="4" ' + B + '/>' +
+              '<text x="380" y="136" font-size="13" text-anchor="middle" ' + T + '>সদস্য ৫৩</text>' +
+              '<rect x="140" y="210" width="180" height="38" rx="4" ' + B + '/>' +
+              '<text x="230" y="235" font-size="13" text-anchor="middle" ' + T + '>প্রধান অফিস লন্ডন</text>' +
+              '<circle cx="230" cy="130" r="28" ' + B + '/>' +
+              '<text x="230" y="138" font-size="20" text-anchor="middle" ' + T + '>?</text>' +
+              '<line x1="230" y1="50" x2="230" y2="100" ' + S + '/>' +
+              '<line x1="155" y1="130" x2="200" y2="130" ' + S + '/>' +
+              '<line x1="305" y1="130" x2="260" y2="130" ' + S + '/>' +
+              '<line x1="230" y1="158" x2="230" y2="208" ' + S + '/></svg>';
+          }
+          if (kind === "civCh10Q165Arrows") {
+            /* অধ্যায় ১০, গাইড নম্বর ১৬৫: মাঝের একটি বিন্দু থেকে ছয়টি তীর
+               চারদিকে — উপরে বামে "১৯৩", উপরে ডানে "৮", বামে "?", ডানে
+               "কমনওয়েলথ", নিচে বামে "সার্ক", নিচে ডানে "জাতিসংঘ"। */
+            return '<svg viewBox="0 0 400 240" aria-hidden="true">' + ARR +
+              '<circle cx="200" cy="120" r="5" ' + F + '/>' +
+              '<text x="95" y="45" font-size="14" text-anchor="middle" ' + T + '>১৯৩</text>' +
+              '<text x="305" y="45" font-size="14" text-anchor="middle" ' + T + '>৮</text>' +
+              '<text x="60" y="127" font-size="18" text-anchor="middle" ' + T + '>?</text>' +
+              '<text x="340" y="127" font-size="13" text-anchor="middle" ' + T + '>কমনওয়েলথ</text>' +
+              '<text x="95" y="210" font-size="14" text-anchor="middle" ' + T + '>সার্ক</text>' +
+              '<text x="305" y="210" font-size="14" text-anchor="middle" ' + T + '>জাতিসংঘ</text>' +
+              '<line x1="186" y1="108" x2="115" y2="58" ' + AM + '/>' +
+              '<line x1="214" y1="108" x2="285" y2="58" ' + AM + '/>' +
+              '<line x1="194" y1="120" x2="80" y2="120" ' + AM + '/>' +
+              '<line x1="206" y1="120" x2="320" y2="120" ' + AM + '/>' +
+              '<line x1="186" y1="132" x2="115" y2="182" ' + AM + '/>' +
+              '<line x1="214" y1="132" x2="285" y2="182" ' + AM + '/></svg>';
+          }
+          if (kind === "civCh10Q168Diagram") {
+            /* অধ্যায় ১০, গাইড নম্বর ১৬৮–১৬৯: মাঝখানে "?" লেখা ডিম্বাকৃতি,
+               চারদিকে চারটি বাক্স — উপরে "অরাজনৈতিক প্রতিষ্ঠান", বামে
+               "স্বেচ্ছাসেবী প্রতিষ্ঠান", ডানে "১৯৪৯ সালে প্রতিষ্ঠিত", নিচে
+               "সদস্য সংখ্যা-৫৩"; প্রতিটি বাক্স তীর দিয়ে ডিম্বাকৃতির সাথে
+               যুক্ত। */
+            return '<svg viewBox="0 0 460 300" aria-hidden="true">' + ARR +
+              '<rect x="140" y="12" width="180" height="38" rx="4" ' + B + '/>' +
+              '<text x="230" y="37" font-size="12.5" text-anchor="middle" ' + T + '>অরাজনৈতিক প্রতিষ্ঠান</text>' +
+              '<rect x="5" y="131" width="160" height="38" rx="4" ' + B + '/>' +
+              '<text x="85" y="156" font-size="12.5" text-anchor="middle" ' + T + '>স্বেচ্ছাসেবী প্রতিষ্ঠান</text>' +
+              '<rect x="295" y="131" width="160" height="38" rx="4" ' + B + '/>' +
+              '<text x="375" y="156" font-size="12.5" text-anchor="middle" ' + T + '>১৯৪৯ সালে প্রতিষ্ঠিত</text>' +
+              '<rect x="140" y="250" width="180" height="38" rx="4" ' + B + '/>' +
+              '<text x="230" y="275" font-size="13" text-anchor="middle" ' + T + '>সদস্য সংখ্যা-৫৩</text>' +
+              '<ellipse cx="230" cy="150" rx="42" ry="30" ' + B + '/>' +
+              '<text x="230" y="158" font-size="20" text-anchor="middle" ' + T + '>?</text>' +
+              '<line x1="230" y1="50" x2="230" y2="116" ' + AM + '/>' +
+              '<line x1="165" y1="150" x2="186" y2="150" ' + AM + '/>' +
+              '<line x1="295" y1="150" x2="274" y2="150" ' + AM + '/>' +
+              '<line x1="230" y1="182" x2="230" y2="246" ' + AM + '/></svg>';
+          }
+          if (kind === "civCh10Q183Diagram") {
+            /* অধ্যায় ১০, গাইড নম্বর ১৮৩: মাঝখানে "ক" লেখা আয়তক্ষেত্র, তার
+               থেকে ছয়টি তীর বাইরের দিকে — উপরে "তুরস্ক", উপরে বামে
+               "মালয়েশিয়া", উপরে ডানে "বাংলাদেশ", নিচে বামে "মরক্কো", নিচে
+               "ইরাক", নিচে ডানে "পাকিস্তান"। */
+            return '<svg viewBox="0 0 460 300" aria-hidden="true">' + ARR +
+              '<rect x="200" y="130" width="60" height="40" rx="4" ' + B + '/>' +
+              '<text x="230" y="158" font-size="18" text-anchor="middle" ' + T + '>ক</text>' +
+              '<text x="230" y="45" font-size="14" text-anchor="middle" ' + T + '>তুরস্ক</text>' +
+              '<text x="85" y="70" font-size="14" text-anchor="middle" ' + T + '>মালয়েশিয়া</text>' +
+              '<text x="375" y="70" font-size="14" text-anchor="middle" ' + T + '>বাংলাদেশ</text>' +
+              '<text x="85" y="245" font-size="14" text-anchor="middle" ' + T + '>মরক্কো</text>' +
+              '<text x="230" y="272" font-size="14" text-anchor="middle" ' + T + '>ইরাক</text>' +
+              '<text x="375" y="245" font-size="14" text-anchor="middle" ' + T + '>পাকিস্তান</text>' +
+              '<line x1="230" y1="130" x2="230" y2="58" ' + AM + '/>' +
+              '<line x1="205" y1="135" x2="115" y2="82" ' + AM + '/>' +
+              '<line x1="255" y1="135" x2="345" y2="82" ' + AM + '/>' +
+              '<line x1="205" y1="165" x2="115" y2="228" ' + AM + '/>' +
+              '<line x1="230" y1="170" x2="230" y2="252" ' + AM + '/>' +
+              '<line x1="255" y1="165" x2="345" y2="228" ' + AM + '/></svg>';
+          }
+          if (kind === "civCh10Q196Diagram") {
+            /* অধ্যায় ১০, গাইড নম্বর ১৯৬: মাঝখানে "?" লেখা বৃত্ত, তার থেকে
+               তিনটি তীর — বামে "সদস্য সংখ্যা ৫৭", ডানে "১৯৬৯ সালে গঠিত",
+               নিচে "সদর দপ্তর জেদ্দায়"। */
+            return '<svg viewBox="0 0 460 240" aria-hidden="true">' + ARR +
+              '<circle cx="230" cy="100" r="28" ' + B + '/>' +
+              '<text x="230" y="108" font-size="20" text-anchor="middle" ' + T + '>?</text>' +
+              '<text x="80" y="106" font-size="13" text-anchor="middle" ' + T + '>সদস্য সংখ্যা ৫৭</text>' +
+              '<text x="380" y="106" font-size="13" text-anchor="middle" ' + T + '>১৯৬৯ সালে গঠিত</text>' +
+              '<text x="230" y="212" font-size="13" text-anchor="middle" ' + T + '>সদর দপ্তর জেদ্দায়</text>' +
+              '<line x1="202" y1="100" x2="152" y2="100" ' + AM + '/>' +
+              '<line x1="258" y1="100" x2="308" y2="100" ' + AM + '/>' +
+              '<line x1="230" y1="128" x2="230" y2="192" ' + AM + '/></svg>';
+          }
+          if (kind === "civCh10Q197Diagram") {
+            /* অধ্যায় ১০, গাইড নম্বর ১৯৭–১৯৮: মাঝখানে খালি বৃত্ত, তার থেকে
+               ছয়টি তীর বাইরের দিকে — উপরে "তুরস্ক", উপরে বামে "মালয়েশিয়া",
+               উপরে ডানে "বাংলাদেশ", নিচে বামে "মরক্কো", নিচে "ইরাক", নিচে
+               ডানে "পাকিস্তান"। */
+            return '<svg viewBox="0 0 460 300" aria-hidden="true">' + ARR +
+              '<circle cx="230" cy="150" r="28" ' + B + '/>' +
+              '<text x="230" y="45" font-size="14" text-anchor="middle" ' + T + '>তুরস্ক</text>' +
+              '<text x="85" y="70" font-size="14" text-anchor="middle" ' + T + '>মালয়েশিয়া</text>' +
+              '<text x="375" y="70" font-size="14" text-anchor="middle" ' + T + '>বাংলাদেশ</text>' +
+              '<text x="85" y="245" font-size="14" text-anchor="middle" ' + T + '>মরক্কো</text>' +
+              '<text x="230" y="272" font-size="14" text-anchor="middle" ' + T + '>ইরাক</text>' +
+              '<text x="375" y="245" font-size="14" text-anchor="middle" ' + T + '>পাকিস্তান</text>' +
+              '<line x1="230" y1="122" x2="230" y2="58" ' + AM + '/>' +
+              '<line x1="210" y1="132" x2="115" y2="82" ' + AM + '/>' +
+              '<line x1="250" y1="132" x2="345" y2="82" ' + AM + '/>' +
+              '<line x1="210" y1="168" x2="115" y2="228" ' + AM + '/>' +
+              '<line x1="230" y1="178" x2="230" y2="252" ' + AM + '/>' +
+              '<line x1="250" y1="168" x2="345" y2="228" ' + AM + '/></svg>';
           }
 return "";
         }
