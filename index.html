@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-design-polish" />
+    <meta name="app-build" content="2026-12-04-additions" />
     <meta name="description" content="Amar Exam BD — আমার এক্সাম বিডি। SSC, HSC, ভর্তি পরীক্ষা, BCS ও সরকারি চাকরির পরীক্ষার জন্য MCQ মক টেস্ট, বিগত বছরের প্রশ্ন ও PDF।" />
     <link rel="icon" href="data:," />
     <title>Amar Exam BD — আমার এক্সাম বিডি</title>
@@ -327,6 +327,67 @@
       /* ---------- বিষয়ের শেষে ১০০ নম্বরের চূড়ান্ত পরীক্ষার সারি ---------- */
       .final-exam-row { border: 1.5px solid var(--green); background: var(--green-soft); }
       .final-exam-row .ch-num { background: var(--green); color: #fff; font-size: .8rem; }
+      /* ---------- "নতুন" ব্যাজ — প্রতিটি বিষয়ের সবচেয়ে নতুন (সর্বোচ্চ
+         নম্বরের) লাইভ অধ্যায়ের সারিতে শুধু একটাই বসে ---------- */
+      .badge-new {
+        display: inline-block; vertical-align: 2px;
+        background: var(--green); color: #fff;
+        font-size: .7rem; font-weight: 700; line-height: 1.5;
+        border-radius: 999px; padding: 1px 9px; margin-left: 8px;
+        white-space: nowrap; letter-spacing: .01em;
+      }
+      /* ---------- হোমপেজ সার্চ — হিরোর পিলের নিচে; টিকার বা পিলে
+         কোনো ছোঁয়া লাগে না ---------- */
+      .home-search { position: relative; margin-top: 20px; max-width: 560px; }
+      .home-search .hs-field {
+        display: flex; align-items: center; gap: 10px;
+        background: rgba(255,255,255,.97);
+        border: 1.5px solid rgba(255,255,255,.55);
+        border-radius: 999px; padding: 4px 8px 4px 18px;
+        box-shadow: 0 6px 22px rgba(3, 20, 14, .28);
+      }
+      .home-search .hs-field:focus-within { border-color: #8fe3c3; }
+      .home-search .hs-ic { width: 19px; height: 19px; flex: 0 0 auto; color: #006a4e; }
+      .home-search input {
+        flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+        font: inherit; font-size: 1rem; color: #16211c; padding: 8px 0;
+      }
+      .home-search input::placeholder { color: #6b7f74; }
+      .search-results {
+        position: absolute; left: 0; right: 0; top: calc(100% + 8px);
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow-hover);
+        max-height: 46vh; overflow-y: auto; z-index: 40;
+        padding: 6px;
+      }
+      .search-result {
+        display: flex; flex-direction: column; gap: 0;
+        width: 100%; text-align: left; background: transparent; border: 0;
+        border-radius: 10px; padding: 9px 12px; color: var(--ink);
+        min-height: 0;
+      }
+      .search-result:hover, .search-result:focus-visible { background: var(--green-soft); }
+      .search-result:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+      .search-result .sr-title { font-weight: 700; font-size: .97rem; line-height: 1.45; }
+      .search-result .sr-sub { color: var(--ink-2); font-size: .82rem; font-weight: 600; line-height: 1.4; }
+      .search-none { margin: 0; padding: 12px 14px; color: var(--ink-2); font-size: .92rem; }
+      /* ---------- আজকের প্রশ্ন — হোমপেজের কমপ্যাক্ট কার্ড ---------- */
+      .qotd-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; box-shadow: var(--shadow);
+        padding: 20px 20px 18px; margin-top: 18px; max-width: 760px;
+      }
+      .qotd-meta {
+        margin: 0 0 10px; color: var(--green-deep); font-weight: 700;
+        font-size: .88rem; line-height: 1.5;
+      }
+      @media (prefers-color-scheme: dark) { .qotd-meta { color: var(--green); } }
+      .qotd-card .mcq-opts { display: grid; gap: 9px; }
+      .qotd-card .tips { margin-bottom: 4px; }
+      .qotd-loading { margin: 0; color: var(--ink-2); font-size: .95rem; }
+      #qotd-reveal { margin-top: 14px; }
+      @media (max-width: 640px) { .qotd-card { padding: 16px 15px 14px; } }
       /* ---------- টেস্টের পূর্ণমান বাছাই (সেটআপ) ---------- */
       .setup-opts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
       .setup-opt {
@@ -690,10 +751,27 @@
           <button type="button" data-goto-note="note-govt">সরকারি চাকরি</button>
           <button type="button" data-goto-note="note-daily">প্রতিদিনের কুইজ</button>
         </div>
+        <div class="home-search">
+          <div class="hs-field">
+            <svg class="hs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="home-search-input" placeholder="বিষয় বা অধ্যায় খুঁজুন — যেমন: রসায়ন, Physics, Noun…" aria-label="বিষয় বা অধ্যায় খুঁজুন" autocomplete="off" />
+          </div>
+          <div class="search-results" id="search-results" role="listbox" aria-label="খোঁজার ফলাফল" hidden></div>
+        </div>
       </div>
     </section>
 
     <main class="wrap-main">
+
+      <section id="qotd" aria-label="আজকের প্রশ্ন">
+        <div class="sec-head" style="margin-top:36px">
+          <h2>আজকের প্রশ্ন</h2>
+          <p>প্রতিদিন একটি করে প্রশ্ন — উত্তর দেখার আগে নিজে ভেবে নিন।</p>
+        </div>
+        <div class="qotd-card" id="qotd-card">
+          <p class="qotd-loading">প্রশ্ন লোড হচ্ছে…</p>
+        </div>
+      </section>
 
       <div class="sec-head">
         <h2>পরীক্ষার বিভাগসমূহ</h2>
@@ -1334,7 +1412,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-design-polish";
+          return v || "2026-12-04-additions";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0 };
@@ -1703,9 +1781,18 @@
           var chKey = chKeyOf(s, idx);
           var bid = bankIdOf(s);
           var hasQuiz = bank[bid] && bank[bid][chKey];
+          /* "নতুন" ব্যাজ: এই বিষয়ের লাইভ অধ্যায়গুলোর মধ্যে সর্বোচ্চ
+             অধ্যায়-নম্বর যেটির, শুধু সেই একটিতেই ব্যাজ বসে — যাতে
+             শিক্ষার্থী এক নজরে বুঝতে পারে কোন অধ্যায়টা সবচেয়ে নতুন। */
+          var newestNum = -1;
+          s.chapters.forEach(function (c2, i2) {
+            var arr2 = bank[bid] && bank[bid][chKeyOf(s, i2)];
+            if (arr2 && arr2.length && chNumOf(s, i2) > newestNum) newestNum = chNumOf(s, i2);
+          });
+          var isNewest = !!hasQuiz && chNumOf(s, idx) === newestNum;
           var info =
             '<div class="ch-info"><span class="ch-num" aria-hidden="true">' + toBn(chNumOf(s, idx)) + "</span>" +
-            "<div><h3>অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + esc(ch[0]) + "</h3>" +
+            "<div><h3>অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + esc(ch[0]) + (isNewest ? '<span class="badge-new">নতুন</span>' : "") + "</h3>" +
             "<p>" + toBn(ch[1]) + (isBcs ? "টি প্রশ্ন" : "টি বোর্ড প্রশ্ন") + "</p></div></div>";
           var row;
           if (hasQuiz) {
