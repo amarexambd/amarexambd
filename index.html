@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-06-nsi-fix3" />
+    <meta name="app-build" content="2026-12-06-nsi-v2" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1090,7 +1090,7 @@
             <span class="badge badge-live">চালু হয়েছে</span>
           </span>
           <h3>Govt Jobs <span class="en">— সরকারি চাকরি</span></h3>
-          <p>মোট <span id="nsi-card-total">৩৯০</span>টি প্রশ্ন।</p>
+          <p>মোট <span id="nsi-card-total">১,৪১০</span>টি প্রশ্ন।</p>
           <span class="open-line">বিভাগটি খুলুন
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </span>
@@ -1295,7 +1295,7 @@
         </button>
         <div class="sec-head" style="margin-top:22px">
           <h2>NSI Exam — এনএসআই পরীক্ষা</h2>
-          <p>জাতীয় নিরাপত্তা গোয়েন্দা সংস্থা (NSI)-র বিগত বছরের প্রশ্ন — ফিল্ড স্টাফ ও ফিল্ড অফিসার, পরীক্ষার বছর ধরে কুইজ দেওয়া যাবে। মোট ৩৯০টি প্রশ্ন।</p>
+          <p>জাতীয় নিরাপত্তা গোয়েন্দা সংস্থা (NSI)-র বিগত বছরের প্রশ্ন — সহকারী পরিচালক, উপ-পরিচালক, অফিস সহকারী, জুনিয়র ফিল্ড অফিসার, ফিল্ড স্টাফ, ফিল্ড অফিসার, টেকনিশিয়ান / হিসাবরক্ষক ও সাঁট মুদ্রাক্ষরিক — পদ ধরে, পরীক্ষার বছর ধরে কুইজ দেওয়া যাবে। মোট ১,৪১০টি প্রশ্ন।</p>
         </div>
         <div class="cards" id="nsi-subjects"></div>
         <div class="note" id="nsi-note" role="status"></div>
@@ -1716,15 +1716,29 @@
           chapters: [["বাস্তব সংখ্যা ও অসমতা", 38]] }
       ];
 
-      /* NSI বিষয় — দুটি পদ। অধ্যায় = পরীক্ষার বছর, নতুন বছর আগে
+      /* NSI বিষয় — আটটি পদ। অধ্যায় = পরীক্ষার বছর, নতুন বছর আগে
          (chNums উল্টো: সর্বশেষ বছরের অধ্যায়-নম্বরই সবচেয়ে বড়, তাই
          "নতুন" ব্যাজটি সর্বশেষ বছরের সারিতেই বসে)। ডেটা
-         assets/nsi-questions.js-এ: ch1 = সবচেয়ে পুরনো বছর। */
+         assets/nsi-questions.js-এ: ch1 = সবচেয়ে পুরনো বছর। একই
+         প্রশ্নপত্রের পদগুলো প্রথম নামের পদের অধীনে থাকে, অধ্যায়ের
+         নামে সব পদ লেখা থাকে। */
       var NSI_SUBJECTS = [
+        { id: "assistant-director", name: "সহকারী পরিচালক", section: "nsi", quiz: true, chNums: [5, 4, 3, 2, 1],
+          chapters: [["সহকারী পরিচালক ২০২১ (০৮.১০.২০২১)", 80], ["সহকারী পরিচালক ২০১৯ (২৮.০৯.২০১৯)", 80], ["সহকারী পরিচালক ২০১৭ (০৩.০২.২০১৭)", 100], ["সহকারী পরিচালক ২০১৫ (১৬.১০.২০১৫)", 99], ["সহকারী পরিচালক, গবেষণা কর্মকর্তা, টেলিফোন ইঞ্জিনিয়ার ও সহকারী কম্পিউটার প্রোগ্রামার ২০১৩ (১৬.১০.২০১৫)", 96]] },
+        { id: "deputy-director", name: "উপ-পরিচালক", section: "nsi", quiz: true, chNums: [1],
+          chapters: [["উপ-পরিচালক ও অফিস সহকারী ২০২১ (১০.০৯.২০২১)", 80]] },
+        { id: "office-assistant", name: "অফিস সহকারী", section: "nsi", quiz: true, chNums: [2, 1],
+          chapters: [["অফিস সহকারী ২০১৯ (০৪.১০.২০১৯)", 80], ["অফিস সহকারী ২০১৭ (১০.০২.২০১৭)", 69]] },
+        { id: "junior-field-officer", name: "জুনিয়র ফিল্ড অফিসার", section: "nsi", quiz: true, chNums: [2, 1],
+          chapters: [["জুনিয়র ফিল্ড অফিসার ২০২১ (২৪.০৯.২০২১)", 78], ["জুনিয়র ফিল্ড অফিসার ২০১৯ (০১.১১.২০১৯)", 80]] },
         { id: "field-staff", name: "ফিল্ড স্টাফ", section: "nsi", quiz: true, chNums: [2, 1],
-          chapters: [["ফিল্ড স্টাফ ২০২১ (১৭.০৯.২০২১)", 80], ["ফিল্ড স্টাফ ২০১৯ (১৮.১০.২০১৯)", 75]] },
+          chapters: [["ফিল্ড স্টাফ ২০২১ (১৭.০৯.২০২১)", 80], ["ফিল্ড স্টাফ ২০১৯ (১৮.১০.২০১৯)", 80]] },
         { id: "field-officer", name: "ফিল্ড অফিসার", section: "nsi", quiz: true, chNums: [3, 2, 1],
-          chapters: [["ফিল্ড অফিসার ২০২১ (০৮.১০.২০২১)", 80], ["ফিল্ড অফিসার ২০১৯ (০৪.১০.২০১৯)", 80], ["ফিল্ড অফিসার ২০১৭ (০৩.০২.২০১৭)", 75]] }
+          chapters: [["ফিল্ড অফিসার ২০২১ (০৮.১০.২০২১)", 80], ["ফিল্ড অফিসার ২০১৯ (০৪.১০.২০১৯)", 80], ["ফিল্ড অফিসার ২০১৭ (০৩.০২.২০১৭)", 99]] },
+        { id: "technician-accountant", name: "টেকনিশিয়ান / হিসাবরক্ষক", section: "nsi", quiz: true, chNums: [1],
+          chapters: [["কম্পিউটার টেকনিশিয়ান, রেডিও টেকনিশিয়ান, ওয়্যারলেস অপারেটর ও হিসাবরক্ষক ২০২১ (১১.০৯.২০২১)", 80]] },
+        { id: "stenographer", name: "সাঁট মুদ্রাক্ষরিক", section: "nsi", quiz: true, chNums: [1],
+          chapters: [["সাঁট মুদ্রাক্ষরিক কাম কম্পিউটার অপারেটর ২০১৭", 69]] }
       ];
 
       var HSC_GROUPS = [
@@ -1910,7 +1924,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-06-nsi-fix3";
+          return v || "2026-12-06-nsi-v2";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0 };
@@ -2176,7 +2190,7 @@
           "Admission|কার্ডের বিবরণ": function (v) {},
           "BCS|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("BCS"); if (p) p.textContent = v; },
           /* NSI কার্ডের সংখ্যা ডেটা থেকে স্বয়ংক্রিয় (নিচের IIFE #nsi-card-total
-             ভরে) — শিটের "মোট ৩৯০টি প্রশ্ন।" লেখা যেন <p>-এর textContent
+             ভরে) — শিটের "মোট ১,৪১০টি প্রশ্ন।" লেখা যেন <p>-এর textContent
              বসিয়ে ভেতরের span মুছে না ফেলে, তাই এই হ্যান্ডলার ইচ্ছে করে
              কিছু করে না। শিটের ওই লাইনটি এখন নিষ্ক্রিয়; সংখ্যা নিজে নিজে
              হালনাগাদ হয়। */
@@ -3142,9 +3156,9 @@
         var admNote = el("admission-note");
         ADMISSION_SUBJECTS.forEach(function (s) { hscSubjectCard(s, admGrid, admNote); });
 
-        /* ---------- NSI subject cards (দুটি পদ) ----------
-           ফিল্ড স্টাফ ও ফিল্ড অফিসার — দুটি কার্ড; চাপ দিলে ওই পদের
-           পরীক্ষার বছরের অধ্যায়-তালিকা খুলবে। */
+        /* ---------- NSI subject cards (আটটি পদ) ----------
+           আটটি পদের আটটি কার্ড; চাপ দিলে ওই পদের পরীক্ষার বছরের
+           অধ্যায়-তালিকা খুলবে। */
         var nsiGrid = el("nsi-subjects");
         var nsiNote = el("nsi-note");
         NSI_SUBJECTS.forEach(function (s) { hscSubjectCard(s, nsiGrid, nsiNote); });
