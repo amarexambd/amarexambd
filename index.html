@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-06-nsi-fix2" />
+    <meta name="app-build" content="2026-12-06-nsi-fix3" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1910,7 +1910,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-06-nsi-fix2";
+          return v || "2026-12-06-nsi-fix3";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0 };
@@ -25204,6 +25204,16 @@ function drawMathCh14(kind) {
           var box = el("live-pick-list");
           var s = liveAdm.subject;
           if (!s) { box.innerHTML = ""; return; }
+          /* ব্যাংক এখনো লোড না হলে bankData() ছুঁলে ReferenceError হয় —
+             পেজ লোডের সময় ব্যাংকগুলো lazy-load হয়, তাই liveAdminInit-এর
+             প্রথম রেন্ডারে ব্যাংক থাকে না (এই ভুলেই মূল স্ক্রিপ্ট মাঝপথে
+             থেমে যেত আর পরের বোতামগুলোর লিসেনার বসত না)। লোডিং বার্তা
+             দেখিয়ে চুপচাপ লোড করে, লোড হলে আবার রেন্ডার করি। */
+          if (!bankReady(liveAdm.section)) {
+            box.innerHTML = '<p class="live-picked-empty">প্রশ্নব্যাংক লোড হচ্ছে…</p>';
+            loadBank(liveAdm.section, function (ok) { if (ok) liveAdmRenderList(); }, true);
+            return;
+          }
           var bank = bankData({ section: liveAdm.section });
           var pool = (bank[bankIdOf(s)] || {})[chKeyOf(s, liveAdm.chIdx)] || [];
           var q = liveAdm.query.trim();
@@ -25512,9 +25522,13 @@ function drawMathCh14(kind) {
             if (b.hasAttribute("data-live-edit")) liveAdmEdit(b.getAttribute("data-live-edit"));
             else if (b.hasAttribute("data-live-cancel")) liveAdmCancel(b.getAttribute("data-live-cancel"));
           });
-          liveAdmRenderSubjects();
-          liveAdmRenderPicked();
-          if (typeof sheetData !== "undefined" && sheetData.live) liveAdminRenderList();
+          /* অ্যাডমিন পিকার প্রথমবার রেন্ডার করতে না পারলেও যেন বাকি
+             স্ক্রিপ্ট (কুইজের বোতামগুলোর লিসেনার) না আটকায় — try/catch। */
+          try {
+            liveAdmRenderSubjects();
+            liveAdmRenderPicked();
+            if (typeof sheetData !== "undefined" && sheetData.live) liveAdminRenderList();
+          } catch (e) { /* অ্যাডমিন পিকার পরে, ব্যাংক লোড হলে আবার রেন্ডার হবে */ }
         })();
         var LB_NAME_KEY = "aebd_name_v1";
         // সাইটে LB_TOP_N নেই — সেরা ১০ শুধু ব্যাকএন্ডে হিসাব হয়; ফলাফলের পাতা data.top রেন্ডার করে না (সিদ্ধান্ত ২)।
