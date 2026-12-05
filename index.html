@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-05-ban1-ch4" />
+    <meta name="app-build" content="2026-12-05-ban1-ch5" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1040,15 +1040,15 @@
           </span>
         </button>
 
-        <button class="card is-locked" type="button" id="card-hsc">
+        <button class="card" type="button" id="card-hsc">
           <span class="card-top">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
             </span>
-            <span class="badge"><svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>কাঠামো তৈরি</span>
+            <span class="badge badge-live">চালু হয়েছে</span>
           </span>
           <h3>HSC <span class="en">— এইচএসসি</span></h3>
-          <p>শীঘ্রই আসছে।</p>
+          <p>মোট <span id="hsc-card-total">৫৮৭</span>টি প্রশ্ন।</p>
           <span class="open-line">বিভাগটি খুলুন
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </span>
@@ -1239,7 +1239,7 @@
         <div class="sec-head" style="margin-top:22px">
           <h2>HSC — এইচএসসি</h2>
           <p class="live-line" id="live-line-hsc" hidden></p>
-          <p>প্রথমে সবার জন্য আবশ্যিক বিষয়, তারপর বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা — তিন বিভাগের বিষয়ের তালিকা। বাংলা ১ম পত্রের গদ্য-১, গদ্য-২, গদ্য-৩ ও গদ্য-৪ (বিলাসী) অধ্যায়ের কুইজ চালু হয়েছে — মোট ৪৮৮টি প্রশ্ন। বাকি বিষয়গুলোতে আপাতত "শীঘ্রই আসছে"।</p>
+          <p>প্রথমে সবার জন্য আবশ্যিক বিষয়, তারপর বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা — তিন বিভাগের বিষয়ের তালিকা। বাংলা ১ম পত্রের গদ্য-১, গদ্য-২, গদ্য-৩, গদ্য-৪ (বিলাসী) ও গদ্য-৫ (অর্ধাঙ্গী) অধ্যায়ের কুইজ চালু হয়েছে — মোট ৫৮৭টি প্রশ্ন। বাকি বিষয়গুলোতে আপাতত "শীঘ্রই আসছে"।</p>
         </div>
         <div class="sec-head" style="margin-top:26px">
           <h2 style="font-size:1.12rem">আবশ্যিক বিষয় (সবার জন্য)</h2>
@@ -1643,15 +1643,15 @@
       ];
 
       /* HSC-র বিষয়ের তালিকা — আবশ্যিক বিষয় + তিনটি বিভাগ।
-         বাংলা ১ম পত্রের গদ্য-১, গদ্য-২, গদ্য-৩ ও গদ্য-৪ (বিলাসী)
-         অধ্যায়ের কুইজ চালু হয়েছে (মোট ৪৮৮টি প্রশ্ন) — ওই
+         বাংলা ১ম পত্রের গদ্য-১, গদ্য-২, গদ্য-৩, গদ্য-৪ (বিলাসী)
+         ও গদ্য-৫ (অর্ধাঙ্গী) অধ্যায়ের কুইজ চালু হয়েছে (মোট ৫৮৭টি প্রশ্ন) — ওই
          বিষয়ে "chapters" যোগ করা আছে, বাকি বিষয়গুলোতে শুধু
          "শীঘ্রই আসছে" দেখানো হয়। পরে কোনো বিষয়ের প্রশ্ন তৈরি
          হলে এখানে ওই বিষয়ে "chapters" যোগ করলেই কুইজ চালু করা
          যাবে (SSC-র মতো)। */
       var HSC_COMPULSORY = [
         { id: "ban1", name: "বাংলা ১ম পত্র", section: "hsc", quiz: true, bankId: "ban1",
-          chapters: [["বাঙ্গালার নব্য লেখকদিগের প্রতি নিবেদন", 136], ["অপরিচিতা", 153], ["সাহিত্যে খেলা", 97], ["বিলাসী", 102]] },
+          chapters: [["বাঙ্গালার নব্য লেখকদিগের প্রতি নিবেদন", 136], ["অপরিচিতা", 153], ["সাহিত্যে খেলা", 97], ["বিলাসী", 102], ["অর্ধাঙ্গী", 99]] },
         "বাংলা ২য় পত্র",
         "ইংরেজি ১ম পত্র",
         "ইংরেজি ২য় পত্র",
@@ -1837,7 +1837,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-05-ban1-ch4";
+          return v || "2026-12-05-ban1-ch5";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0 };
@@ -2084,7 +2084,12 @@
              কিছু করে না। শিটের ওই লাইনটি এখন নিষ্ক্রিয়; সংখ্যা নিজে নিজে
              হালনাগাদ হয়। */
           "SSC|কার্ডের বিবরণ": function (v) {},
-          "HSC|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("HSC"); if (p) p.textContent = v; },
+          /* HSC কার্ডের সংখ্যা ডেটা থেকে স্বয়ংক্রিয় (নিচের IIFE #hsc-card-total
+             ভরে) — শিটের "মোট ৪৮৮টি প্রশ্ন।" লেখা যেন <p>-এর textContent
+             বসিয়ে ভেতরের span মুছে না ফেলে, তাই এই হ্যান্ডলার ইচ্ছে করে
+             কিছু করে না। শিটের ওই লাইনটি এখন নিষ্ক্রিয়; সংখ্যা নিজে নিজে
+             হালনাগাদ হয়। */
+          "HSC|কার্ডের বিবরণ": function (v) {},
           "Admission|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("Admission"); if (p) p.textContent = v; },
           "BCS|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("BCS"); if (p) p.textContent = v; },
           "Govt Jobs|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("Govt Jobs"); if (p) p.textContent = v; },
@@ -2751,6 +2756,25 @@
           if (c4) c4.textContent = toBn(live.length);
           var c5 = el("ssc-view-total");
           if (c5) c5.textContent = toBn(String(total).replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+        })();
+        /* ---------- HSC কার্ডের সংখ্যা — SSC-র মতোই ডেটা থেকে স্বয়ংক্রিয় ----------
+           HSC_COMPULSORY (+ HSC_GROUPS-এর quiz:true বিষয়)-এর chapters-এর
+           সংখ্যা গুনে #hsc-card-total ভরে, যাতে নতুন অধ্যায় যোগ হলেই
+           সংখ্যা নিজে নিজে হালনাগাদ থাকে। */
+        (function () {
+          if (typeof HSC_COMPULSORY === "undefined" || typeof HSC_GROUPS === "undefined") return;
+          var total = 0;
+          HSC_COMPULSORY.forEach(function (s) {
+            if (typeof s !== "string" && s.quiz) (s.chapters || []).forEach(function (c) { total += c[1]; });
+          });
+          HSC_GROUPS.forEach(function (g) {
+            (g.subjects || []).forEach(function (s) {
+              if (typeof s !== "string" && s.quiz) (s.chapters || []).forEach(function (c) { total += c[1]; });
+            });
+          });
+          if (!total) return;
+          var h0 = el("hsc-card-total");
+          if (h0) h0.textContent = toBn(String(total).replace(/\B(?=(\d{3})+(?!\d))/g, ","));
         })();
         /* ---------- SSC পরিসংখ্যান সারি (বোর্ড/স্কুল/সাধারণ) ----------
            #view-ssc-র পরিসংখ্যান সারির সংখ্যাগুলো প্রশ্নব্যাংক লোড
