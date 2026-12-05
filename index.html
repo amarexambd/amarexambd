@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-05-hsc-ban1-ch1" />
+    <meta name="app-build" content="2026-12-05-ban1-100pct" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -147,6 +147,39 @@
         from { transform: translateX(0); }
         to { transform: translateX(-50%); }
       }
+      /* ---------- লাইভ এক্সাম ---------- */
+      .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa0a6; flex: none; }
+      .live-dot.blink { background: #e53935; animation: live-dot-blink 1.2s ease-in-out infinite; }
+      @keyframes live-dot-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      @media (prefers-reduced-motion: reduce) { .live-dot.blink { animation: none; } }
+      .live-card { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 560px; margin-top: 14px; padding: 13px 16px; border: 1px solid rgba(255,255,255,.35); border-radius: 12px; background: rgba(255,255,255,.12); color: #fff; font: inherit; text-align: left; cursor: pointer; }
+      .live-card-dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa0a6; flex: none; }
+      .live-card-dot.blink { background: #e53935; animation: live-dot-blink 1.2s ease-in-out infinite; }
+      .live-card-text { flex: 1; line-height: 1.5; }
+      .live-card-live { font-weight: 700; color: #ffb3b0; }
+      .live-card-cta { font-weight: 700; text-decoration: underline; }
+      .live-card-arrow { font-size: 1.3rem; opacity: .8; }
+      .live-line { margin: 0 0 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .live-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+      .live-tab { padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+      .live-tab.on { background: var(--green); color: #fff; border-color: var(--green); }
+      .live-rows { display: grid; gap: 10px; }
+      .live-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); flex-wrap: wrap; }
+      .live-class { font-weight: 700; }
+      .live-text { flex: 1; line-height: 1.6; }
+      .live-next { color: var(--muted); font-size: 0.95em; }
+      .live-empty { color: var(--muted); }
+      .live-msg { color: var(--muted); }
+      .live-done { color: var(--muted); font-size: 0.95em; }
+      .live-wait { color: var(--muted); font-size: 0.95em; }
+      .live-pick-list { max-height: 320px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 8px 0; display: grid; gap: 6px; }
+      .live-pick-item { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; line-height: 1.5; }
+      .live-picked-item { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+      .live-picked-text { flex: 1; line-height: 1.5; }
+      .live-picked-btns button { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 2px 8px; cursor: pointer; font: inherit; }
+      .live-new-tag { background: var(--green); color: #fff; border-radius: 6px; padding: 1px 7px; font-size: 0.85em; }
+      .live-form, .live-nq-opts { display: grid; gap: 10px; margin: 10px 0; }
+      .live-form label, .live-newq label { display: grid; gap: 4px; }
       @media (prefers-reduced-motion: reduce) {
         .ticker-track { animation: none; width: auto; }
         .ticker-item { white-space: normal; padding: 0 14px; }
@@ -974,6 +1007,11 @@
           </div>
           <div class="search-results" id="search-results" role="listbox" aria-label="খোঁজার ফলাফল" hidden></div>
         </div>
+        <button type="button" class="live-card" id="live-card" hidden>
+          <span class="live-card-dot" id="live-card-dot" hidden></span>
+          <span class="live-card-text" id="live-card-text">আজ কোনো লাইভ এক্সাম নেই</span>
+          <span class="live-card-arrow" aria-hidden="true">›</span>
+        </button>
       </div>
     </section>
 
@@ -1157,6 +1195,7 @@
         </button>
         <div class="sec-head" style="margin-top:22px">
           <h2>SSC — এসএসসি</h2>
+          <p class="live-line" id="live-line-ssc" hidden></p>
           <div class="ssc-stats" id="ssc-stats" role="status" aria-label="SSC প্রশ্নব্যাংকের পরিসংখ্যান"><div class="stat"><span class="stat-num" id="st-subjects">…</span><span class="stat-label">টি বিষয়ে কুইজ চালু</span></div><div class="stat"><span class="stat-num" id="st-board">…</span><span class="stat-label">বোর্ড প্রশ্ন</span></div><div class="stat"><span class="stat-num" id="st-school">…</span><span class="stat-label">স্কুলের প্রশ্ন</span></div><div class="stat"><span class="stat-num" id="st-general">…</span><span class="stat-label">সাধারণ প্রশ্ন</span></div><div class="stat"><span class="stat-num" id="st-total">…</span><span class="stat-label">মোট প্রশ্ন</span></div></div>
         </div>
         <div class="sec-head" style="margin-top:26px">
@@ -1197,7 +1236,8 @@
         </button>
         <div class="sec-head" style="margin-top:22px">
           <h2>HSC — এইচএসসি</h2>
-          <p>প্রথমে সবার জন্য আবশ্যিক বিষয়, তারপর বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা — তিন বিভাগের বিষয়ের তালিকা। বাংলা ১ম পত্রের গদ্য-১ (বাঙ্গালার নব্য লেখকদিগের প্রতি নিবেদন) অধ্যায়ের কুইজ চালু হয়েছে — ৮৪টি প্রশ্ন। বাকি বিষয়গুলোতে আপাতত "শীঘ্রই আসছে"।</p>
+          <p class="live-line" id="live-line-hsc" hidden></p>
+          <p>প্রথমে সবার জন্য আবশ্যিক বিষয়, তারপর বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা — তিন বিভাগের বিষয়ের তালিকা। বাংলা ১ম পত্রের গদ্য-১ (বাঙ্গালার নব্য লেখকদিগের প্রতি নিবেদন) অধ্যায়ের কুইজ চালু হয়েছে — ১৩৬টি প্রশ্ন। বাকি বিষয়গুলোতে আপাতত "শীঘ্রই আসছে"।</p>
         </div>
         <div class="sec-head" style="margin-top:26px">
           <h2 style="font-size:1.12rem">আবশ্যিক বিষয় (সবার জন্য)</h2>
@@ -1383,6 +1423,27 @@
         </div>
       </main>
     </div>
+    <!-- ================= LIVE EXAM VIEW (আজকের লাইভ এক্সাম) ================= -->
+    <div id="view-live" class="view" hidden>
+      <main class="wrap-main">
+        <button class="back-btn" type="button" data-back="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          হোমপেজে ফিরুন
+        </button>
+        <div class="sec-head" style="margin-top:22px">
+          <h2>লাইভ এক্সাম</h2>
+          <p>নির্দিষ্ট দিনে, নির্দিষ্ট সময়ে — অ্যাডমিনের বাছাই করা প্রশ্নে। সময়ের জানালার ভেতরেই এক্সাম দেওয়া যাবে।</p>
+        </div>
+        <div class="live-tabs" id="live-tabs" role="tablist" aria-label="বিভাগ বাছুন">
+          <button type="button" class="live-tab on" data-live-section="ssc" aria-selected="true">SSC</button>
+          <button type="button" class="live-tab" data-live-section="hsc" aria-selected="false">HSC</button>
+          <button type="button" class="live-tab" data-live-section="bcs" aria-selected="false">BCS</button>
+          <button type="button" class="live-tab" data-live-section="admission" aria-selected="false">Admission</button>
+        </div>
+        <div class="live-rows" id="live-detail"></div>
+        <p class="live-next" id="live-next" hidden></p>
+      </main>
+    </div>
     <!-- ================= ADMIN VIEW (লেখা এডিট — শুধু সরাসরি লিংকে খোলে) ================= -->
     <div id="view-admin" class="view" hidden>
       <main class="wrap-main">
@@ -1423,12 +1484,64 @@
             <input id="rpt-date" type="date">
             <button class="btn btn-ghost btn-sm" type="button" id="rpt-apply">ছাঁকুন</button>
             <button class="btn btn-ghost btn-sm" type="button" id="rpt-clear">সব দেখুন</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="rpt-live-only">শুধু লাইভ এক্সাম</button>
           </div>
           <h3>দৈনিক সারাংশ</h3>
           <div class="rpt-table-wrap"><table class="rpt-table" id="rpt-daily"></table></div>
           <h3>সাম্প্রতিক ফলাফল</h3>
           <div class="rpt-table-wrap"><table class="rpt-table" id="rpt-results"></table></div>
           <button class="btn btn-ghost" type="button" id="rpt-more" hidden>আরও দেখুন</button>
+        </div>
+        <div class="sec-head" style="margin-top:28px">
+          <h2>লাইভ এক্সাম</h2>
+          <p>এখানে লাইভ এক্সামের তারিখ, সময় আর প্রশ্ন ঠিক করুন — সংরক্ষণ করলেই হোমপেজের নোটিসে আসবে (সবার জন্য দেখতে ১ ঘণ্টা পর্যন্ত লাগতে পারে)।</p>
+        </div>
+        <div class="live-admin" id="live-admin">
+          <p class="adm-status" id="live-status" role="status"></p>
+          <div class="live-form">
+            <label>তারিখ <input type="date" id="live-date"></label>
+            <label>বিভাগ
+              <select id="live-section">
+                <option value="ssc">SSC</option>
+                <option value="hsc">HSC</option>
+                <option value="bcs">BCS</option>
+                <option value="admission">Admission</option>
+              </select>
+            </label>
+            <label>শিরোনাম <input type="text" id="live-title" maxlength="80" placeholder="যেমন: SSC লাইভ এক্সাম — গণিত"></label>
+            <label>শুরু <input type="time" id="live-start" value="13:00"></label>
+            <label>শেষ <input type="time" id="live-end" value="14:00"></label>
+          </div>
+          <div class="live-picker" id="live-picker">
+            <p class="live-pick-note" id="live-pick-note" hidden></p>
+            <label>বিষয় <select id="live-pick-subject"></select></label>
+            <label>অধ্যায় <select id="live-pick-chapter"></select></label>
+            <input type="search" id="live-pick-search" placeholder="প্রশ্ন খুঁজুন…" autocomplete="off">
+            <div class="live-pick-list" id="live-pick-list"></div>
+            <button class="btn btn-ghost btn-sm" type="button" id="live-pick-more" hidden>আরও দেখুন</button>
+          </div>
+          <div class="live-picked" id="live-picked">
+            <p>বাছা হয়েছে: <strong id="live-picked-count">০</strong>টি প্রশ্ন</p>
+            <div id="live-picked-list"></div>
+            <button class="btn btn-ghost btn-sm" type="button" id="live-new-q">নতুন প্রশ্ন লিখুন</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="live-picked-clear">সব মুছুন</button>
+          </div>
+          <div class="live-newq" id="live-newq" hidden>
+            <label>প্রশ্ন <textarea id="live-nq-stem" rows="2" placeholder="প্রশ্নের লেখা"></textarea></label>
+            <label>বোর্ড/স্কুল (খালি রাখা যায়) <input type="text" id="live-nq-label" placeholder="যেমন: ঢা. বো. ২০২৪"></label>
+            <div class="live-nq-opts">
+              <label><input type="radio" name="live-nq-a" value="0" checked> ক <input type="text" id="live-nq-o0"></label>
+              <label><input type="radio" name="live-nq-a" value="1"> খ <input type="text" id="live-nq-o1"></label>
+              <label><input type="radio" name="live-nq-a" value="2"> গ <input type="text" id="live-nq-o2"></label>
+              <label><input type="radio" name="live-nq-a" value="3"> ঘ <input type="text" id="live-nq-o3"></label>
+            </div>
+            <label>ব্যাখ্যা (খালি রাখা যায়, লম্বা লেখা যায়) <textarea id="live-nq-exp" rows="2"></textarea></label>
+            <button class="btn btn-solid btn-sm" type="button" id="live-nq-add">এই প্রশ্ন যোগ করুন</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="live-nq-cancel">বাতিল</button>
+          </div>
+          <button class="btn btn-solid" type="button" id="live-save">এক্সাম সংরক্ষণ করুন</button>
+          <h3>আগামী এক্সাম</h3>
+          <div class="rpt-table-wrap"><table class="rpt-table" id="live-list"></table></div>
         </div>
         <p class="adm-note">এই পাতাটা <strong>শুধু আপনার জন্য</strong> — সাইটের মেনুতে এর কোনো লিংক নেই, শুধু সরাসরি লিংক দিয়েই খোলা যায়। সংরক্ষণ করার পর মূল সাইটের পাতাটা একবার রিফ্রেশ করলেই নতুন লেখা দেখা যাবে। পাসওয়ার্ড শুধু এই ট্যাবের জন্য মনে রাখা হয় — ট্যাব বন্ধ করলে আবার চাইবে।</p>
       </main>
@@ -1529,14 +1642,14 @@
 
       /* HSC-র বিষয়ের তালিকা — আবশ্যিক বিষয় + তিনটি বিভাগ।
          বাংলা ১ম পত্রের প্রথম অধ্যায় (গদ্য-১: বাঙ্গালার নব্য
-         লেখকদিগের প্রতি নিবেদন, ৮৪টি প্রশ্ন) চালু হয়েছে — ওই
+         লেখকদিগের প্রতি নিবেদন, ১৩৬টি প্রশ্ন) চালু হয়েছে — ওই
          বিষয়ে "chapters" যোগ করা আছে, বাকি বিষয়গুলোতে শুধু
          "শীঘ্রই আসছে" দেখানো হয়। পরে কোনো বিষয়ের প্রশ্ন তৈরি
          হলে এখানে ওই বিষয়ে "chapters" যোগ করলেই কুইজ চালু করা
          যাবে (SSC-র মতো)। */
       var HSC_COMPULSORY = [
         { id: "ban1", name: "বাংলা ১ম পত্র", section: "hsc", quiz: true, bankId: "ban1",
-          chapters: [["বাঙ্গালার নব্য লেখকদিগের প্রতি নিবেদন", 84]] },
+          chapters: [["বাঙ্গালার নব্য লেখকদিগের প্রতি নিবেদন", 136]] },
         "বাংলা ২য় পত্র",
         "ইংরেজি ১ম পত্র",
         "ইংরেজি ২য় পত্র",
@@ -1650,7 +1763,7 @@
         }
 
         /* ---------- View switching ---------- */
-        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-bcs", "view-subject", "view-chapter", "view-quiz", "view-mistakes", "view-admin"];
+        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-bcs", "view-subject", "view-chapter", "view-quiz", "view-live", "view-mistakes", "view-admin"];
         function showView(id) {
           VIEWS.forEach(function (v) { el(v).hidden = v !== id; });
           if (id === "view-ssc") computeSscStats();
@@ -1722,7 +1835,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-05-hsc-ban1-ch1";
+          return v || "2026-12-05-ban1-100pct";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0 };
@@ -1804,8 +1917,8 @@
            শিট না খুললে, নেট না থাকলে বা শিট খালি থাকলে কিছুই বদলায় না —
            সাইট আগের মতোই নিজের লেখা আর প্রশ্নব্যাংক দিয়ে চলবে। */
         var SHEET_ID = "1LjcHeni6qbj28tSTtvD4qyvQzTH35qnFQ4calXKv6Cs";
-        var SHEET_TABS = { menu: "%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%81", lekhya: "%E0%A6%B2%E0%A7%87%E0%A6%96%E0%A6%BE", proshno: "Sheet1" };
-        var sheetData = { menu: null, lekhya: null, proshno: null };
+        var SHEET_TABS = { menu: "%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%81", lekhya: "%E0%A6%B2%E0%A7%87%E0%A6%96%E0%A6%BE", proshno: "Sheet1", live: "%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%AD%20%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE%E0%A6%AE", liveq: "%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%AD%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%B6%E0%A7%8D%E0%A6%A8" };
+        var sheetData = { menu: null, lekhya: null, proshno: null, live: null, liveq: null };
         var sheetAppliedBank = { ssc: false, bcs: false, hsc: false };
         var sheetPendingFinish = null;
         if (!window.google) window.google = {};
@@ -1847,6 +1960,7 @@
             if (tab === "menu" && sheetData.menu) applySheetMenu(sheetData.menu);
             if (tab === "lekhya" && sheetData.lekhya) applySheetLekhya(sheetData.lekhya);
             if (tab === "proshno") { maybeApplySheetQuestions("ssc"); maybeApplySheetQuestions("bcs"); }
+            if (tab === "live") { liveRenderCard(); liveRenderLines(); if (el("live-admin")) liveAdminRenderList(); }
             done();
           }
           sheetPendingFinish = finish;
@@ -1858,7 +1972,7 @@
           document.body.appendChild(sc);
         }
         function loadSheetTabs() {
-          var tabs = ["menu", "lekhya", "proshno"];
+          var tabs = ["menu", "lekhya", "proshno", "live", "liveq"];
           var i = 0;
           function next() {
             if (i >= tabs.length) return;
@@ -2351,6 +2465,7 @@
         var RPT_PAGE = 50;
         var rptOffset = 0, rptHasMore = false, rptBusy = false, rptSubjectsBuilt = false;
         var rptShownRows = [];
+        var rptLiveOnly = false;
         function rptStatus(t) { var s = el("rpt-status"); if (s) s.textContent = t; }
         function rptBuildSubjects() {
           if (rptSubjectsBuilt) return;
@@ -2425,10 +2540,11 @@
           if (!t) return;
           if (reset) rptShownRows = rows.slice();
           else rptShownRows = rptShownRows.concat(rows);
+          var viewRows = rptLiveOnly ? rptShownRows.filter(function (r) { return String(r.testId || "").indexOf("live:") === 0; }) : rptShownRows;
           var h = "<tr><th>সময়</th><th>নাম</th><th>পরীক্ষা</th><th>বিষয়</th><th>নম্বর</th><th>শতকরা</th><th>পাস/ফেল</th></tr>";
-          if (!rptShownRows.length) { t.innerHTML = h + '<tr><td colspan="7">কোনো ফলাফল পাওয়া যায়নি।</td></tr>'; return; }
+          if (!viewRows.length) { t.innerHTML = h + '<tr><td colspan="7">কোনো ফলাফল পাওয়া যায়নি।</td></tr>'; return; }
           var html = h;
-          rptShownRows.forEach(function (r) {
+          viewRows.forEach(function (r) {
             var testCell = esc(r.label || r.testId || "—");
             if (r.label && r.testId && r.label !== r.testId) testCell += '<br><span class="rpt-tid">' + esc(r.testId) + "</span>";
             html += "<tr><td>" + esc(r.time || "") + "</td><td>" + esc(r.name || "") + "</td><td>" + testCell + "</td><td>" + esc(r.subject || "") + "</td><td>" + fmtNum(r.score || 0) + " / " + toBn(r.total || 0) + "</td><td>" + fmtNum(r.pct || 0) + "%</td><td>" + esc(r.passed || "") + "</td></tr>";
@@ -2445,6 +2561,12 @@
           if (el("rpt-subject")) el("rpt-subject").value = "";
           if (el("rpt-date")) el("rpt-date").value = "";
           rptLoad(true);
+        });
+        var rptLiveOnlyBtn = el("rpt-live-only");
+        if (rptLiveOnlyBtn) rptLiveOnlyBtn.addEventListener("click", function () {
+          rptLiveOnly = !rptLiveOnly;
+          rptLiveOnlyBtn.textContent = rptLiveOnly ? "সব ফলাফল দেখুন" : "শুধু লাইভ এক্সাম";
+          rptRenderResults([], false);
         });
         var rptMoreBtn = el("rpt-more");
         if (rptMoreBtn) rptMoreBtn.addEventListener("click", function () {
@@ -24297,10 +24419,926 @@ function drawMathCh14(kind) {
         /* ---------- Quiz engine ---------- */
         var QZ = null;
         var LB_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbylgBA5TBgNcE4qUSpUlDEpHXAJkLTL6Agqs1ZCgWISfUQhCVXAwqiC0s00qAgNuAA/exec"; // নতুন লিডারবোর্ড প্রজেক্টের /exec — লেখা এডিটরের ঠিকানা (লাইন ১৯১৯) নয়; রিপোর্টের অংশও এই একই ঠিকানায় POST করে (action: "reports")
+/* ============================================================
+   লাইভ এক্সাম — কার্ড + বিস্তারিত ভিউ + এক্সামে ঢোকা
+   (live-card.js — স্টেজড কোড, গাছে এখনো বসানো হয়নি)
+
+   বসানোর জায়গা: index.html-এর মূল <script>-এর ভেতরে,
+   `var LB_SCRIPT_URL = ...` লাইনের ঠিক পরে (লাইন ২৪২৯৯)।
+   এই ফাইলের কোড মূল স্ক্রিপ্টের একই স্কোপে বসবে — তাই
+   এখানে `var`/`function` আগের মতোই লেখা; নতুন কোনো
+   IIFE নেই। `esc()`, `toBn()`, `el()`, `lbEnsureName`,
+   `beginQuiz`, `withShuffledOptions`, `figHtml`,
+   `loadBank`, `bankData`, `bankIdOf`, `chKeyOf`,
+   `chNumOf`, `sheetAllSubjects`, `sheetBuildQuestion`,
+   `admFetchWithTimeout` — সব আগের ফাংশনই ব্যবহার হয়।
+
+   সিদ্ধান্ত (ব্যবহারকারী ২০২৬-১২-০৫ ১০:৫৬–১০:৫৮):
+   - কার্ড হোমপেজের সার্চ বাক্সের ঠিক নিচে; চাপ দিলে
+     বিস্তারিত ভিউ খোলে।
+   - বিস্তারিত ভিউতে আগে বিভাগের বোতাম (SSC / HSC /
+     BCS / Admission); বিভাগ চাপলে ওই বিভাগের আজকের
+     এক্সামগুলো দেখায় — সব বিভাগের একটানা তালিকা নয়।
+   - চার বিভাগই v1-এই আছে (SSC-শুধু নয়)।
+   - জানালা শেষে প্রশ্নগুলো অনুশীলনী হিসেবে খুলে যায়
+     (নাম লাগে, ফলাফল লিডারবোর্ডে যায় না, অবস্থান নেই)।
+   ============================================================ */
+
+        var LIVE_SECTIONS = ["ssc", "hsc", "bcs", "admission"];
+        var LIVE_SECTION_BN = { ssc: "SSC", hsc: "HSC", bcs: "BCS", admission: "Admission" };
+        var LIVE_MONTHS_BN = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+          "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+        var liveDetailSection = "ssc";
+        var liveCardTimer = null;
+
+        /* ---------- ঢাকার তারিখ ও সময় ---------- */
+        function liveTodayDhaka() {
+          return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date());
+        }
+        function liveNowMinDhaka() {
+          var parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", hour12: false
+          }).formatToParts(new Date());
+          var h = 0, m = 0;
+          parts.forEach(function (p) { if (p.type === "hour") h = parseInt(p.value, 10); if (p.type === "minute") m = parseInt(p.value, 10); });
+          return h * 60 + m;
+        }
+        function liveHhmmToMin(hhmm) {
+          var p = String(hhmm || "").split(":");
+          return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+        }
+
+        /* ---------- সুন্দর বাংলায় সময় ---------- */
+        function livePeriodBn(h) {
+          if (h >= 4 && h <= 5) return "ভোর";
+          if (h >= 6 && h <= 11) return "সকাল";
+          if (h >= 12 && h <= 15) return "দুপুর";
+          if (h >= 16 && h <= 17) return "বিকেল";
+          if (h >= 18 && h <= 19) return "সন্ধ্যা";
+          return "রাত";
+        }
+        function liveTimeBn(hhmm) {
+          var p = String(hhmm || "").split(":");
+          var h = parseInt(p[0], 10) || 0, m = parseInt(p[1], 10) || 0;
+          var h12 = h % 12 === 0 ? 12 : h % 12;
+          return livePeriodBn(h) + " " + toBn(h12) + "টা" + (m ? " " + toBn(m) + " মিনিট" : "");
+        }
+        function liveTimeRangeBn(start, end) {
+          var s = String(start || "").split(":"), e = String(end || "").split(":");
+          var hs = parseInt(s[0], 10) || 0, he = parseInt(e[0], 10) || 0;
+          var ms = parseInt(s[1], 10) || 0, me = parseInt(e[1], 10) || 0;
+          var s12 = hs % 12 === 0 ? 12 : hs % 12, e12 = he % 12 === 0 ? 12 : he % 12;
+          if (livePeriodBn(hs) === livePeriodBn(he)) {
+            return livePeriodBn(hs) + " " + toBn(s12) + "টা" + (ms ? " " + toBn(ms) + " মিনিট" : "") +
+              "–" + toBn(e12) + "টা" + (me ? " " + toBn(me) + " মিনিট" : "");
+          }
+          return liveTimeBn(start) + "–" + liveTimeBn(end);
+        }
+        function liveCountdownBn(mins) {
+          if (mins <= 0) return "এখনই";
+          var h = Math.floor(mins / 60), m = mins % 60;
+          if (h > 0) return toBn(h) + " ঘণ্টা" + (m ? " " + toBn(m) + " মিনিট" : "");
+          return toBn(m) + " মিনিট";
+        }
+        function liveDateBn(yyyyMmDd) {
+          var p = String(yyyyMmDd || "").split("-");
+          if (p.length !== 3) return yyyyMmDd;
+          return toBn(parseInt(p[2], 10)) + " " + LIVE_MONTHS_BN[(parseInt(p[1], 10) || 1) - 1];
+        }
+
+        /* ---------- শিডিউল পড়া (gviz) ----------
+           তারিখ/সময় শিটে লেখা হিসেবে আসতে পারে, আবার Google
+           Sheets তারিখ হিসেবে চিনে "Date(2026,11,5)" আকারেও
+           পাঠাতে পারে — দুটোই সামলানো হয়। শিটের তারিখ/সময়ের
+           কলাম Plain text রাখলে প্রথম রূপটাই আসে (sheet-setup.md)। */
+        function liveNormDate(v) {
+          var s = String(v || "").trim();
+          var m = s.match(/^Date\((\d+),(\d+),(\d+)/);
+          if (m) return m[1] + "-" + ("0" + (parseInt(m[2], 10) + 1)).slice(-2) + "-" + ("0" + m[3]).slice(-2);
+          var d = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+          if (d) return d[1] + "-" + d[2] + "-" + d[3];
+          return s;
+        }
+        function liveNormTime(v) {
+          var s = String(v || "").trim();
+          var m = s.match(/^Date\(\d+,\d+,\d+,(\d+),(\d+)/);
+          if (m) return ("0" + m[1]).slice(-2) + ":" + ("0" + m[2]).slice(-2);
+          var t = s.match(/^(\d{1,2}):(\d{2})/);
+          if (t) return ("0" + t[1]).slice(-2) + ":" + t[2];
+          return s;
+        }
+        function liveSchedule() {
+          var rows = (typeof sheetData !== "undefined" && sheetData.live) || [];
+          return rows.map(function (r) {
+            return {
+              id: r["পরীক্ষার আইডি"] || "",
+              date: liveNormDate(r["তারিখ"]),
+              section: String(r["ক্লাস"] || "").trim().toLowerCase(),
+              title: r["শিরোনাম"] || "",
+              start: liveNormTime(r["শুরু"]),
+              end: liveNormTime(r["শেষ"]),
+              pickIds: String(r["প্রশ্নের আইডি"] || ""),
+              status: String(r["অবস্থা"] || "").trim()
+            };
+          }).filter(function (x) { return x.id && x.date && x.section; });
+        }
+        function liveExamsToday() {
+          var today = liveTodayDhaka();
+          return liveSchedule().filter(function (x) {
+            return x.date === today && x.status === "চালু";
+          });
+        }
+        function liveNextExam() {
+          var today = liveTodayDhaka();
+          var fut = liveSchedule().filter(function (x) {
+            return x.status === "চালু" && x.date > today;
+          });
+          fut.sort(function (a, b) {
+            return (a.date + a.start) < (b.date + b.start) ? -1 : 1;
+          });
+          return fut.length ? fut[0] : null;
+        }
+        function liveStateFor(exam, nowMin) {
+          if (nowMin < liveHhmmToMin(exam.start)) return "upcoming";
+          if (nowMin < liveHhmmToMin(exam.end)) return "live";
+          return "ended";
+        }
+        function liveDone(examId) {
+          try { return !!localStorage.getItem("aebd_live_" + examId); } catch (e) { return false; }
+        }
+        function liveMarkDone(examId, attemptId) {
+          try { localStorage.setItem("aebd_live_" + examId, attemptId || "done"); } catch (e) {}
+        }
+
+        /* ---------- হোমপেজের কার্ড ---------- */
+        function liveRenderCard() {
+          var card = el("live-card");
+          if (!card) return;
+          var dot = el("live-card-dot"), text = el("live-card-text");
+          var nowMin = liveNowMinDhaka();
+          var today = liveExamsToday();
+          var liveNow = null, upcoming = null;
+          today.forEach(function (x) {
+            var st = liveStateFor(x, nowMin);
+            if (st === "live" && !liveNow) liveNow = x;
+            if (st === "upcoming" && !upcoming) upcoming = x;
+          });
+          if (liveNow) {
+            dot.hidden = false; dot.className = "live-card-dot blink";
+            text.innerHTML = '<span class="live-card-live">live exam</span> — ' + esc(liveNow.title) +
+              ' <span class="live-card-cta">এখনই দিন</span>';
+          } else if (upcoming) {
+            dot.hidden = false; dot.className = "live-card-dot";
+            text.textContent = "আসছে: " + upcoming.title + " — আজ " + liveTimeBn(upcoming.start);
+          } else {
+            dot.hidden = true; dot.className = "live-card-dot";
+            var next = liveNextExam();
+            text.textContent = "আজ কোনো লাইভ এক্সাম নেই" +
+              (next ? " — পরের এক্সাম: " + liveDateBn(next.date) + ", " + (LIVE_SECTION_BN[next.section] || next.section) + ", " + liveTimeBn(next.start) : "");
+          }
+          card.hidden = false;
+        }
+
+        /* ---------- SSC/HSC ভিউয়ের ছোট লাইন ---------- */
+        function liveRenderLines() {
+          var nowMin = liveNowMinDhaka();
+          var today = liveExamsToday();
+          [["ssc", "live-line-ssc"], ["hsc", "live-line-hsc"]].forEach(function (pair) {
+            var line = el(pair[1]);
+            if (!line) return;
+            var ex = null;
+            today.forEach(function (x) { if (x.section === pair[0] && !ex) ex = x; });
+            if (!ex) { line.hidden = true; line.innerHTML = ""; return; }
+            var st = liveStateFor(ex, nowMin);
+            if (st === "live") {
+              line.innerHTML = '<span class="live-dot blink"></span> ' + esc(ex.title) +
+                " চলছে — " + '<button class="btn btn-solid btn-sm" type="button" data-live-join="' + esc(ex.id) + '">এখনই দিন</button>';
+            } else if (st === "upcoming") {
+              line.innerHTML = "আজ " + esc(ex.title) + " " + liveTimeBn(ex.start) + " — শুরু হতে আর " + liveCountdownBn(liveHhmmToMin(ex.start) - nowMin);
+            } else {
+              line.innerHTML = esc(ex.title) + " — সময় শেষ, আজকের এক্সাম শেষ হয়েছে। প্রশ্নগুলো অনুশীলনী হিসেবে দেওয়া যাবে।";
+            }
+            line.hidden = false;
+          });
+        }
+
+        /* ---------- বিস্তারিত ভিউ (বিভাগের বোতাম + ওই বিভাগের এক্সাম) ---------- */
+        function liveOpenDetail() {
+          var nowMin = liveNowMinDhaka();
+          var today = liveExamsToday();
+          var pick = "ssc";
+          var found = false;
+          ["live", "upcoming"].forEach(function (want) {
+            if (found) return;
+            LIVE_SECTIONS.forEach(function (sec) {
+              if (found) return;
+              today.forEach(function (x) {
+                if (!found && x.section === sec && liveStateFor(x, nowMin) === want) { pick = sec; found = true; }
+              });
+            });
+          });
+          liveDetailSection = pick;
+          liveRenderDetail(pick);
+          showView("view-live");
+        }
+        function liveRenderDetail(section) {
+          liveDetailSection = section;
+          var tabs = document.querySelectorAll("#live-tabs .live-tab");
+          tabs.forEach(function (t) {
+            var on = t.getAttribute("data-live-section") === section;
+            t.classList.toggle("on", on);
+            t.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          var box = el("live-detail");
+          if (!box) return;
+          var nowMin = liveNowMinDhaka();
+          var today = liveExamsToday().filter(function (x) { return x.section === section; });
+          var html = "";
+          if (!today.length) {
+            html = '<p class="live-empty">আজ এই বিভাগের লাইভ এক্সাম নেই।</p>';
+          } else {
+            today.forEach(function (x) {
+              var st = liveStateFor(x, nowMin);
+              html += '<div class="live-row">';
+              if (st === "live") {
+                html += '<span class="live-dot blink"></span><span class="live-class">' + esc(LIVE_SECTION_BN[x.section] || x.section) + '</span>' +
+                  '<span class="live-text"><strong>live exam</strong> — ' + esc(x.title) +
+                  "<br>আজ " + liveTimeRangeBn(x.start, x.end) + " • সময় বাকি: " + liveCountdownBn(liveHhmmToMin(x.end) - nowMin) + "</span>";
+                if (liveDone(x.id)) {
+                  html += '<span class="live-done">আপনি এই এক্সাম দিয়ে ফেলেছেন</span>';
+                } else {
+                  html += '<button class="btn btn-solid btn-sm" type="button" data-live-join="' + esc(x.id) + '">এখনই দিন</button>';
+                }
+              } else if (st === "upcoming") {
+                html += '<span class="live-dot"></span><span class="live-class">' + esc(LIVE_SECTION_BN[x.section] || x.section) + '</span>' +
+                  '<span class="live-text">' + esc(x.title) +
+                  "<br>আজ " + liveTimeRangeBn(x.start, x.end) + " • শুরু হতে আর " + liveCountdownBn(liveHhmmToMin(x.start) - nowMin) + "</span>" +
+                  '<span class="live-wait">শুরু হয়নি</span>';
+              } else {
+                html += '<span class="live-dot"></span><span class="live-class">' + esc(LIVE_SECTION_BN[x.section] || x.section) + '</span>' +
+                  '<span class="live-text">' + esc(x.title) +
+                  "<br>আজ " + liveTimeRangeBn(x.start, x.end) + " • সময় শেষ — আজকের এক্সাম শেষ হয়েছে</span>" +
+                  '<button class="btn btn-ghost btn-sm" type="button" data-live-practice="' + esc(x.id) + '">অনুশীলনী হিসেবে দিন</button>';
+              }
+              html += "</div>";
+            });
+          }
+          box.innerHTML = html;
+          var next = liveNextExam();
+          var nextEl = el("live-next");
+          if (nextEl) {
+            if (next) {
+              nextEl.hidden = false;
+              nextEl.textContent = "পরের এক্সাম: " + liveDateBn(next.date) + ", " + (LIVE_SECTION_BN[next.section] || next.section) + ", " + liveTimeBn(next.start);
+            } else nextEl.hidden = true;
+          }
+          liveRenderLines();
+        }
+        function liveMsg(text) {
+          var box = el("live-detail");
+          if (!box) return;
+          var old = el("live-msg");
+          if (old) old.parentNode.removeChild(old);
+          var p = document.createElement("p");
+          p.className = "live-msg"; p.id = "live-msg"; p.setAttribute("role", "status");
+          p.textContent = text;
+          box.parentNode.insertBefore(p, box.nextSibling);
+        }
+
+        /* ---------- সার্ভার যাচাই + ঢোকা ---------- */
+        function liveCheckServer(examId, cb) {
+          admFetchWithTimeout(LB_SCRIPT_URL + "?action=live-check&examId=" + encodeURIComponent(examId), {}, 10000)
+            .then(function (res) { return res.json(); })
+            .then(function (data) { cb(data); }, function () { cb(null); });
+        }
+        function liveJoin(examId) {
+          if (liveDone(examId)) { liveMsg("আপনি এই এক্সাম দিয়ে ফেলেছেন।"); return; }
+          liveMsg("এক্সাম খোলা আছে কি না দেখা হচ্ছে…");
+          liveCheckServer(examId, function (data) {
+            if (!data) { liveMsg("ইন্টারনেট দেখে আবার চেষ্টা করুন।"); return; }
+            if (!data.ok) { liveMsg("এই এক্সাম পাওয়া যায়নি।"); return; }
+            if (!data.open) {
+              liveMsg(data.reason === "not_started" ? "এক্সাম এখনো শুরু হয়নি।"
+                : data.reason === "ended" ? "সময় শেষ — আজকের এক্সাম শেষ হয়েছে।"
+                : data.reason === "cancelled" ? "এই এক্সাম বাতিল করা হয়েছে।"
+                : "এক্সাম এখন খোলা নেই।");
+              return;
+            }
+            var exam = null;
+            liveSchedule().forEach(function (x) { if (x.id === examId) exam = x; });
+            if (!exam) { liveMsg("এই এক্সাম পাওয়া যায়নি।"); return; }
+            liveResolveQuestions(exam, function (qs, missing) {
+              if (!qs.length) { liveMsg("এই এক্সামের প্রশ্ন পাওয়া যায়নি — পরে আবার চেষ্টা করুন।"); return; }
+              var detail = toBn(qs.length) + "টি প্রশ্ন • লাইভ এক্সাম";
+              lbEnsureName({ section: exam.section, name: exam.title }, exam.title, function () {
+                beginLiveQuiz(exam, qs, data.minutesLeft || qs.length, false);
+              }, detail);
+            });
+          });
+        }
+
+        /* ---------- জানালা শেষে: অনুশীলনী হিসেবে ---------- */
+        function livePractice(examId) {
+          var exam = null;
+          liveSchedule().forEach(function (x) { if (x.id === examId) exam = x; });
+          if (!exam) { liveMsg("এই এক্সাম পাওয়া যায়নি।"); return; }
+          liveResolveQuestions(exam, function (qs) {
+            if (!qs.length) { liveMsg("এই এক্সামের প্রশ্ন পাওয়া যায়নি — পরে আবার চেষ্টা করুন।"); return; }
+            var detail = toBn(qs.length) + "টি প্রশ্ন • অনুশীলনী";
+            lbEnsureName({ section: exam.section, name: exam.title }, exam.title + " — অনুশীলনী", function () {
+              beginLiveQuiz(exam, qs, qs.length, true);
+            }, detail, "নাম লিখুন — ফলাফল শুধু এখানেই দেখাবে, লিডারবোর্ডে যাবে না।");
+          });
+        }
+
+        /* ---------- প্রশ্ন মেলানো ----------
+           ব্যাংকের প্রশ্নের পরিচয়: বিভাগ:বিষয়:অধ্যায়:নম্বর:চিহ্ন
+           (চিহ্ন = প্রশ্নের লেখার প্রথম ৪০ অক্ষর, ফাঁকা গুছিয়ে)।
+           অ্যাডমিনের লেখা প্রশ্নের পরিচয়: L-<examId>-<n> —
+           "লাইভ প্রশ্ন" ট্যাব থেকে আসে। */
+        function liveFingerprint(stem) {
+          return String(stem || "").replace(/\s+/g, " ").trim().slice(0, 40);
+        }
+        function liveParsePickId(id) {
+          var parts = String(id || "").split(":");
+          if (parts.length < 5) return null;
+          return {
+            section: parts[0], subject: parts[1], chapter: parts[2],
+            num: parseInt(parts[3], 10) || 0,
+            fingerprint: parts.slice(4).join(":")
+          };
+        }
+        function liveBuildQuestionFromRow(row) {
+          var q = sheetBuildQuestion(row);
+          if (!q) return null;
+          q.e = (row["ব্যাখ্যা"] || "").trim();
+          return q;
+        }
+        function liveResolveQuestions(exam, cb) {
+          var ids = exam.pickIds.split(",").map(function (s) { return s.trim(); }).filter(function (s) { return !!s; });
+          var bankIds = [], newIds = [];
+          ids.forEach(function (id) {
+            if (id.indexOf("L-") === 0) newIds.push(id); else bankIds.push(id);
+          });
+          /* অ্যাডমিনের লেখা প্রশ্ন — "লাইভ প্রশ্ন" ট্যাব থেকে */
+          var liveQ = (typeof sheetData !== "undefined" && sheetData.liveq) || [];
+          var newById = {};
+          liveQ.forEach(function (r) {
+            if (String(r["পরীক্ষার আইডি"] || "") === exam.id) newById[r["আইডি"] || ""] = r;
+          });
+          var resolved = {}, missing = 0, pending = 0, finished = false;
+          function done() {
+            if (finished) return;
+            finished = true;
+            var out = [];
+            ids.forEach(function (id) {
+              if (resolved[id]) out.push(resolved[id]);
+            });
+            cb(out.map(withShuffledOptions), missing);
+          }
+          /* ব্যাংকের প্রশ্ন — বিভাগ অনুযায়ী ব্যাংক লোড করে মেলানো */
+          var bySection = {};
+          bankIds.forEach(function (id) {
+            var p = liveParsePickId(id);
+            if (!p) { missing += 1; return; }
+            (bySection[p.section] = bySection[p.section] || []).push({ id: id, p: p });
+          });
+          var sections = Object.keys(bySection);
+          newIds.forEach(function (id) {
+            var q = newById[id] ? liveBuildQuestionFromRow(newById[id]) : null;
+            if (q) resolved[id] = q; else missing += 1;
+          });
+          if (!sections.length) { done(); return; }
+          pending = sections.length;
+          sections.forEach(function (sec) {
+            /* loadBank সরাসরি ব্যবহার — needBank লোড ব্যর্থ হলে
+               কখনো ফেরত ডাকে না, তাতে এক্সাম আটকে যেত। */
+            loadBank(sec, function (ok) {
+              if (ok) {
+                var bank = bankData({ section: sec });
+                bySection[sec].forEach(function (item) {
+                  var q = liveResolveBankQuestion(bank, item.p);
+                  if (q) resolved[item.id] = q; else missing += 1;
+                });
+              } else {
+                missing += bySection[sec].length;
+              }
+              pending -= 1;
+              if (pending === 0) done();
+            }, true);
+          });
+        }
+        function liveResolveBankQuestion(bank, p) {
+          if (!bank) return null;
+          var subs = sheetAllSubjects();
+          var subj = null;
+          subs.forEach(function (entry) {
+            if (entry.bank === p.section && bankIdOf(entry.s) === p.subject) subj = entry.s;
+          });
+          if (!subj || !subj.chapters) return null;
+          var chIdx = -1;
+          subj.chapters.forEach(function (ch, idx) {
+            if (chNumOf(subj, idx) === parseInt(p.chapter.replace(/^ch/, ""), 10)) chIdx = idx;
+          });
+          if (chIdx < 0) return null;
+          var pool = (bank[bankIdOf(subj)] || {})[chKeyOf(subj, chIdx)] || [];
+          if (!pool.length) return null;
+          var cand = pool[p.num - 1] || null;
+          if (cand && liveFingerprint(cand.q) === p.fingerprint) return liveCopyBankQ(cand);
+          for (var i = 0; i < pool.length; i++) {
+            if (liveFingerprint(pool[i].q) === p.fingerprint) return liveCopyBankQ(pool[i]);
+          }
+          return null;
+        }
+        function liveCopyBankQ(q) {
+          var copy = { q: q.q, o: q.o.slice(), a: q.a, t: q.t || "" };
+          if (q.e) copy.e = q.e;
+          if (q.fig) copy.fig = q.fig;
+          return copy;
+        }
+
+        /* ---------- এক্সাম শুরু ---------- */
+        function beginLiveQuiz(exam, qs, minutesLeft, practice) {
+          var subject = { section: exam.section, id: "live", name: exam.title };
+          beginQuiz(subject, {
+            title: exam.title + (practice ? " — অনুশীলনী" : ""),
+            label: exam.title,
+            mode: practice ? "লাইভ এক্সামের প্রশ্ন • অনুশীলনী" : "লাইভ এক্সাম • " + toBn(qs.length) + "টি প্রশ্ন",
+            qs: qs,
+            cfg: { kind: "live", examId: exam.id, section: exam.section, practice: !!practice, windowLeftMin: minutesLeft }
+          });
+          if (!practice && minutesLeft < 10) {
+            el("quiz-rule").textContent += " সময় প্রায় শেষ — মাত্র " + toBn(minutesLeft) + " মিনিট বাকি।";
+          }
+        }
+
+        /* ---------- কার্ড + ভিউয়ের তার (init) ---------- */
+        (function liveInit() {
+          var card = el("live-card");
+          if (card) card.addEventListener("click", function () { liveOpenDetail(); });
+          var tabs = document.querySelectorAll("#live-tabs .live-tab");
+          tabs.forEach(function (t) {
+            t.addEventListener("click", function () { liveRenderDetail(t.getAttribute("data-live-section")); });
+          });
+          document.addEventListener("click", function (e) {
+            var j = e.target && e.target.closest ? e.target.closest("[data-live-join]") : null;
+            if (j) { liveJoin(j.getAttribute("data-live-join")); return; }
+            var pr = e.target && e.target.closest ? e.target.closest("[data-live-practice]") : null;
+            if (pr) { livePractice(pr.getAttribute("data-live-practice")); }
+          });
+          if (typeof sheetData !== "undefined" && sheetData.live) { liveRenderCard(); liveRenderLines(); }
+          if (liveCardTimer) clearInterval(liveCardTimer);
+          liveCardTimer = setInterval(function () {
+            liveRenderCard();
+            if (el("view-live") && !el("view-live").hidden) liveRenderDetail(liveDetailSection);
+            else liveRenderLines();
+          }, 30000);
+          document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) {
+              liveRenderCard();
+              if (el("view-live") && !el("view-live").hidden) liveRenderDetail(liveDetailSection);
+            }
+          });
+        })();
+/* ============================================================
+   লাইভ এক্সাম — #admin-এর ফর্ম (live-admin.js — স্টেজড কোড)
+   বসানোর জায়গা: index.html-এর মূল <script>-এর ভেতরে,
+   live-card.js ব্লকের ঠিক পরে (LB_SCRIPT_URL-এর কাছে)।
+   `admGetPw`, `admFetchWithTimeout`, `sheetAllSubjects`,
+   `bankIdOf`, `chKeyOf`, `chNumOf`, `bankData`, `loadBank`,
+   `liveFingerprint`, `liveSchedule`, `liveDateBn`,
+   `liveTimeRangeBn`, `liveTodayDhaka` — আগের ফাংশনই
+   ব্যবহার হয়।
+
+   চুক্তি (সার্ভারের সাথে — apps-script-live.js দেখুন):
+   - নতুন প্রশ্নের আইডি `L-<examId>-<n>` — n = বাছাই করা
+     তালিকায় নতুন প্রশ্নগুলোর ক্রম (১ থেকে)। পাতা আর
+     সার্ভার একই ক্রমে একই আইডি বানায়; `newQuestions`
+     অ্যারে সেই একই ক্রমে পাঠানো হয়।
+   - `newQuestions`-এর প্রতিটি: {stem, label, opts[4],
+     answer (0–3 index), explanation}। সার্ভার শিটে
+     "সঠিক উত্তর" কলামে ক/খ/গ/ঘ লেখে।
+   - বিভাগ অনুযায়ী ব্যাংক: SSC → SSC ব্যাংক, HSC → HSC
+     ব্যাংক, BCS → BCS ব্যাংক, Admission → ব্যাংক নেই
+     (শুধু নতুন প্রশ্ন লিখে এক্সাম করা যায়)।
+   ============================================================ */
+
+        var liveAdm = { section: "ssc", subject: null, chIdx: 0, shown: 50, query: "", picked: [], saveArmed: false, editingId: "" };
+
+        function liveAdmStatus(text, kind) {
+          var m = el("live-status");
+          if (!m) return;
+          m.textContent = text || "";
+          m.className = "adm-status" + (kind ? " " + kind : "");
+        }
+        function liveAdmExamId(date, section) {
+          return "LV-" + String(date || "").replace(/-/g, "") + "-" + section;
+        }
+        function liveAdmSubjectsFor(section) {
+          return sheetAllSubjects().filter(function (entry) { return entry.bank === section; });
+        }
+
+        /* ---------- বাছাই করা তালিকা ---------- */
+        function liveAdmPickedCount() {
+          el("live-picked-count").textContent = toBn(liveAdm.picked.length);
+        }
+        function liveAdmRenderPicked() {
+          var box = el("live-picked-list");
+          if (!box) return;
+          liveAdmPickedCount();
+          var html = "";
+          liveAdm.picked.forEach(function (item, i) {
+            html += '<div class="live-picked-item"><span class="live-picked-text">' + toBn(i + 1) + ". " + esc(item.text) +
+              (item.kind === "new" ? ' <span class="live-new-tag">নতুন</span>' : "") + "</span>" +
+              '<span class="live-picked-btns">' +
+              '<button type="button" data-live-up="' + i + '" title="ওপরে">↑</button>' +
+              '<button type="button" data-live-down="' + i + '" title="নিচে">↓</button>' +
+              '<button type="button" data-live-del="' + i + '" title="মুছুন">×</button>' +
+              "</span></div>";
+          });
+          box.innerHTML = html || '<p class="live-picked-empty">এখনো কোনো প্রশ্ন বাছা হয়নি।</p>';
+        }
+        function liveAdmPickId(item) {
+          if (item.kind !== "bank") return null;
+          return item.id;
+        }
+        function liveAdmAddBankPick(id, stem) {
+          var exists = liveAdm.picked.some(function (p) { return p.kind === "bank" && p.id === id; });
+          if (exists) return;
+          liveAdm.picked.push({ kind: "bank", id: id, text: stem });
+          liveAdmRenderPicked();
+        }
+        function liveAdmRemoveBankPick(id) {
+          liveAdm.picked = liveAdm.picked.filter(function (p) { return !(p.kind === "bank" && p.id === id); });
+          liveAdmRenderPicked();
+        }
+
+        /* ---------- প্রশ্নের তালিকা (ব্যাংক থেকে) ---------- */
+        function liveAdmRenderSubjects() {
+          var sel = el("live-pick-subject");
+          var subs = liveAdmSubjectsFor(liveAdm.section);
+          sel.innerHTML = "";
+          subs.forEach(function (entry, i) {
+            var o = document.createElement("option");
+            o.value = String(i);
+            o.textContent = entry.s.name;
+            sel.appendChild(o);
+          });
+          var note = el("live-pick-note");
+          var picker = el("live-picker");
+          if (!subs.length) {
+            note.hidden = false;
+            note.textContent = "এই বিভাগের প্রশ্নব্যাংক এখনো তৈরি হয়নি — নিচে “নতুন প্রশ্ন লিখুন” দিয়ে প্রশ্ন লিখে এক্সাম করুন।";
+            sel.disabled = true;
+            el("live-pick-chapter").disabled = true;
+            el("live-pick-search").disabled = true;
+            el("live-pick-list").innerHTML = "";
+            el("live-pick-more").hidden = true;
+            liveAdm.subject = null;
+            return;
+          }
+          note.hidden = true;
+          sel.disabled = false;
+          el("live-pick-chapter").disabled = false;
+          el("live-pick-search").disabled = false;
+          liveAdm.subject = subs[0].s;
+          liveAdmRenderChapters();
+        }
+        function liveAdmRenderChapters() {
+          var sel = el("live-pick-chapter");
+          var s = liveAdm.subject;
+          sel.innerHTML = "";
+          (s.chapters || []).forEach(function (ch, i) {
+            var o = document.createElement("option");
+            o.value = String(i);
+            o.textContent = "অধ্যায় " + toBn(chNumOf(s, i)) + ": " + ch[0];
+            sel.appendChild(o);
+          });
+          liveAdm.chIdx = 0;
+          liveAdm.shown = 50;
+          liveAdmRenderList();
+        }
+        function liveAdmRenderList() {
+          var box = el("live-pick-list");
+          var s = liveAdm.subject;
+          if (!s) { box.innerHTML = ""; return; }
+          var bank = bankData({ section: liveAdm.section });
+          var pool = (bank[bankIdOf(s)] || {})[chKeyOf(s, liveAdm.chIdx)] || [];
+          var q = liveAdm.query.trim();
+          var items = [];
+          pool.forEach(function (question, i) {
+            if (q && question.q.indexOf(q) === -1) return;
+            items.push({ question: question, num: i + 1 });
+          });
+          var shown = items.slice(0, liveAdm.shown);
+          var html = "";
+          shown.forEach(function (it) {
+            var id = liveAdm.section + ":" + bankIdOf(s) + ":" + chKeyOf(s, liveAdm.chIdx) + ":" + it.num + ":" + liveFingerprint(it.question.q);
+            var checked = liveAdm.picked.some(function (p) { return p.kind === "bank" && p.id === id; });
+            html += '<label class="live-pick-item"><input type="checkbox" data-live-pick="' + esc(id) + '"' +
+              (checked ? " checked" : "") + '> <span>' + toBn(it.num) + ". " + esc(it.question.q) + "</span></label>";
+          });
+          box.innerHTML = html || '<p class="live-picked-empty">এই অধ্যায়ে কোনো প্রশ্ন পাওয়া যায়নি।</p>';
+          el("live-pick-more").hidden = items.length <= liveAdm.shown;
+        }
+
+        /* ---------- নতুন প্রশ্নের ফর্ম ---------- */
+        function liveAdmAddNewQ() {
+          var stem = el("live-nq-stem").value.trim();
+          var opts = [0, 1, 2, 3].map(function (i) { return el("live-nq-o" + i).value.trim(); });
+          var ans = 0;
+          document.querySelectorAll('input[name="live-nq-a"]').forEach(function (r) { if (r.checked) ans = parseInt(r.value, 10); });
+          if (!stem) { liveAdmStatus("প্রশ্ন লিখুন।", "err"); el("live-nq-stem").focus(); return; }
+          for (var i = 0; i < 4; i++) {
+            if (!opts[i]) { liveAdmStatus("চারটা অপশনই লিখুন।", "err"); el("live-nq-o" + i).focus(); return; }
+          }
+          liveAdm.picked.push({
+            kind: "new",
+            text: stem.slice(0, 60) + (stem.length > 60 ? "…" : ""),
+            data: { stem: stem, label: el("live-nq-label").value.trim(), opts: opts, answer: ans, explanation: el("live-nq-exp").value.trim() }
+          });
+          el("live-nq-stem").value = "";
+          el("live-nq-label").value = "";
+          [0, 1, 2, 3].forEach(function (i) { el("live-nq-o" + i).value = ""; });
+          el("live-nq-exp").value = "";
+          el("live-newq").hidden = true;
+          liveAdmRenderPicked();
+          liveAdmStatus("নতুন প্রশ্ন বাছাই করা তালিকায় যোগ হয়েছে।");
+        }
+
+        /* ---------- সংরক্ষণ ---------- */
+        function liveAdmSave() {
+          if (!admGetPw()) {
+            liveAdmStatus("আগে ওপরে পাসওয়ার্ড লিখে “মনে রাখুন” চাপুন।", "err");
+            admFocusPw();
+            return;
+          }
+          var date = el("live-date").value;
+          var section = el("live-section").value;
+          var title = el("live-title").value.trim();
+          var start = el("live-start").value, end = el("live-end").value;
+          if (!date) { liveAdmStatus("তারিখ বাছুন।", "err"); return; }
+          if (!title) { liveAdmStatus("শিরোনাম লিখুন।", "err"); return; }
+          if (!start || !end) { liveAdmStatus("শুরু আর শেষের সময় বাছুন।", "err"); return; }
+          var sMin = liveHhmmToMin(start), eMin = liveHhmmToMin(end);
+          if (eMin <= sMin) { liveAdmStatus("শেষের সময় শুরুর পরে হতে হবে।", "err"); return; }
+          var windowMin = eMin - sMin;
+          if (windowMin < 15 || windowMin > 120) { liveAdmStatus("জানালা ১৫ মিনিট থেকে ২ ঘণ্টার মধ্যে হতে হবে।", "err"); return; }
+          if (!liveAdm.picked.length) { liveAdmStatus("অন্তত ১টি প্রশ্ন বাছুন।", "err"); return; }
+          if (liveAdm.picked.length > windowMin) {
+            liveAdmStatus("প্রশ্নের সংখ্যা জানালার মিনিটের বেশি হতে পারবে না — " + toBn(windowMin) + " মিনিটের জানালায় সর্বোচ্চ " + toBn(windowMin) + "টি প্রশ্ন।", "err");
+            return;
+          }
+          var examId = liveAdmExamId(date, section);
+          var dup = liveSchedule().some(function (x) { return x.id === examId && x.status === "চালু" && x.id !== liveAdm.editingId; });
+          if (dup && !liveAdm.saveArmed) {
+            liveAdm.saveArmed = true;
+            el("live-save").textContent = "নিশ্চিত — আগেরটা বদলে সংরক্ষণ করুন";
+            liveAdmStatus("ওই দিনে এই বিভাগের এক্সাম আগেই আছে — সংরক্ষণ করলে আগেরটা বদলে যাবে।", "err");
+            return;
+          }
+          /* নতুন প্রশ্নের আইডি: বাছাই করা তালিকায় নতুন প্রশ্নের ক্রমে */
+          var pickIds = [], news = [], nCount = 0;
+          liveAdm.picked.forEach(function (item) {
+            if (item.kind === "bank") pickIds.push(item.id);
+            else {
+              nCount += 1;
+              pickIds.push("L-" + examId + "-" + nCount);
+              news.push(item.data);
+            }
+          });
+          liveAdmStatus("সংরক্ষণ হচ্ছে…");
+          el("live-save").disabled = true;
+          admFetchWithTimeout(ADMIN_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "live-save", password: admGetPw(),
+              exam: { id: examId, date: date, "class": section, title: title, start: start, end: end, pickIds: pickIds, status: "চালু" },
+              newQuestions: news
+            })
+          }, 20000).then(function (res) { return res.json(); }).then(function (data) {
+            el("live-save").disabled = false;
+            if (!data || !data.ok) {
+              if (data && data.error === "wrong_password") {
+                admClearPw(); admPwRefresh();
+                liveAdmStatus("ভুল পাসওয়ার্ড, আবার চেষ্টা করুন।", "err");
+                admFocusPw();
+              } else if (data && data.error === "too_many_questions") {
+                liveAdmStatus("প্রশ্নের সংখ্যা জানালার মিনিটের বেশি হতে পারবে না।", "err");
+              } else if (data && data.error === "bad_window") {
+                liveAdmStatus("শেষের সময় শুরুর পরে হতে হবে (১৫ মিনিট–২ ঘণ্টা)।", "err");
+              } else if (data && data.error === "no_questions") {
+                liveAdmStatus("অন্তত ১টি প্রশ্ন বাছুন।", "err");
+              } else if (data && data.error === "empty_title") {
+                liveAdmStatus("শিরোনাম লিখুন।", "err");
+              } else {
+                liveAdmStatus("সংরক্ষণ হয়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।", "err");
+              }
+              return;
+            }
+            liveAdm.saveArmed = false;
+            liveAdm.editingId = "";
+            el("live-save").textContent = "এক্সাম সংরক্ষণ করুন";
+            liveAdmStatus("সংরক্ষিত হয়েছে ✓ — আজকের নোটিসে ১ ঘণ্টার মধ্যে দেখা যাবে।");
+            liveAdmRenderList();
+          }, function () {
+            el("live-save").disabled = false;
+            liveAdmStatus("সংরক্ষণ হয়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।", "err");
+          });
+        }
+
+        /* ---------- আগামী এক্সামের তালিকা ---------- */
+        function liveAdminRenderList() {
+          var t = el("live-list");
+          if (!t) return;
+          var rows = liveSchedule();
+          var today = liveTodayDhaka();
+          rows = rows.filter(function (x) { return x.date >= today; });
+          rows.sort(function (a, b) { return (a.date + a.start) < (b.date + b.start) ? -1 : 1; });
+          var h = "<tr><th>তারিখ</th><th>বিভাগ</th><th>শিরোনাম</th><th>সময়</th><th>প্রশ্ন</th><th>অবস্থা</th><th></th></tr>";
+          if (!rows.length) { t.innerHTML = h + '<tr><td colspan="7">আগামী কোনো লাইভ এক্সাম নেই।</td></tr>'; return; }
+          var html = h;
+          rows.forEach(function (x) {
+            var n = x.pickIds ? x.pickIds.split(",").filter(function (s) { return s.trim(); }).length : 0;
+            html += "<tr><td>" + esc(liveDateBn(x.date)) + "</td><td>" + esc(LIVE_SECTION_BN[x.section] || x.section) + "</td><td>" +
+              esc(x.title) + "</td><td>" + esc(liveTimeRangeBn(x.start, x.end)) + "</td><td>" + toBn(n) + "</td><td>" +
+              esc(x.status) + "</td><td>" +
+              '<button class="btn btn-ghost btn-sm" type="button" data-live-edit="' + esc(x.id) + '">বদলান</button>' +
+              (x.status === "চালু" ? ' <button class="btn btn-ghost btn-sm" type="button" data-live-cancel="' + esc(x.id) + '">বাতিল করুন</button>' : "") +
+              "</td></tr>";
+          });
+          t.innerHTML = html;
+        }
+        function liveAdmEdit(examId) {
+          var exam = null;
+          liveSchedule().forEach(function (x) { if (x.id === examId) exam = x; });
+          if (!exam) return;
+          el("live-date").value = exam.date;
+          el("live-section").value = exam.section;
+          liveAdm.section = exam.section;
+          el("live-title").value = exam.title;
+          el("live-start").value = exam.start;
+          el("live-end").value = exam.end;
+          liveAdm.editingId = examId;
+          liveAdm.saveArmed = false;
+          el("live-save").textContent = "এক্সাম সংরক্ষণ করুন";
+          liveAdmRenderSubjects();
+          /* বাছাই করা প্রশ্ন আবার ভরে নেওয়া — ব্যাংকের প্রশ্নের
+             লেখা ব্যাংক থেকে, নতুন প্রশ্ন "লাইভ প্রশ্ন" ট্যাব থেকে। */
+          var ids = exam.pickIds.split(",").map(function (s) { return s.trim(); }).filter(function (s) { return !!s; });
+          var liveQ = (typeof sheetData !== "undefined" && sheetData.liveq) || [];
+          var newById = {};
+          liveQ.forEach(function (r) { if (String(r["পরীক্ষার আইডি"] || "") === examId) newById[r["আইডি"] || ""] = r; });
+          liveAdm.picked = [];
+          var bankIds = ids.filter(function (id) { return id.indexOf("L-") !== 0; });
+          /* নতুন প্রশ্নগুলো আগে গুছিয়ে রাখা হয়, তারপর ব্যাংক
+             লোড হলে pickIds-এর আসল ক্রমেই তালিকা সাজানো হয়। */
+          var newItems = {};
+          ids.forEach(function (id) {
+            if (id.indexOf("L-") !== 0) return;
+            var row = newById[id];
+            if (!row) return;
+            var opts = [(row["ক"] || "").trim(), (row["খ"] || "").trim(), (row["গ"] || "").trim(), (row["ঘ"] || "").trim()];
+            newItems[id] = {
+              kind: "new",
+              text: (row["প্রশ্ন"] || "").slice(0, 60),
+              data: { stem: (row["প্রশ্ন"] || "").trim(), label: (row["বোর্ড/স্কুল"] || "").trim(), opts: opts,
+                answer: sheetAnswerIndex(row["সঠিক উত্তর"], opts), explanation: (row["ব্যাখ্যা"] || "").trim() }
+            };
+          });
+          if (!bankIds.length) {
+            ids.forEach(function (id) { if (newItems[id]) liveAdm.picked.push(newItems[id]); });
+            liveAdmRenderPicked();
+            liveAdmStatus("এক্সাম ফর্মে ভরা হয়েছে — বদলে সংরক্ষণ করুন।");
+            return;
+          }
+          loadBank(exam.section, function () {
+            var bank = bankData({ section: exam.section });
+            ids.forEach(function (id) {
+              if (newItems[id]) { liveAdm.picked.push(newItems[id]); return; }
+              var p = liveParsePickId(id);
+              var q = p ? liveResolveBankQuestion(bank, p) : null;
+              liveAdm.picked.push({ kind: "bank", id: id, text: q ? q.q.slice(0, 60) : id });
+            });
+            liveAdmRenderPicked();
+            liveAdmRenderList();
+            liveAdmStatus("এক্সাম ফর্মে ভরা হয়েছে — বদলে সংরক্ষণ করুন।");
+          }, true);
+          liveAdmRenderPicked();
+          liveAdmStatus("এক্সাম ফর্মে ভরা হচ্ছে…");
+        }
+        function liveAdmCancel(examId) {
+          if (!admGetPw()) {
+            liveAdmStatus("আগে ওপরে পাসওয়ার্ড লিখে “মনে রাখুন” চাপুন।", "err");
+            admFocusPw();
+            return;
+          }
+          liveAdmStatus("বাতিল করা হচ্ছে…");
+          admFetchWithTimeout(ADMIN_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "live-delete", password: admGetPw(), id: examId })
+          }, 20000).then(function (res) { return res.json(); }).then(function (data) {
+            if (!data || !data.ok) {
+              if (data && data.error === "wrong_password") {
+                admClearPw(); admPwRefresh();
+                liveAdmStatus("ভুল পাসওয়ার্ড, আবার চেষ্টা করুন।", "err");
+                admFocusPw();
+              } else {
+                liveAdmStatus("বাতিল করা যায়নি — আবার চেষ্টা করুন।", "err");
+              }
+              return;
+            }
+            liveAdmStatus("এক্সাম বাতিল করা হয়েছে।");
+            liveAdminRenderList();
+          }, function () {
+            liveAdmStatus("বাতিল করা যায়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।", "err");
+          });
+        }
+
+        /* ---------- ফর্মের তার (init) ---------- */
+        (function liveAdminInit() {
+          if (!el("live-admin")) return;
+          el("live-date").value = liveTodayDhaka();
+          el("live-section").addEventListener("change", function () {
+            liveAdm.section = el("live-section").value;
+            liveAdm.picked = [];
+            liveAdmRenderPicked();
+            liveAdmRenderSubjects();
+          });
+          el("live-pick-subject").addEventListener("change", function () {
+            var subs = liveAdmSubjectsFor(liveAdm.section);
+            liveAdm.subject = subs[parseInt(el("live-pick-subject").value, 10)] || null;
+            liveAdmRenderChapters();
+          });
+          el("live-pick-chapter").addEventListener("change", function () {
+            liveAdm.chIdx = parseInt(el("live-pick-chapter").value, 10) || 0;
+            liveAdm.shown = 50;
+            liveAdmRenderList();
+          });
+          el("live-pick-search").addEventListener("input", function () {
+            liveAdm.query = el("live-pick-search").value;
+            liveAdm.shown = 50;
+            liveAdmRenderList();
+          });
+          el("live-pick-more").addEventListener("click", function () {
+            liveAdm.shown += 50;
+            liveAdmRenderList();
+          });
+          el("live-pick-list").addEventListener("change", function (e) {
+            var cb = e.target && e.target.closest ? e.target.closest("[data-live-pick]") : null;
+            if (!cb) return;
+            var id = cb.getAttribute("data-live-pick");
+            if (cb.checked) {
+              var stem = (cb.parentNode.textContent || "").replace(/^\s*\d+\.\s*/, "").trim();
+              liveAdmAddBankPick(id, stem.slice(0, 60));
+            } else {
+              liveAdmRemoveBankPick(id);
+            }
+          });
+          el("live-picked-list").addEventListener("click", function (e) {
+            var b = e.target && e.target.closest ? e.target.closest("button") : null;
+            if (!b) return;
+            var i;
+            if (b.hasAttribute("data-live-up")) {
+              i = parseInt(b.getAttribute("data-live-up"), 10);
+              if (i > 0) { var t = liveAdm.picked[i - 1]; liveAdm.picked[i - 1] = liveAdm.picked[i]; liveAdm.picked[i] = t; liveAdmRenderPicked(); }
+            } else if (b.hasAttribute("data-live-down")) {
+              i = parseInt(b.getAttribute("data-live-down"), 10);
+              if (i < liveAdm.picked.length - 1) { var t2 = liveAdm.picked[i + 1]; liveAdm.picked[i + 1] = liveAdm.picked[i]; liveAdm.picked[i] = t2; liveAdmRenderPicked(); }
+            } else if (b.hasAttribute("data-live-del")) {
+              i = parseInt(b.getAttribute("data-live-del"), 10);
+              liveAdm.picked.splice(i, 1);
+              liveAdmRenderPicked();
+            }
+          });
+          el("live-picked-clear").addEventListener("click", function () {
+            liveAdm.picked = [];
+            liveAdmRenderPicked();
+          });
+          el("live-new-q").addEventListener("click", function () {
+            el("live-newq").hidden = false;
+            el("live-nq-stem").focus();
+          });
+          el("live-nq-add").addEventListener("click", liveAdmAddNewQ);
+          el("live-nq-cancel").addEventListener("click", function () { el("live-newq").hidden = true; });
+          el("live-save").addEventListener("click", liveAdmSave);
+          el("live-list").addEventListener("click", function (e) {
+            var b = e.target && e.target.closest ? e.target.closest("button") : null;
+            if (!b) return;
+            if (b.hasAttribute("data-live-edit")) liveAdmEdit(b.getAttribute("data-live-edit"));
+            else if (b.hasAttribute("data-live-cancel")) liveAdmCancel(b.getAttribute("data-live-cancel"));
+          });
+          liveAdmRenderSubjects();
+          liveAdmRenderPicked();
+          if (typeof sheetData !== "undefined" && sheetData.live) liveAdminRenderList();
+        })();
         var LB_NAME_KEY = "aebd_name_v1";
         // সাইটে LB_TOP_N নেই — সেরা ১০ শুধু ব্যাকএন্ডে হিসাব হয়; ফলাফলের পাতা data.top রেন্ডার করে না (সিদ্ধান্ত ২)।
 
         function lbTestId(subject, cfg) {
+          if (cfg.kind === "live") return "live:" + cfg.examId;
           var sec = subject.section || "ssc";
           if (cfg.kind === "subject") return sec + ":" + (subject.id || subject.name) + ":final";
           return sec + ":" + (subject.id || subject.name) + ":" + chKeyOf(subject, cfg.chIdx) + ":" + cfg.size;
@@ -24327,15 +25365,15 @@ function drawMathCh14(kind) {
 
         /* নাম মনে থাকলে সাথে সাথে cb() চালায়; না থাকলে #quiz-setup
            নাম-গেট হিসেবে খুলে "পরীক্ষা শুরু করুন" চাপলে cb() চালায়। */
-        function lbEnsureName(subject, title, cb) {
+        function lbEnsureName(subject, title, cb, detail, sub) {
           var saved = lbGetName();
           if (saved) { cb(saved); return; }
           el("setup-title").textContent = title;
-          el("setup-sub").textContent = "পরীক্ষা শুরুর আগে আপনার নাম লিখুন। নাম দিয়েই লিডারবোর্ডে আপনার অবস্থান দেখাবে।";
+          el("setup-sub").textContent = sub || "পরীক্ষা শুরুর আগে আপনার নাম লিখুন। নাম দিয়েই লিডারবোর্ডে আপনার অবস্থান দেখাবে।";
           var box = el("setup-opts"); box.innerHTML = "";
           var b = document.createElement("button");
           b.className = "setup-opt"; b.type = "button";
-          b.innerHTML = '<span class="setup-marks">পরীক্ষা শুরু করুন</span><span class="setup-detail">পূর্ণমান ১০০ • ১০০টি প্রশ্ন</span>';
+          b.innerHTML = '<span class="setup-marks">পরীক্ষা শুরু করুন</span><span class="setup-detail">' + esc(detail || "পূর্ণমান ১০০ • ১০০টি প্রশ্ন") + "</span>";
           b.addEventListener("click", function () {
             var n = lbCleanName(el("player-name").value);
             if (!n) { el("name-err").hidden = false; el("player-name").focus(); return; }
@@ -24350,7 +25388,7 @@ function drawMathCh14(kind) {
 
         function lbSubmitAndShow() {
           var blk = el("lb-block");
-          if (!QZ || !QZ.cfg || (QZ.cfg.kind !== "chapter" && QZ.cfg.kind !== "subject")) { blk.hidden = true; return; }
+          if (!QZ || !QZ.cfg || (QZ.cfg.kind !== "chapter" && QZ.cfg.kind !== "subject" && QZ.cfg.kind !== "live") || (QZ.cfg.kind === "live" && QZ.cfg.practice)) { blk.hidden = true; return; }
           var name = lbGetName();
           if (!name) { blk.hidden = true; return; } // নাম ছাড়া জমা হয় না
           blk.hidden = false;
@@ -24372,6 +25410,7 @@ function drawMathCh14(kind) {
             body: JSON.stringify(payload)
           }, 20000).then(function (res) { return res.json(); }).then(function (data) {
             if (!data || !data.ok) throw new Error("bad_response");
+            if (QZ.cfg.kind === "live" && QZ.attemptId) liveMarkDone(QZ.cfg.examId, QZ.attemptId);
             lbRenderBoard(data);
           }).catch(function () {
             st.textContent = "লিডারবোর্ড এখন দেখা যাচ্ছে না — ইন্টারনেট দেখে আবার চেষ্টা করুন। আপনার স্কোর ওপরে ঠিকই আছে।";
@@ -24616,7 +25655,9 @@ function drawMathCh14(kind) {
             ? qs.length
             : plan.cfg.kind === "subject"
               ? finalExamMinutes(subject, qs.length)
-              : chapterTestMinutes(subject, qs.length, plan.cfg.size);
+              : plan.cfg.kind === "live"
+                ? Math.max(1, Math.min(qs.length, plan.cfg.windowLeftMin || qs.length))
+                : chapterTestMinutes(subject, qs.length, plan.cfg.size);
           QZ = {
             subject: subject, chIdx: plan.cfg.chIdx, qs: qs,
             answers: new Array(qs.length).fill(null),
@@ -24726,7 +25767,7 @@ function drawMathCh14(kind) {
           QZ._lbCorrect = correct; QZ._lbWrong = wrong; QZ._lbSkipped = skipped;
           QZ._lbScore = score; QZ._lbPct = pct; QZ._lbPassed = passed;
           var rp = el("r-pass");
-          if (QZ.cfg.kind === "mistake") {
+          if (QZ.cfg.kind === "mistake" || (QZ.cfg.kind === "live" && QZ.cfg.practice)) {
             rp.hidden = true; /* ভুলের খাতার কুইজ শুধু অনুশীলনী — এখানে পাস/ফেল নেই */
           } else {
             rp.textContent = passed ? "পাস" : "ফেল";
@@ -24742,7 +25783,7 @@ function drawMathCh14(kind) {
              ভুলের খাতার কুইজে রেটিং না-দেওয়া উত্তরগুলো "কঠিন"
              ধরে নিয়ে পরের তারিখ ঠিক হয়। */
           var mkNote = el("r-mistake-note");
-          if (QZ.cfg.kind === "chapter" || QZ.cfg.kind === "subject") {
+          if (QZ.cfg.kind === "chapter" || QZ.cfg.kind === "subject" || QZ.cfg.kind === "live") {
             var mkAdded = collectMistakes();
             el("r-mistake-text").textContent = mkAdded > 0
               ? "এই টেস্টের ভুল ও উত্তর-না-দেওয়া " + toBn(mkAdded) + "টি প্রশ্ন আপনার ভুলের খাতায় যোগ হয়েছে।"
@@ -24768,10 +25809,12 @@ function drawMathCh14(kind) {
               figHtml(q) +
               mineLine +
               '<p class="ok">সঠিক উত্তর: (' + MARKS[q.a] + ") " + optHtml(q.o[q.a]) + "</p>" +
-              '<p class="rt">' + tipsHtml(q.t) + "</p>";
+              '<p class="rt">' + tipsHtml(q.t || "") + "</p>" +
+              (q.e ? '<p class="rt">ব্যাখ্যা: ' + esc(q.e) + "</p>" : "");
             rev.appendChild(item);
           });
 
+          el("btn-again").hidden = (QZ.cfg.kind === "live");
           el("quiz-main").hidden = true;
           el("quiz-result").hidden = false;
           lbSubmitAndShow();
@@ -24849,7 +25892,9 @@ function drawMathCh14(kind) {
           var today = mkTodayStr();
           var chapterLabel = QZ.cfg.kind === "chapter"
             ? "অধ্যায় " + toBn(chNumOf(QZ.subject, QZ.cfg.chIdx)) + ": " + QZ.subject.chapters[QZ.cfg.chIdx][0]
-            : "সব অধ্যায়ের পরীক্ষা";
+            : QZ.cfg.kind === "live"
+              ? QZ.subject.name
+              : "সব অধ্যায়ের পরীক্ষা";
           var added = 0;
           QZ.qs.forEach(function (q, qi) {
             if (QZ.answers[qi] !== null && QZ.answers[qi] === q.a) return;
@@ -25021,11 +26066,13 @@ function drawMathCh14(kind) {
         el("quiz-back").addEventListener("click", function () {
           stopTimer();
           if (QZ && QZ.cfg && QZ.cfg.kind === "mistake") { openMistakesView(); return; }
+          if (QZ && QZ.cfg && QZ.cfg.kind === "live") { showView("view-live"); liveRenderDetail(QZ.cfg.section); return; }
           if (currentSubject) openSubject(currentSubject);
         });
         el("btn-to-chapters").addEventListener("click", function () {
           stopTimer();
           if (QZ && QZ.cfg && QZ.cfg.kind === "mistake") { openMistakesView(); return; }
+          if (QZ && QZ.cfg && QZ.cfg.kind === "live") { showView("view-live"); liveRenderDetail(QZ.cfg.section); return; }
           if (currentSubject) openSubject(currentSubject);
         });
         el("btn-again").addEventListener("click", function () {
