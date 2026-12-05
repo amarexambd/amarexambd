@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-06-nsi-v1" />
+    <meta name="app-build" content="2026-12-06-nsi-fix1" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1910,7 +1910,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-06-nsi-v1";
+          return v || "2026-12-06-nsi-fix1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0 };
@@ -24482,6 +24482,7 @@ function drawMathCh14(kind) {
         }
 
         function tipsHtml(t) {
+          if (!t) return "";
           var parts = t.split(/(\[চিহ্ন: [^\]]+\])/g);
           var out = "";
           parts.forEach(function (p) {
@@ -26236,18 +26237,20 @@ function drawMathCh14(kind) {
         el("btn-open-mistakes").addEventListener("click", function () { openMistakesView(); });
         updateMkBadge();
 
-        el("quiz-back").addEventListener("click", function () {
+        /* টেস্ট সেটআপ / ফলাফল পাতা থেকে অধ্যায়ের তালিকায় ফেরা —
+           currentSubject না থাকলে (যেমন ভুলের খাতা থেকে সরাসরি
+           টেস্টে ঢুকলে) চলমান কুইজের বিষয়, সেটাও না থাকলে হোম —
+           যাতে এই বোতাম কখনো নীরবে কিছু না করে। */
+        function backToChapters() {
           stopTimer();
           if (QZ && QZ.cfg && QZ.cfg.kind === "mistake") { openMistakesView(); return; }
           if (QZ && QZ.cfg && QZ.cfg.kind === "live") { showView("view-live"); liveRenderDetail(QZ.cfg.section); return; }
-          if (currentSubject) openSubject(currentSubject);
-        });
-        el("btn-to-chapters").addEventListener("click", function () {
-          stopTimer();
-          if (QZ && QZ.cfg && QZ.cfg.kind === "mistake") { openMistakesView(); return; }
-          if (QZ && QZ.cfg && QZ.cfg.kind === "live") { showView("view-live"); liveRenderDetail(QZ.cfg.section); return; }
-          if (currentSubject) openSubject(currentSubject);
-        });
+          var s = currentSubject || (QZ && QZ.subject);
+          if (s) { openSubject(s); return; }
+          showView("view-home");
+        }
+        el("quiz-back").addEventListener("click", backToChapters);
+        el("btn-to-chapters").addEventListener("click", backToChapters);
         el("btn-again").addEventListener("click", function () {
           if (!QZ || !QZ.cfg) return;
           if (QZ.cfg.kind === "mistake") startMistakeQuiz();
