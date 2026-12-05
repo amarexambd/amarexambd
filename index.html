@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-06-nsi-fix1" />
+    <meta name="app-build" content="2026-12-06-nsi-fix2" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1910,7 +1910,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-06-nsi-fix1";
+          return v || "2026-12-06-nsi-fix2";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0 };
@@ -24510,9 +24510,17 @@ function drawMathCh14(kind) {
            কোনো প্রশ্ন নেই, সেই অপশনটা দেখানোই হয় না। ফিল্টার বদলালে
            তালিকা নতুন করে সাজিয়ে বর্তমান সার্চটাও আবার চালানো হয়। */
         function buildMcqFilter(qs) {
+          var box = el("mcq-filter");
+          /* সরকারি চাকরি (NSI)-তে বোর্ড/স্কুলের প্রশ্ন আসে না — একটাই
+             ধরনের প্রশ্ন, তাই ফিল্টারটা এখানে দেখানোই হয় না। */
+          if (currentChapter && currentChapter.subject && currentChapter.subject.section === "nsi") {
+            box.hidden = true;
+            box.innerHTML = "";
+            return;
+          }
+          box.hidden = false;
           var counts = { all: qs.length, board: 0, school: 0, general: 0 };
           qs.forEach(function (q) { counts[qGroupOf(q)] += 1; });
-          var box = el("mcq-filter");
           box.innerHTML = "";
           [["all", "সবগুলো"], ["board", "বোর্ড প্রশ্ন"], ["school", "স্কুলের প্রশ্ন"], ["general", "সাধারণ প্রশ্ন"]].forEach(function (d) {
             if (d[0] !== "all" && !counts[d[0]]) return;
@@ -24563,7 +24571,7 @@ function drawMathCh14(kind) {
               '<p class="mcq-q">' + toBn(qi + 1) + ". " + esc(q.q) + "</p>" +
               figHtml(q) +
               '<div class="mcq-opts">' + optsHtml + "</div>" +
-              '<div class="tips">' + tipsHtml(q.t) + "</div>";
+              (q.t ? '<div class="tips">' + tipsHtml(q.t) + "</div>" : "");
             list.appendChild(item);
           });
           el("mcq-empty").hidden = true;
@@ -25983,7 +25991,7 @@ function drawMathCh14(kind) {
               figHtml(q) +
               mineLine +
               '<p class="ok">সঠিক উত্তর: (' + MARKS[q.a] + ") " + optHtml(q.o[q.a]) + "</p>" +
-              '<p class="rt">' + tipsHtml(q.t || "") + "</p>" +
+              (q.t ? '<p class="rt">' + tipsHtml(q.t) + "</p>" : "") +
               (q.e ? '<p class="rt">ব্যাখ্যা: ' + esc(q.e) + "</p>" : "");
             rev.appendChild(item);
           });
