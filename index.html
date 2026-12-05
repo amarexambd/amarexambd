@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-06-nsi-no-chapter" />
+    <meta name="app-build" content="2026-12-06-nsi-labels" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1924,7 +1924,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-06-nsi-no-chapter";
+          return v || "2026-12-06-nsi-labels";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0 };
@@ -3279,9 +3279,9 @@
           var row = document.createElement("div");
           row.className = "chapter-row final-exam-row";
           row.innerHTML =
-            '<div class="ch-info"><span class="ch-num" aria-hidden="true">১০০</span>' +
-            "<div><h3>সব " + (isBcs ? "টপিকের" : "অধ্যায়ের") + " পরীক্ষা — ১০০টি প্রশ্নের পরীক্ষা</h3>" +
-            "<p>পূর্ণমান ১০০ • সব " + (isBcs ? "টপিক" : "অধ্যায়") + " থেকে প্রশ্ন • " + toBn(n) + "টি প্রশ্ন • সময় " + toBn(mins) + " মিনিট</p></div></div>" +
+            '<div class="ch-info"><span class="ch-num" aria-hidden="true">' + toBn(n) + "</span>" +
+            "<div><h3>সব " + (isBcs ? "টপিকের" : "অধ্যায়ের") + " পরীক্ষা — " + toBn(n) + "টি প্রশ্নের পরীক্ষা</h3>" +
+            "<p>পূর্ণমান " + toBn(n) + " • সব " + (isBcs ? "টপিক" : "অধ্যায়") + " থেকে প্রশ্ন • " + toBn(n) + "টি প্রশ্ন • সময় " + toBn(mins) + " মিনিট</p></div></div>" +
             '<div class="ch-actions"><button class="btn btn-solid btn-sm" type="button" data-act="final-exam">পরীক্ষা দিন</button></div>';
           row.querySelector('[data-act="final-exam"]').addEventListener("click", function () { startSubjectExam(s); });
           list.appendChild(row);
@@ -25849,15 +25849,18 @@ function drawMathCh14(kind) {
             if (arr && arr.length) pools.push(arr);
           });
           if (!pools.length) return;
+          var total = 0;
+          pools.forEach(function (p) { total += p.length; });
+          var n = Math.min(100, total);
           lbEnsureName(subject, subject.name + " — সব অধ্যায়ের পরীক্ষা", function () {
             beginQuiz(subject, {
               title: subject.name + " — সব " + (subject.section === "bcs" ? "টপিকের" : "অধ্যায়ের") + " পরীক্ষা",
-              label: subject.name + " — ১০০টি প্রশ্নের পরীক্ষা",
-              mode: "পরীক্ষা • পূর্ণমান ১০০",
-              qs: buildSubjectExamQuestions(pools, 100),
-              cfg: { kind: "subject", size: 100 }
+              label: subject.name + " — " + toBn(n) + "টি প্রশ্নের পরীক্ষা",
+              mode: "পরীক্ষা • পূর্ণমান " + toBn(n),
+              qs: buildSubjectExamQuestions(pools, n),
+              cfg: { kind: "subject", size: n }
             });
-          });
+          }, "পূর্ণমান " + toBn(n) + " • " + toBn(n) + "টি প্রশ্ন");
         }
 
         function beginQuiz(subject, plan) {
