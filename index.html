@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-04-leaderboard" />
+    <meta name="app-build" content="2026-12-05-hsc-ban1-ch1" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1197,7 +1197,7 @@
         </button>
         <div class="sec-head" style="margin-top:22px">
           <h2>HSC — এইচএসসি</h2>
-          <p>প্রথমে সবার জন্য আবশ্যিক বিষয়, তারপর বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা — তিন বিভাগের বিষয়ের তালিকা। HSC-র প্রশ্ন এখনো তৈরি হয়নি, তাই সব বিষয়েই আপাতত "শীঘ্রই আসছে"।</p>
+          <p>প্রথমে সবার জন্য আবশ্যিক বিষয়, তারপর বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা — তিন বিভাগের বিষয়ের তালিকা। বাংলা ১ম পত্রের গদ্য-১ (বাঙ্গালার নব্য লেখকদিগের প্রতি নিবেদন) অধ্যায়ের কুইজ চালু হয়েছে — ৮৪টি প্রশ্ন। বাকি বিষয়গুলোতে আপাতত "শীঘ্রই আসছে"।</p>
         </div>
         <div class="sec-head" style="margin-top:26px">
           <h2 style="font-size:1.12rem">আবশ্যিক বিষয় (সবার জন্য)</h2>
@@ -1528,12 +1528,15 @@
       ];
 
       /* HSC-র বিষয়ের তালিকা — আবশ্যিক বিষয় + তিনটি বিভাগ।
-         HSC-র কোনো প্রশ্ন এখনো তৈরি হয়নি, তাই সব বিষয়েই শুধু
-         "শীঘ্রই আসছে" দেখানো হয় — কোনো অধ্যায় বা সংখ্যা বসানো হয়নি।
-         পরে কোনো বিষয়ের প্রশ্ন তৈরি হলে এখানে ওই বিষয়ে "chapters"
-         যোগ করলেই কুইজ চালু করা যাবে (SSC-র মতো)। */
+         বাংলা ১ম পত্রের প্রথম অধ্যায় (গদ্য-১: বাঙ্গালার নব্য
+         লেখকদিগের প্রতি নিবেদন, ৮৪টি প্রশ্ন) চালু হয়েছে — ওই
+         বিষয়ে "chapters" যোগ করা আছে, বাকি বিষয়গুলোতে শুধু
+         "শীঘ্রই আসছে" দেখানো হয়। পরে কোনো বিষয়ের প্রশ্ন তৈরি
+         হলে এখানে ওই বিষয়ে "chapters" যোগ করলেই কুইজ চালু করা
+         যাবে (SSC-র মতো)। */
       var HSC_COMPULSORY = [
-        "বাংলা ১ম পত্র",
+        { id: "ban1", name: "বাংলা ১ম পত্র", section: "hsc", quiz: true, bankId: "ban1",
+          chapters: [["বাঙ্গালার নব্য লেখকদিগের প্রতি নিবেদন", 84]] },
         "বাংলা ২য় পত্র",
         "ইংরেজি ১ম পত্র",
         "ইংরেজি ২য় পত্র",
@@ -1719,14 +1722,16 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-04-leaderboard";
+          return v || "2026-12-05-hsc-ban1-ch1";
         })();
-        var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION };
-        var bankState = { ssc: 0, bcs: 0 };
-        var bankWaiters = { ssc: [], bcs: [] };
-        var bankUi = { ssc: false, bcs: false };
+        var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION };
+        var bankState = { ssc: 0, bcs: 0, hsc: 0 };
+        var bankWaiters = { ssc: [], bcs: [], hsc: [] };
+        var bankUi = { ssc: false, bcs: false, hsc: false };
         function bankReady(which) {
-          return which === "bcs" ? typeof BCS_QUESTIONS !== "undefined" : typeof SSC_QUESTIONS !== "undefined";
+          if (which === "bcs") return typeof BCS_QUESTIONS !== "undefined";
+          if (which === "hsc") return typeof HSC_QUESTIONS !== "undefined";
+          return typeof SSC_QUESTIONS !== "undefined";
         }
         function bankOverlay(mode) {
           var ov = el("bank-overlay");
@@ -1783,7 +1788,7 @@
         /* পেজ পুরোপুরি খোলার পর ফাঁকে দুটো ব্যাংক আগে থেকে লোড রাখা —
            এতে বিষয়/অধ্যায়ে চাপ দিলে অপেক্ষা করতে হয় না। */
         window.addEventListener("load", function () {
-          var pf = function () { loadBank("ssc", null, true); loadBank("bcs", null, true); };
+          var pf = function () { loadBank("ssc", null, true); loadBank("bcs", null, true); loadBank("hsc", null, true); };
           if (window.requestIdleCallback) requestIdleCallback(pf, { timeout: 5000 });
           else setTimeout(pf, 2500);
         });
@@ -1801,7 +1806,7 @@
         var SHEET_ID = "1LjcHeni6qbj28tSTtvD4qyvQzTH35qnFQ4calXKv6Cs";
         var SHEET_TABS = { menu: "%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%81", lekhya: "%E0%A6%B2%E0%A7%87%E0%A6%96%E0%A6%BE", proshno: "Sheet1" };
         var sheetData = { menu: null, lekhya: null, proshno: null };
-        var sheetAppliedBank = { ssc: false, bcs: false };
+        var sheetAppliedBank = { ssc: false, bcs: false, hsc: false };
         var sheetPendingFinish = null;
         if (!window.google) window.google = {};
         if (!window.google.visualization) window.google.visualization = {};
@@ -2492,6 +2497,7 @@
           SSC_COMPULSORY.forEach(function (s) { out.push({ s: s, bank: "ssc" }); });
           SSC_GROUPS.forEach(function (g) { (g.subjects || []).forEach(function (s) { out.push({ s: s, bank: "ssc" }); }); });
           BCS_SUBJECTS.forEach(function (s) { out.push({ s: s, bank: "bcs" }); });
+          HSC_COMPULSORY.forEach(function (s) { out.push({ s: s, bank: "hsc" }); });
           return out;
         }
         function sheetFindChapter(subjectName, chapterName) {
@@ -2531,7 +2537,9 @@
           if (sheetAppliedBank[which] || !sheetData.proshno) return;
           var bank = which === "bcs"
             ? (typeof BCS_QUESTIONS !== "undefined" ? BCS_QUESTIONS : null)
-            : (typeof SSC_QUESTIONS !== "undefined" ? SSC_QUESTIONS : null);
+            : which === "hsc"
+              ? (typeof HSC_QUESTIONS !== "undefined" ? HSC_QUESTIONS : null)
+              : (typeof SSC_QUESTIONS !== "undefined" ? SSC_QUESTIONS : null);
           if (!bank) return;
           sheetData.proshno.forEach(function (row) {
             var found = sheetFindChapter((row["বিষয়"] || "").trim(), (row["অধ্যায়"] || "").trim());
@@ -2687,6 +2695,11 @@
         function chNumOf(s, idx) { return s.chNums ? s.chNums[idx] : idx + 1; }
         function chKeyOf(s, idx) { return "ch" + chNumOf(s, idx); }
 
+        /* HSC-র ব্যাংক SSC/BCS-র মতোই আলাদা ফাইলে (assets/hsc-questions.js) —
+           HSC_QUESTIONS। section "hsc" হলে ব্যাংক hsc, "bcs" হলে bcs, নইলে ssc। */
+        function bankWhich(s) { return s.section === "bcs" ? "bcs" : s.section === "hsc" ? "hsc" : "ssc"; }
+        function bankData(s) { var w = bankWhich(s); return w === "bcs" ? BCS_QUESTIONS : w === "hsc" ? HSC_QUESTIONS : SSC_QUESTIONS; }
+
         /* SSC-র বিষয়ের কার্ড — আবশ্যিক তালিকা আর বিভাগের পাতা, দুই
            জায়গাতেই একই কার্ড বসে। যেসব বিষয়ে কুইজ চালু, সেগুলোতে
            চাপ দিলে অধ্যায়ের তালিকা খোলে; বাকিগুলোতে "শীঘ্রই আসছে"
@@ -2768,11 +2781,28 @@
         }
 
         /* ---------- HSC subject & group cards ----------
-           HSC-তে এখনো কোনো প্রশ্ন নেই — সব কার্ডেই "শীঘ্রই আসছে",
-           চাপ দিলে ছোট্ট নোট দেখায়। */
+           যেসব বিষয়ে কুইজ চালু (chapters আছে), সেগুলোতে চাপ দিলে
+           অধ্যায়ের তালিকা খোলে; বাকিগুলোতে "শীঘ্রই আসছে", চাপ
+           দিলে ছোট্ট নোট দেখায়। */
         var HSC_GROUP_ICONS = { science: ICON_ATOM, humanities: ICON_BOOK, business: ICON_BRIEFCASE };
 
-        function hscSubjectCard(name, grid, note) {
+        function hscSubjectCard(s, grid, note) {
+          var name = typeof s === "string" ? s : s.name;
+          if (typeof s !== "string" && s.quiz) {
+            var total = subjectTotal(s);
+            var liveBtn = document.createElement("button");
+            liveBtn.className = "card";
+            liveBtn.type = "button";
+            liveBtn.innerHTML =
+              '<span class="card-top"><span class="card-icon" aria-hidden="true">' + ICON_BOOK + '</span>' +
+              '<span class="badge badge-live">কুইজ চালু</span></span>' +
+              "<h3>" + esc(s.name) + "</h3>" +
+              "<p>" + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(total) + "টি প্রশ্ন। " + esc(s.chapters[0][0]) + "-এর কুইজ এখনই দেওয়া যাবে।</p>" +
+              '<span class="open-line">অধ্যায়ের তালিকা ' + ARR + "</span>";
+            liveBtn.addEventListener("click", function () { openSubject(s); });
+            grid.appendChild(liveBtn);
+            return;
+          }
           var btn = document.createElement("button");
           btn.className = "card is-locked";
           btn.type = "button";
@@ -2902,7 +2932,7 @@
           var info =
             '<div class="ch-info"><span class="ch-num" aria-hidden="true">' + toBn(chNumOf(s, idx)) + "</span>" +
             "<div><h3>অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + esc(ch[0]) + (isNewest ? '<span class="badge-new">নতুন</span>' : "") + "</h3>" +
-            "<p>" + toBn(shownCount) + (isBcs ? "টি প্রশ্ন" : "টি বোর্ড প্রশ্ন") + "</p></div></div>";
+            "<p>" + toBn(shownCount) + (isBcs || s.section === "hsc" ? "টি প্রশ্ন" : "টি বোর্ড প্রশ্ন") + "</p></div></div>";
           var row;
           if (hasQuiz) {
             /* যেসব অধ্যায়ের প্রশ্ন আছে, সেগুলোর সারির পাশেই দুটি বোতাম
@@ -2951,16 +2981,17 @@
         }
 
         function openSubject(s) {
-          if (!bankReady(s.section === "bcs" ? "bcs" : "ssc")) { needBank(s.section === "bcs" ? "bcs" : "ssc", function () { openSubject(s); }); return; }
+          if (!bankReady(bankWhich(s))) { needBank(bankWhich(s), function () { openSubject(s); }); return; }
           currentSubject = s;
           var isBcs = s.section === "bcs";
-          var bank = isBcs ? BCS_QUESTIONS : SSC_QUESTIONS;
-          el("subject-back").setAttribute("data-back", isBcs ? "bcs" : "ssc");
-          el("subject-back-label").textContent = isBcs ? "BCS Preliminary বিভাগে ফিরুন" : "SSC বিভাগে ফিরুন";
+          var isHsc = s.section === "hsc";
+          var bank = bankData(s);
+          el("subject-back").setAttribute("data-back", isBcs ? "bcs" : isHsc ? "hsc" : "ssc");
+          el("subject-back-label").textContent = isBcs ? "BCS Preliminary বিভাগে ফিরুন" : isHsc ? "HSC বিভাগে ফিরুন" : "SSC বিভাগে ফিরুন";
           el("subj-title").textContent = s.name;
           var list = el("chapter-list");
           list.innerHTML = "";
-          el("subj-sub").textContent = "মোট " + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(subjectTotal(s)) + (isBcs ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।";
+          el("subj-sub").textContent = "মোট " + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(subjectTotal(s)) + (isBcs || isHsc ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।";
           s.chapters.forEach(function (ch, idx) { addChapterRow(list, s, idx, bank); });
           addFinalExamRow(list, s, bank);
           showView("view-subject");
@@ -2988,6 +3019,7 @@
           SSC_COMPULSORY.forEach(function (s) { addSubject(s, "SSC"); });
           SSC_GROUPS.forEach(function (g) { (g.subjects || []).forEach(function (s) { addSubject(s, "SSC"); }); });
           BCS_SUBJECTS.forEach(function (s) { addSubject(s, "BCS Preliminary"); });
+          HSC_COMPULSORY.forEach(function (s) { addSubject(s, "HSC"); });
         })();
 
         (function initHomeSearch() {
@@ -2999,10 +3031,10 @@
             hideResults();
             input.value = "";
             if (r.kind === "subject") { openSubject(r.s); return; }
-            var which = r.s.section === "bcs" ? "bcs" : "ssc";
+            var which = bankWhich(r.s);
             currentSubject = r.s;
             needBank(which, function () {
-              var bank = which === "bcs" ? BCS_QUESTIONS : SSC_QUESTIONS;
+              var bank = which === "bcs" ? BCS_QUESTIONS : which === "hsc" ? HSC_QUESTIONS : SSC_QUESTIONS;
               if (bank[bankIdOf(r.s)] && bank[bankIdOf(r.s)][chKeyOf(r.s, r.idx)]) openChapter(r.s, r.idx);
               else openSubject(r.s);
             });
@@ -3048,9 +3080,9 @@
         var mcqFilter = "all";
 
         function openChapter(s, idx) {
-          if (!bankReady(s.section === "bcs" ? "bcs" : "ssc")) { needBank(s.section === "bcs" ? "bcs" : "ssc", function () { openChapter(s, idx); }); return; }
+          if (!bankReady(bankWhich(s))) { needBank(bankWhich(s), function () { openChapter(s, idx); }); return; }
           currentChapter = { subject: s, chIdx: idx };
-          var qs = (s.section === "bcs" ? BCS_QUESTIONS : SSC_QUESTIONS)[bankIdOf(s)][chKeyOf(s, idx)];
+          var qs = bankData(s)[bankIdOf(s)][chKeyOf(s, idx)];
           el("chapter-title").textContent = s.name + " — অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + s.chapters[idx][0];
           el("chapter-count").textContent = "মোট " + toBn(qs.length) + "টি প্রশ্ন";
           el("chapter-extra").innerHTML = (s.id === "biology" && idx === 0) ? classChartHtml() : "";
@@ -24269,7 +24301,7 @@ function drawMathCh14(kind) {
         // সাইটে LB_TOP_N নেই — সেরা ১০ শুধু ব্যাকএন্ডে হিসাব হয়; ফলাফলের পাতা data.top রেন্ডার করে না (সিদ্ধান্ত ২)।
 
         function lbTestId(subject, cfg) {
-          var sec = subject.section === "bcs" ? "bcs" : "ssc";
+          var sec = subject.section || "ssc";
           if (cfg.kind === "subject") return sec + ":" + (subject.id || subject.name) + ":final";
           return sec + ":" + (subject.id || subject.name) + ":" + chKeyOf(subject, cfg.chIdx) + ":" + cfg.size;
         }
@@ -24330,7 +24362,7 @@ function drawMathCh14(kind) {
           var payload = {
             action: "submit", name: name, testId: lbTestId(QZ.subject, QZ.cfg),
             label: QZ.label, subject: QZ.subject.name,
-            section: QZ.subject.section === "bcs" ? "bcs" : "ssc",
+            section: QZ.subject.section || "ssc",
             total: QZ.qs.length, correct: QZ._lbCorrect, wrong: QZ._lbWrong,
             skipped: QZ._lbSkipped, score: QZ._lbScore, pct: QZ._lbPct,
             passed: QZ._lbPassed, attemptId: QZ.attemptId
@@ -24505,10 +24537,10 @@ function drawMathCh14(kind) {
         /* অধ্যায়ের "টেস্ট" বোতামে চাপ দিলে পূর্ণমান বাছাইয়ের
            প্যানেল দেখায় — SSC: ৩০/৫০, BCS: ৩০/৫০/১০০। */
         function showTestSetup(subject, chIdx) {
-          if (!bankReady(subject.section === "bcs" ? "bcs" : "ssc")) { needBank(subject.section === "bcs" ? "bcs" : "ssc", function () { showTestSetup(subject, chIdx); }); return; }
+          if (!bankReady(bankWhich(subject))) { needBank(bankWhich(subject), function () { showTestSetup(subject, chIdx); }); return; }
           stopTimer();
           var isBcs = subject.section === "bcs";
-          var pool = (isBcs ? BCS_QUESTIONS : SSC_QUESTIONS)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
+          var pool = bankData(subject)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
           el("setup-title").textContent = subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0];
           el("setup-sub").textContent = "কত নম্বরের টেস্ট দিতে চান, বেছে নিন। প্রতিটা প্রশ্নের জন্য ১ মার্ক।" +
             (isBcs ? " প্রতিটি ভুল উত্তরে −০.২৫ নম্বর কাটা যাবে।" : " ভুল উত্তরে কোনো নম্বর কাটা যাবে না।");
@@ -24544,9 +24576,9 @@ function drawMathCh14(kind) {
         }
 
         function startQuiz(subject, chIdx, size) {
-          if (!bankReady(subject.section === "bcs" ? "bcs" : "ssc")) { needBank(subject.section === "bcs" ? "bcs" : "ssc", function () { startQuiz(subject, chIdx, size); }); return; }
+          if (!bankReady(bankWhich(subject))) { needBank(bankWhich(subject), function () { startQuiz(subject, chIdx, size); }); return; }
           if (!lbGetName()) { showTestSetup(subject, chIdx); return; } // নাম ছাড়া টেস্ট শুরু হয় না — "আবার দিন" পথেও নামের ঘর খুলবে
-          var sourceQs = (subject.section === "bcs" ? BCS_QUESTIONS : SSC_QUESTIONS)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
+          var sourceQs = bankData(subject)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
           beginQuiz(subject, {
             title: subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0],
             label: subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + " (টেস্ট)",
@@ -24559,8 +24591,8 @@ function drawMathCh14(kind) {
         /* বিষয়ের সব অধ্যায়/টপিক মিলিয়ে ১০০টি প্রশ্নের চূড়ান্ত
            পরীক্ষা — আনুপাতিক বণ্টনে প্রতিটি অধ্যায় থেকে প্রশ্ন। */
         function startSubjectExam(subject) {
-          if (!bankReady(subject.section === "bcs" ? "bcs" : "ssc")) { needBank(subject.section === "bcs" ? "bcs" : "ssc", function () { startSubjectExam(subject); }); return; }
-          var bank = (subject.section === "bcs" ? BCS_QUESTIONS : SSC_QUESTIONS)[bankIdOf(subject)] || {};
+          if (!bankReady(bankWhich(subject))) { needBank(bankWhich(subject), function () { startSubjectExam(subject); }); return; }
+          var bank = bankData(subject)[bankIdOf(subject)] || {};
           var pools = [];
           subject.chapters.forEach(function (ch, idx) {
             var arr = bank[chKeyOf(subject, idx)];
