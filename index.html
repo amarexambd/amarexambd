@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-05-ban1-ch5" />
+    <meta name="app-build" content="2026-12-05-admission-v1" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -996,7 +996,7 @@
         <div class="hero-tags" aria-label="পরীক্ষার বিভাগসমূহ">
           <button type="button" data-goto="view-ssc">SSC</button>
           <button type="button" data-goto="view-hsc">HSC</button>
-          <button type="button" data-goto-note="note-admission">ভর্তি পরীক্ষা</button>
+          <button type="button" data-goto="view-admission">ভর্তি পরীক্ষা</button>
           <button type="button" data-goto="view-bcs">BCS প্রিলিমিনারি</button>
           <button type="button" data-goto-note="note-govt">সরকারি চাকরি</button>
           <button type="button" data-goto-note="note-daily">প্রতিদিনের কুইজ</button>
@@ -1054,17 +1054,17 @@
           </span>
         </button>
 
-        <button class="card is-locked" type="button" aria-expanded="false" data-note="note-admission">
+        <button class="card" type="button" id="card-admission">
           <span class="card-top">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
             </span>
-            <span class="badge"><svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>শীঘ্রই আসছে</span>
+            <span class="badge badge-live">চালু হয়েছে</span>
           </span>
           <h3>Admission <span class="en">— ভর্তি পরীক্ষা</span></h3>
-          <p>শীঘ্রই আসছে।</p>
-          <span class="open-line">বিস্তারিত দেখুন
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          <p>মোট <span id="admission-card-total">১,২১৫</span>টি প্রশ্ন।</p>
+          <span class="open-line">বিভাগটি খুলুন
+            <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </span>
         </button>
 
@@ -1141,7 +1141,7 @@
       </div>
 
       <div class="note" id="note-admission" role="status">
-        <strong>Admission বিভাগটি এখন তৈরি হচ্ছে।</strong> এটি হবে সাইটের পরের ধাপগুলোর একটি — খুললেই মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন আর মডেল টেস্ট পাওয়া যাবে। ততক্ষণে অন্য বিভাগ বেছে নিন, অথবা পরে আবার আসুন।
+        <strong>Admission বিভাগটি চালু হয়েছে।</strong> মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন — আইসিটি, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ও উচ্চতর গণিতের মোট ১,২১৫টি প্রশ্ন, বিষয় ও অধ্যায় ধরে কুইজ দেওয়া যাবে।
       </div>
       <div class="note" id="note-govt" role="status">
         <strong>Govt Jobs বিভাগটি এখন তৈরি হচ্ছে।</strong> এটি হবে সাইটের পরের ধাপগুলোর একটি — খুললেই চাকরির পরীক্ষার প্রশ্নব্যাংক আর সাধারণ জ্ঞান প্র্যাকটিস পাওয়া যাবে। ততক্ষণে অন্য বিভাগ বেছে নিন, অথবা পরে আবার আসুন।
@@ -1267,6 +1267,22 @@
         </div>
         <div class="cards" id="hsc-group-subjects"></div>
         <div class="note" id="hsc-group-note" role="status"></div>
+      </main>
+    </div>
+
+    <!-- ================= ADMISSION VIEW ================= -->
+    <div id="view-admission" class="view" hidden>
+      <main class="wrap-main">
+        <button class="back-btn" type="button" data-back="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          হোমপেজে ফিরুন
+        </button>
+        <div class="sec-head" style="margin-top:22px">
+          <h2>Admission — ভর্তি পরীক্ষা</h2>
+          <p>মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন — বিষয় ধরে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে। মোট ১,২১৫টি প্রশ্ন।</p>
+        </div>
+        <div class="cards" id="admission-subjects"></div>
+        <div class="note" id="admission-note" role="status"></div>
       </main>
     </div>
 
@@ -1658,6 +1674,32 @@
         "তথ্য ও যোগাযোগ প্রযুক্তি"
       ];
 
+      /* Admission বিভাগের বিষয়ের তালিকা — HSC বইয়ের ভর্তি-প্রশ্নব্যাংক
+         থেকে নেওয়া মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের
+         প্রশ্ন (মোট ১,২১৫টি)। একই প্রশ্ন HSC অধ্যায়েও আছে, এখানে বিষয়
+         ধরে সাজানো। শুধু যেসব অধ্যায়ে ভর্তির প্রশ্ন আছে, সেগুলোই
+         তালিকায় আছে। chNums: পদার্থবিজ্ঞান ১ম পত্রের প্রশ্ন শুধু
+         অধ্যায় ১-এ, রসায়ন ১ম পত্রের প্রশ্ন শুধু অধ্যায় ৩-এ — অধ্যায়ের
+         আসল নম্বর (ব্যাংকের ch-চাবি) তাই chNums দিয়ে আসে। */
+      var ADMISSION_SUBJECTS = [
+        { id: "ict", name: "ICT", section: "admission", quiz: true,
+          chapters: [["তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত", 50], ["কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং", 74], ["সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস", 92], ["ওয়েব ডিজাইন পরিচিতি এবং HTML", 38], ["প্রোগ্রামিং ভাষা", 40]] },
+        { id: "phy1", name: "পদার্থবিজ্ঞান ১ম পত্র", section: "admission", quiz: true, chNums: [1],
+          chapters: [["ভৌত জগৎ ও পরিমাপ", 1]] },
+        { id: "phy2", name: "পদার্থবিজ্ঞান ২য় পত্র", section: "admission", quiz: true,
+          chapters: [["তাপগতিবিদ্যা", 53], ["স্থির তড়িৎ", 48], ["চল তড়িৎ", 30], ["তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব", 29], ["তাড়িতচৌম্বকীয় আবেশ ও পরিবর্তী প্রবাহ", 24]] },
+        { id: "chem1", name: "রসায়ন ১ম পত্র", section: "admission", quiz: true, chNums: [3],
+          chapters: [["মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন", 2]] },
+        { id: "bio1", name: "জীববিজ্ঞান ১ম পত্র", section: "admission", quiz: true,
+          chapters: [["কোষ ও এর গঠন", 37], ["কোষ বিভাজন", 25], ["কোষ রসায়ন", 34], ["অণুজীব", 29], ["শৈবাল ও ছত্রাক", 28], ["ব্রায়োফাইটা ও টেরিডোফাইটা", 8], ["নগ্নবীজী ও আবৃতবীজী উদ্ভিদ", 25]] },
+        { id: "bio2", name: "জীববিজ্ঞান ২য় পত্র", section: "admission", quiz: true,
+          chapters: [["প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস", 36], ["প্রাণীর পরিচিতি", 50], ["মানব শারীরতত্ত্ব: পরিপাক ও শোষণ", 45], ["মানব শারীরতত্ত্ব: রক্ত ও সঞ্চালন", 42], ["মানব শারীরতত্ত্ব: শ্বাসক্রিয়া ও শ্বসন", 17], ["মানব শারীরতত্ত্ব: বর্জ্য ও নিষ্কাশন", 13], ["মানব শারীরতত্ত্ব: চলন ও অঙ্গচালনা", 26], ["মানব শারীরতত্ত্ব: সমন্বয় ও নিয়ন্ত্রণ", 19]] },
+        { id: "hm1", name: "উচ্চতর গণিত ১ম পত্র", section: "admission", quiz: true,
+          chapters: [["ম্যাট্রিক্স ও নির্ণায়ক", 58], ["ভেক্টর", 45], ["সরলরেখা", 114], ["বৃত্ত", 45]] },
+        { id: "hm2", name: "উচ্চতর গণিত ২য় পত্র", section: "admission", quiz: true,
+          chapters: [["বাস্তব সংখ্যা ও অসমতা", 38]] }
+      ];
+
       var HSC_GROUPS = [
         { id: "science", name: "বিজ্ঞান বিভাগ", subjects: [
           "পদার্থবিজ্ঞান ১ম পত্র", "পদার্থবিজ্ঞান ২য় পত্র",
@@ -1765,7 +1807,7 @@
         }
 
         /* ---------- View switching ---------- */
-        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-bcs", "view-subject", "view-chapter", "view-quiz", "view-live", "view-mistakes", "view-admin"];
+        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-admission", "view-bcs", "view-subject", "view-chapter", "view-quiz", "view-live", "view-mistakes", "view-admin"];
         function showView(id) {
           VIEWS.forEach(function (v) { el(v).hidden = v !== id; });
           if (id === "view-ssc") computeSscStats();
@@ -1793,6 +1835,7 @@
         });
         el("card-ssc").addEventListener("click", function () { showView("view-ssc"); });
         el("card-hsc").addEventListener("click", function () { showView("view-hsc"); });
+        el("card-admission").addEventListener("click", function () { showView("view-admission"); });
         el("card-bcs").addEventListener("click", function () { showView("view-bcs"); });
 
         /* ---------- হিরোর পিল বোতাম — চাপ দিলে সরাসরি ওই বিভাগে ----------
@@ -1815,7 +1858,7 @@
         });
 
         /* ---------- Back buttons ---------- */
-        var BACK_VIEWS = { home: "view-home", ssc: "view-ssc", hsc: "view-hsc", bcs: "view-bcs" };
+        var BACK_VIEWS = { home: "view-home", ssc: "view-ssc", hsc: "view-hsc", admission: "view-admission", bcs: "view-bcs" };
         document.querySelectorAll("[data-back]").forEach(function (b) {
           b.addEventListener("click", function () {
             showView(BACK_VIEWS[b.getAttribute("data-back")] || "view-home");
@@ -1837,15 +1880,16 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-05-ban1-ch5";
+          return v || "2026-12-05-admission-v1";
         })();
-        var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION };
-        var bankState = { ssc: 0, bcs: 0, hsc: 0 };
-        var bankWaiters = { ssc: [], bcs: [], hsc: [] };
-        var bankUi = { ssc: false, bcs: false, hsc: false };
+        var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION };
+        var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0 };
+        var bankWaiters = { ssc: [], bcs: [], hsc: [], admission: [] };
+        var bankUi = { ssc: false, bcs: false, hsc: false, admission: false };
         function bankReady(which) {
           if (which === "bcs") return typeof BCS_QUESTIONS !== "undefined";
           if (which === "hsc") return typeof HSC_QUESTIONS !== "undefined";
+          if (which === "admission") return typeof ADMISSION_QUESTIONS !== "undefined";
           return typeof SSC_QUESTIONS !== "undefined";
         }
         function bankOverlay(mode) {
@@ -1903,7 +1947,7 @@
         /* পেজ পুরোপুরি খোলার পর ফাঁকে দুটো ব্যাংক আগে থেকে লোড রাখা —
            এতে বিষয়/অধ্যায়ে চাপ দিলে অপেক্ষা করতে হয় না। */
         window.addEventListener("load", function () {
-          var pf = function () { loadBank("ssc", null, true); loadBank("bcs", null, true); loadBank("hsc", null, true); };
+          var pf = function () { loadBank("ssc", null, true); loadBank("bcs", null, true); loadBank("hsc", null, true); loadBank("admission", null, true); };
           if (window.requestIdleCallback) requestIdleCallback(pf, { timeout: 5000 });
           else setTimeout(pf, 2500);
         });
@@ -1921,7 +1965,7 @@
         var SHEET_ID = "1LjcHeni6qbj28tSTtvD4qyvQzTH35qnFQ4calXKv6Cs";
         var SHEET_TABS = { menu: "%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%81", lekhya: "%E0%A6%B2%E0%A7%87%E0%A6%96%E0%A6%BE", proshno: "Sheet1", live: "%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%AD%20%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE%E0%A6%AE", liveq: "%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%AD%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%B6%E0%A7%8D%E0%A6%A8" };
         var sheetData = { menu: null, lekhya: null, proshno: null, live: null, liveq: null };
-        var sheetAppliedBank = { ssc: false, bcs: false, hsc: false };
+        var sheetAppliedBank = { ssc: false, bcs: false, hsc: false, admission: false };
         var sheetPendingFinish = null;
         if (!window.google) window.google = {};
         if (!window.google.visualization) window.google.visualization = {};
@@ -1987,12 +2031,13 @@
           if (name === "SSC") return el("card-ssc");
           if (name === "HSC") return el("card-hsc");
           if (name === "BCS") return el("card-bcs");
+          if (name === "Admission") return el("card-admission");
           var note = SHEET_NOTE_BY_SECTION[name];
           if (!note) return null;
           return document.querySelector('#cards [data-note="' + note + '"]');
         }
         function menuPillEl(name) {
-          var map = { "SSC": '[data-goto="view-ssc"]', "HSC": '[data-goto="view-hsc"]', "BCS": '[data-goto="view-bcs"]', "Admission": '[data-goto-note="note-admission"]', "Govt Jobs": '[data-goto-note="note-govt"]', "Daily Quiz": '[data-goto-note="note-daily"]' };
+          var map = { "SSC": '[data-goto="view-ssc"]', "HSC": '[data-goto="view-hsc"]', "BCS": '[data-goto="view-bcs"]', "Admission": '[data-goto="view-admission"]', "Govt Jobs": '[data-goto-note="note-govt"]', "Daily Quiz": '[data-goto-note="note-daily"]' };
           var sel = map[name];
           return sel ? document.querySelector(".hero-tags " + sel) : null;
         }
@@ -2047,6 +2092,7 @@
           if (name === "SSC") return document.querySelector("#card-ssc p");
           if (name === "HSC") return document.querySelector("#card-hsc p");
           if (name === "BCS") return document.querySelector("#card-bcs p");
+          if (name === "Admission") return document.querySelector("#card-admission p");
           var note = SHEET_NOTE_BY_SECTION[name];
           if (!note) return null;
           var card = document.querySelector('#cards [data-note="' + note + '"]');
@@ -2090,7 +2136,12 @@
              কিছু করে না। শিটের ওই লাইনটি এখন নিষ্ক্রিয়; সংখ্যা নিজে নিজে
              হালনাগাদ হয়। */
           "HSC|কার্ডের বিবরণ": function (v) {},
-          "Admission|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("Admission"); if (p) p.textContent = v; },
+          /* Admission কার্ডের সংখ্যা ডেটা থেকে স্বয়ংক্রিয় (নিচের IIFE
+             #admission-card-total ভরে) — শিটের "মোট ১,২১৫টি প্রশ্ন।" লেখা
+             যেন <p>-এর textContent বসিয়ে ভেতরের span মুছে না ফেলে, তাই এই
+             হ্যান্ডলার ইচ্ছে করে কিছু করে না। শিটের ওই লাইনটি এখন
+             নিষ্ক্রিয়; সংখ্যা নিজে নিজে হালনাগাদ হয়। */
+          "Admission|কার্ডের বিবরণ": function (v) {},
           "BCS|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("BCS"); if (p) p.textContent = v; },
           "Govt Jobs|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("Govt Jobs"); if (p) p.textContent = v; },
           "Daily Quiz|কার্ডের বিবরণ": function (v) { var p = sheetCardDescEl("Daily Quiz"); if (p) p.textContent = v; },
@@ -2145,13 +2196,13 @@
           { where: "বিভাগসমূহ", place: "শিরোনাম", text: "পরীক্ষার বিভাগসমূহ" },
           { where: "SSC", place: "কার্ডের বিবরণ", text: "মোট ৪৬,৫৫০টি প্রশ্ন।" },
           { where: "HSC", place: "কার্ডের বিবরণ", text: "শীঘ্রই আসছে।" },
-          { where: "Admission", place: "কার্ডের বিবরণ", text: "শীঘ্রই আসছে।" },
+          { where: "Admission", place: "কার্ডের বিবরণ", text: "মোট ১,২১৫টি প্রশ্ন।" },
           { where: "BCS", place: "কার্ডের বিবরণ", text: "English Language and Literature-এ মোট ৭,০৯২টি প্রশ্ন। প্রিলিমিনারি পরীক্ষা মোট ২০০ নম্বরের।" },
           { where: "Govt Jobs", place: "কার্ডের বিবরণ", text: "শীঘ্রই আসছে।" },
           { where: "Daily Quiz", place: "কার্ডের বিবরণ", text: "শীঘ্রই আসছে।" },
           { where: "PDF Library", place: "কার্ডের বিবরণ", text: "শীঘ্রই আসছে।" },
           { where: "Routine & Syllabus", place: "কার্ডের বিবরণ", text: "শীঘ্রই আসছে।" },
-          { where: "Admission", place: "নোট", text: "Admission বিভাগটি এখন তৈরি হচ্ছে। এটি হবে সাইটের পরের ধাপগুলোর একটি — খুললেই মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন আর মডেল টেস্ট পাওয়া যাবে। ততক্ষণে অন্য বিভাগ বেছে নিন, অথবা পরে আবার আসুন।" },
+          { where: "Admission", place: "নোট", text: "Admission বিভাগটি চালু হয়েছে। মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন — আইসিটি, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ও উচ্চতর গণিতের মোট ১,২১৫টি প্রশ্ন, বিষয় ও অধ্যায় ধরে কুইজ দেওয়া যাবে।" },
           { where: "Govt Jobs", place: "নোট", text: "Govt Jobs বিভাগটি এখন তৈরি হচ্ছে। এটি হবে সাইটের পরের ধাপগুলোর একটি — খুললেই চাকরির পরীক্ষার প্রশ্নব্যাংক আর সাধারণ জ্ঞান প্র্যাকটিস পাওয়া যাবে। ততক্ষণে অন্য বিভাগ বেছে নিন, অথবা পরে আবার আসুন।" },
           { where: "Daily Quiz", place: "নোট", text: "Daily Quiz এখন তৈরি হচ্ছে। এটি হবে সাইটের পরের ধাপগুলোর একটি — খুললেই প্রতিদিনের ছোট্ট কুইজে অংশ নেওয়া যাবে। ততক্ষণে অন্য বিভাগ বেছে নিন, অথবা পরে আবার আসুন।" },
           { where: "PDF Library", place: "নোট", text: "PDF Library এখন তৈরি হচ্ছে। এটি হবে সাইটের পরের ধাপগুলোর একটি — খুললেই বিভাগ অনুযায়ী সাজানো গাইড, নোট আর প্রশ্নব্যাংকের PDF পাওয়া যাবে। ততক্ষণে অন্য বিভাগ বেছে নিন, অথবা পরে আবার আসুন।" },
@@ -2627,6 +2678,11 @@
           SSC_GROUPS.forEach(function (g) { (g.subjects || []).forEach(function (s) { out.push({ s: s, bank: "ssc" }); }); });
           BCS_SUBJECTS.forEach(function (s) { out.push({ s: s, bank: "bcs" }); });
           HSC_COMPULSORY.forEach(function (s) { out.push({ s: s, bank: "hsc" }); });
+          /* Admission সবার শেষে — বিষয়ের নাম HSC-র সঙ্গে মিললে HSC-ই
+             জেতে (sheetFindChapter প্রথম মিলটাই নেয়), শুধু "ICT" নামের
+             শিটের প্রশ্ন Admission ব্যাংকে যাবে (HSC-তে ICT নামে কোনো
+             বিষয়-অবজেক্ট নেই)। */
+          ADMISSION_SUBJECTS.forEach(function (s) { out.push({ s: s, bank: "admission" }); });
           return out;
         }
         function sheetFindChapter(subjectName, chapterName) {
@@ -2668,7 +2724,9 @@
             ? (typeof BCS_QUESTIONS !== "undefined" ? BCS_QUESTIONS : null)
             : which === "hsc"
               ? (typeof HSC_QUESTIONS !== "undefined" ? HSC_QUESTIONS : null)
-              : (typeof SSC_QUESTIONS !== "undefined" ? SSC_QUESTIONS : null);
+              : which === "admission"
+                ? (typeof ADMISSION_QUESTIONS !== "undefined" ? ADMISSION_QUESTIONS : null)
+                : (typeof SSC_QUESTIONS !== "undefined" ? SSC_QUESTIONS : null);
           if (!bank) return;
           sheetData.proshno.forEach(function (row) {
             var found = sheetFindChapter((row["বিষয়"] || "").trim(), (row["অধ্যায়"] || "").trim());
@@ -2776,6 +2834,20 @@
           var h0 = el("hsc-card-total");
           if (h0) h0.textContent = toBn(String(total).replace(/\B(?=(\d{3})+(?!\d))/g, ","));
         })();
+        /* ---------- Admission কার্ডের সংখ্যা — HSC-র মতোই ডেটা থেকে স্বয়ংক্রিয় ----------
+           ADMISSION_SUBJECTS-এর chapters-এর সংখ্যা গুনে
+           #admission-card-total ভরে, যাতে নতুন অধ্যায় যোগ হলেই
+           সংখ্যা নিজে নিজে হালনাগাদ থাকে। */
+        (function () {
+          if (typeof ADMISSION_SUBJECTS === "undefined") return;
+          var total = 0;
+          ADMISSION_SUBJECTS.forEach(function (s) {
+            if (typeof s !== "string" && s.quiz) (s.chapters || []).forEach(function (c) { total += c[1]; });
+          });
+          if (!total) return;
+          var a0 = el("admission-card-total");
+          if (a0) a0.textContent = toBn(String(total).replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+        })();
         /* ---------- SSC পরিসংখ্যান সারি (বোর্ড/স্কুল/সাধারণ) ----------
            #view-ssc-র পরিসংখ্যান সারির সংখ্যাগুলো প্রশ্নব্যাংক লোড
            হওয়ার পর আসল ডেটা থেকে qGroupOf() দিয়ে গোনা হয় — কোথাও
@@ -2844,9 +2916,11 @@
         function chKeyOf(s, idx) { return "ch" + chNumOf(s, idx); }
 
         /* HSC-র ব্যাংক SSC/BCS-র মতোই আলাদা ফাইলে (assets/hsc-questions.js) —
-           HSC_QUESTIONS। section "hsc" হলে ব্যাংক hsc, "bcs" হলে bcs, নইলে ssc। */
-        function bankWhich(s) { return s.section === "bcs" ? "bcs" : s.section === "hsc" ? "hsc" : "ssc"; }
-        function bankData(s) { var w = bankWhich(s); return w === "bcs" ? BCS_QUESTIONS : w === "hsc" ? HSC_QUESTIONS : SSC_QUESTIONS; }
+           HSC_QUESTIONS। section "hsc" হলে ব্যাংক hsc, "bcs" হলে bcs,
+           "admission" হলে admission (assets/admission-questions.js —
+           ADMISSION_QUESTIONS), নইলে ssc। */
+        function bankWhich(s) { return s.section === "bcs" ? "bcs" : s.section === "hsc" ? "hsc" : s.section === "admission" ? "admission" : "ssc"; }
+        function bankData(s) { var w = bankWhich(s); return w === "bcs" ? BCS_QUESTIONS : w === "hsc" ? HSC_QUESTIONS : w === "admission" ? ADMISSION_QUESTIONS : SSC_QUESTIONS; }
 
         /* SSC-র বিষয়ের কার্ড — আবশ্যিক তালিকা আর বিভাগের পাতা, দুই
            জায়গাতেই একই কার্ড বসে। যেসব বিষয়ে কুইজ চালু, সেগুলোতে
@@ -3005,6 +3079,13 @@
           showView("view-hsc-group");
         }
 
+        /* ---------- Admission বিভাগের বিষয়ের কার্ড ----------
+           আটটি বিষয়েই কুইজ চালু — hscSubjectCard-এর live শাখাই চলে
+           (বিষয়ে চাপ দিলে openSubject → Admission ব্যাংক)। */
+        var admGrid = el("admission-subjects");
+        var admNote = el("admission-note");
+        ADMISSION_SUBJECTS.forEach(function (s) { hscSubjectCard(s, admGrid, admNote); });
+
         /* ---------- BCS Preliminary subject cards ----------
            English Language and Literature বিষয়ে অধ্যায়ভিত্তিক কুইজ
            চালু আছে (অধ্যায় ১: Parts of Speech, অধ্যায় ২: Noun, অধ্যায় ৩: Number, অধ্যায় ৪: Gender, অধ্যায় ৫: Pronoun, অধ্যায় ৬: Verb, অধ্যায় ৭: Adjective, অধ্যায় ৮: Articles, অধ্যায় ৯: Degree of Comparison, অধ্যায় ১০: Adverb, অধ্যায় ১১: Conjunction & Linkers, অধ্যায় ১২: Interjection) — ওই কার্ডে চাপ দিলে
@@ -3080,7 +3161,7 @@
           var info =
             '<div class="ch-info"><span class="ch-num" aria-hidden="true">' + toBn(chNumOf(s, idx)) + "</span>" +
             "<div><h3>অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + esc(ch[0]) + (isNewest ? '<span class="badge-new">নতুন</span>' : "") + "</h3>" +
-            "<p>" + toBn(shownCount) + (isBcs || s.section === "hsc" ? "টি প্রশ্ন" : "টি বোর্ড প্রশ্ন") + "</p></div></div>";
+            "<p>" + toBn(shownCount) + (isBcs || s.section === "hsc" || s.section === "admission" ? "টি প্রশ্ন" : "টি বোর্ড প্রশ্ন") + "</p></div></div>";
           var row;
           if (hasQuiz) {
             /* যেসব অধ্যায়ের প্রশ্ন আছে, সেগুলোর সারির পাশেই দুটি বোতাম
@@ -3133,13 +3214,14 @@
           currentSubject = s;
           var isBcs = s.section === "bcs";
           var isHsc = s.section === "hsc";
+          var isAdmission = s.section === "admission";
           var bank = bankData(s);
-          el("subject-back").setAttribute("data-back", isBcs ? "bcs" : isHsc ? "hsc" : "ssc");
-          el("subject-back-label").textContent = isBcs ? "BCS Preliminary বিভাগে ফিরুন" : isHsc ? "HSC বিভাগে ফিরুন" : "SSC বিভাগে ফিরুন";
+          el("subject-back").setAttribute("data-back", isBcs ? "bcs" : isHsc ? "hsc" : isAdmission ? "admission" : "ssc");
+          el("subject-back-label").textContent = isBcs ? "BCS Preliminary বিভাগে ফিরুন" : isHsc ? "HSC বিভাগে ফিরুন" : isAdmission ? "Admission বিভাগে ফিরুন" : "SSC বিভাগে ফিরুন";
           el("subj-title").textContent = s.name;
           var list = el("chapter-list");
           list.innerHTML = "";
-          el("subj-sub").textContent = "মোট " + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(subjectTotal(s)) + (isBcs || isHsc ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।";
+          el("subj-sub").textContent = "মোট " + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(subjectTotal(s)) + (isBcs || isHsc || isAdmission ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।";
           s.chapters.forEach(function (ch, idx) { addChapterRow(list, s, idx, bank); });
           addFinalExamRow(list, s, bank);
           showView("view-subject");
