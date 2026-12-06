@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-06-no-chapter-labels" />
+    <meta name="app-build" content="2026-12-06-nibondhon-v1" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1090,7 +1090,7 @@
             <span class="badge badge-live">চালু হয়েছে</span>
           </span>
           <h3>Govt Jobs <span class="en">— সরকারি চাকরি</span></h3>
-          <p>মোট <span id="govt-card-total">৩,০২০</span>টি প্রশ্ন।</p>
+          <p>মোট <span id="govt-card-total">৬,০১৩</span>টি প্রশ্ন।</p>
           <span class="open-line">বিভাগটি খুলুন
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </span>
@@ -1311,7 +1311,7 @@
         </button>
         <div class="sec-head" style="margin-top:22px">
           <h2>Govt Jobs — সরকারি চাকরি</h2>
-          <p>সরকারি চাকরির বিগত বছরের প্রশ্ন — NSI ও পেট্রোবাংলা (গ্যাস কোম্পানি) — পরীক্ষা ধরে কুইজ দেওয়া যাবে। মোট ৩,০২০টি প্রশ্ন।</p>
+          <p>সরকারি চাকরির বিগত বছরের প্রশ্ন — NSI, পেট্রোবাংলা (গ্যাস কোম্পানি) ও শিক্ষক নিবন্ধন — পরীক্ষা ধরে কুইজ দেওয়া যাবে। মোট ৬,০১৩টি প্রশ্ন।</p>
         </div>
         <div class="cards">
           <button class="card" type="button" id="govt-card-nsi">
@@ -1340,6 +1340,19 @@
               <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </span>
           </button>
+          <button class="card" type="button" id="govt-card-nibondhon">
+            <span class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+              </span>
+              <span class="badge badge-live">কুইজ চালু</span>
+            </span>
+            <h3>Nibondhon <span class="en">— শিক্ষক নিবন্ধন পরীক্ষা</span></h3>
+            <p>মোট <span id="govt-nibondhon-total">২,৯৯৩</span>টি প্রশ্ন। ৩টি পর্যায়।</p>
+            <span class="open-line">বিভাগটি খুলুন
+              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </button>
         </div>
       </main>
     </div>
@@ -1357,6 +1370,22 @@
         </div>
         <div class="cards" id="petro-subjects"></div>
         <div class="note" id="petro-note" role="status"></div>
+      </main>
+    </div>
+
+    <!-- ================= NIBONDHON VIEW ================= -->
+    <div id="view-nibondhon" class="view" hidden>
+      <main class="wrap-main">
+        <button class="back-btn" type="button" data-back="govt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          সরকারি চাকরি বিভাগে ফিরুন
+        </button>
+        <div class="sec-head" style="margin-top:22px">
+          <h2>Nibondhon — শিক্ষক নিবন্ধন পরীক্ষা</h2>
+          <p>শিক্ষক নিবন্ধন ও প্রত্যয়ন পরীক্ষার বিগত বছরের প্রশ্ন — স্কুল পর্যায়, স্কুল পর্যায়-২ ও কলেজ — ৬ষ্ঠ থেকে ১৮তম নিবন্ধন, পরীক্ষা ধরে কুইজ দেওয়া যাবে। মোট ২,৯৯৩টি প্রশ্ন।</p>
+        </div>
+        <div class="cards" id="nibondhon-subjects"></div>
+        <div class="note" id="nibondhon-note" role="status"></div>
       </main>
     </div>
 
@@ -1827,6 +1856,23 @@
           chapters: [["পশ্চিমাঞ্চল গ্যাস কোম্পানি লিমিটেড — টেকনিশিয়ান ২০২৪", 79]] }
       ];
 
+      /* Nibondhon — শিক্ষক নিবন্ধন ও প্রত্যয়ন পরীক্ষার বিগত বছরের প্রশ্ন
+         (১৯তম শিক্ষক নিবন্ধন প্রশ্ন ব্যাংক, Lecture ২০২৫ সংস্করণ) —
+         স্কুল পর্যায়, স্কুল পর্যায়-২ ও কলেজ; প্রতিটি পর্যায়ের অধ্যায়
+         তার পরীক্ষার বছর (নতুন আগে, chNums-এও নতুন আগে; ডেটার চাবি
+         ch1 = সবচেয়ে পুরনো বছর)। ১৫তম স্কুল/স্কুল-২ যৌথ প্রশ্নপত্র —
+         দুই পর্যায়েই একই প্রশ্ন (৯৯টি) বসানো। ৯ম–৬ষ্ঠ পরীক্ষা বইয়ে
+         স্তর লেখা নেই — স্কুল পর্যায়ে ধরা হয়েছে। ১১তম কলেজের তারিখ
+         ছাপা ১২.০৬.২০১৫ (১২তমের মতোই; সম্ভবত ছাপার ভুল) — ছাপা মতোই। */
+      var NIBONDHON_SUBJECTS = [
+        { id: "school", name: "স্কুল পর্যায়", section: "nibondhon", quiz: true, chNums: [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+          chapters: [["১৮তম শিক্ষক নিবন্ধন ২০২৪ (স্কুল পর্যায়) (১৫.০৩.২০২৪)", 100], ["১৭তম শিক্ষক নিবন্ধন ২০২২ (স্কুল পর্যায়) (৩০.১২.২০২২)", 99], ["১৬তম শিক্ষক নিবন্ধন ২০১৯ (স্কুল পর্যায়) (৩০.০৮.২০১৯)", 98], ["১৫তম শিক্ষক নিবন্ধন ২০১৯ (স্কুল/স্কুল-২) (১৯.০৪.২০১৯)", 99], ["১৪তম শিক্ষক নিবন্ধন ২০১৭ (স্কুল পর্যায়) (২৫.০৮.২০১৭)", 97], ["১৩তম শিক্ষক নিবন্ধন ২০১৬ (স্কুল পর্যায়) (১২.০৬.২০১৬)", 98], ["১২তম শিক্ষক নিবন্ধন ২০১৫ (স্কুল পর্যায়) (১২.০৬.২০১৫)", 99], ["১১তম শিক্ষক নিবন্ধন ২০১৪ (স্কুল পর্যায়) (১২.১২.২০১৪)", 99], ["১০তম শিক্ষক নিবন্ধন ২০১৪ (স্কুল পর্যায়) (৩০.০৫.২০১৪)", 97], ["৯ম শিক্ষক নিবন্ধন ২০১৩", 98], ["৮ম শিক্ষক নিবন্ধন ২০১২", 99], ["৭ম শিক্ষক নিবন্ধন ২০১১", 75], ["৬ষ্ঠ শিক্ষক নিবন্ধন ২০১০", 82]] },
+        { id: "school-2", name: "স্কুল পর্যায়-২", section: "nibondhon", quiz: true, chNums: [9, 8, 7, 6, 5, 4, 3, 2, 1],
+          chapters: [["১৮তম শিক্ষক নিবন্ধন ২০২৪ (স্কুল পর্যায়-২) (১৫.০৩.২০২৪)", 97], ["১৭তম শিক্ষক নিবন্ধন ২০২২ (স্কুল পর্যায়-২) (৩০.১২.২০২২)", 99], ["১৬তম শিক্ষক নিবন্ধন ২০১৯ (স্কুল পর্যায়-২) (৩০.০৮.২০১৯)", 97], ["১৫তম শিক্ষক নিবন্ধন ২০১৯ (স্কুল/স্কুল-২) (১৯.০৪.২০১৯)", 99], ["১৪তম শিক্ষক নিবন্ধন ২০১৭ (স্কুল পর্যায়-২) (২৫.০৮.২০১৭)", 99], ["১৩তম শিক্ষক নিবন্ধন ২০১৬ (স্কুল পর্যায়-২) (১৩.০৫.২০১৬)", 98], ["১২তম শিক্ষক নিবন্ধন ২০১৫ (স্কুল পর্যায়-২) (১২.০৬.২০১৫)", 100], ["১১তম শিক্ষক নিবন্ধন ২০১৪ (স্কুল পর্যায়-২) (১২.১২.২০১৪)", 95], ["১০তম শিক্ষক নিবন্ধন ২০১৪ (স্কুল পর্যায়-২) (৩০.০৫.২০১৪)", 97]] },
+        { id: "college", name: "কলেজ", section: "nibondhon", quiz: true, chNums: [9, 8, 7, 6, 5, 4, 3, 2, 1],
+          chapters: [["১৮তম শিক্ষক নিবন্ধন ২০২৪ (কলেজ পর্যায়) (১৫.০৩.২০২৪)", 88], ["১৭তম শিক্ষক নিবন্ধন ২০২২ (কলেজ পর্যায়) (৩১.১২.২০২২)", 100], ["১৬তম শিক্ষক নিবন্ধন ২০১৯ (কলেজ পর্যায়) (৩০.০৮.২০১৯)", 96], ["১৫তম শিক্ষক নিবন্ধন ২০১৯ (কলেজ পর্যায়) (১৯.০৪.২০১৯)", 100], ["১৪তম শিক্ষক নিবন্ধন ২০১৭ (কলেজ পর্যায়) (২৫.০৮.২০১৭)", 98], ["১৩তম শিক্ষক নিবন্ধন ২০১৬ (কলেজ পর্যায়) (১৩.০৫.২০১৬)", 98], ["১২তম শিক্ষক নিবন্ধন ২০১৫ (কলেজ পর্যায়) (১২.০৬.২০১৫)", 97], ["১১তম শিক্ষক নিবন্ধন ২০১৪ (কলেজ পর্যায়) (১২.০৬.২০১৫)", 96], ["১০তম শিক্ষক নিবন্ধন ২০১৪ (কলেজ পর্যায়) (৩১.০৫.২০১৪)", 99]] }
+      ];
+
       var HSC_GROUPS = [
         { id: "science", name: "বিজ্ঞান বিভাগ", subjects: [
           { id: "phy1", name: "পদার্থবিজ্ঞান ১ম পত্র", section: "hsc", quiz: true, bankId: "phy1", chapters: [["ভৌত জগৎ ও পরিমাপ", 101], ["ভেক্টর", 101], ["গতিবিদ্যা", 92], ["নিউটনীয় বলবিদ্যা", 153], ["কাজ, শক্তি ও ক্ষমতা", 106], ["মহাকর্ষ ও অভিকর্ষ", 110], ["পদার্থের গাঠনিক ধর্ম", 131], ["পর্যায়বৃত্ত গতি", 87], ["তরঙ্গ", 113], ["আদর্শ গ্যাস", 101]] },
@@ -1936,7 +1982,7 @@
         }
 
         /* ---------- View switching ---------- */
-        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-admission", "view-govt", "view-nsi", "view-petro", "view-bcs", "view-subject", "view-chapter", "view-quiz", "view-live", "view-mistakes", "view-admin"];
+        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-admission", "view-govt", "view-nsi", "view-petro", "view-nibondhon", "view-bcs", "view-subject", "view-chapter", "view-quiz", "view-live", "view-mistakes", "view-admin"];
         function showView(id) {
           VIEWS.forEach(function (v) { el(v).hidden = v !== id; });
           if (id === "view-ssc") computeSscStats();
@@ -1968,6 +2014,7 @@
         el("card-govt").addEventListener("click", function () { showView("view-govt"); });
         el("govt-card-nsi").addEventListener("click", function () { showView("view-nsi"); });
         el("govt-card-petro").addEventListener("click", function () { showView("view-petro"); });
+        el("govt-card-nibondhon").addEventListener("click", function () { showView("view-nibondhon"); });
         el("card-bcs").addEventListener("click", function () { showView("view-bcs"); });
 
         /* ---------- হিরোর পিল বোতাম — চাপ দিলে সরাসরি ওই বিভাগে ----------
@@ -1990,7 +2037,7 @@
         });
 
         /* ---------- Back buttons ---------- */
-        var BACK_VIEWS = { home: "view-home", ssc: "view-ssc", hsc: "view-hsc", admission: "view-admission", govt: "view-govt", nsi: "view-nsi", petro: "view-petro", bcs: "view-bcs" };
+        var BACK_VIEWS = { home: "view-home", ssc: "view-ssc", hsc: "view-hsc", admission: "view-admission", govt: "view-govt", nsi: "view-nsi", petro: "view-petro", nibondhon: "view-nibondhon", bcs: "view-bcs" };
         document.querySelectorAll("[data-back]").forEach(function (b) {
           b.addEventListener("click", function () {
             showView(BACK_VIEWS[b.getAttribute("data-back")] || "view-home");
@@ -2012,18 +2059,19 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-06-no-chapter-labels";
+          return v || "2026-12-06-nibondhon-v1";
         })();
-        var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION };
-        var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0 };
-        var bankWaiters = { ssc: [], bcs: [], hsc: [], admission: [], nsi: [], petro: [] };
-        var bankUi = { ssc: false, bcs: false, hsc: false, admission: false, nsi: false, petro: false };
+        var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
+        var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
+        var bankWaiters = { ssc: [], bcs: [], hsc: [], admission: [], nsi: [], petro: [], nibondhon: [] };
+        var bankUi = { ssc: false, bcs: false, hsc: false, admission: false, nsi: false, petro: false, nibondhon: false };
         function bankReady(which) {
           if (which === "bcs") return typeof BCS_QUESTIONS !== "undefined";
           if (which === "hsc") return typeof HSC_QUESTIONS !== "undefined";
           if (which === "admission") return typeof ADMISSION_QUESTIONS !== "undefined";
           if (which === "nsi") return typeof NSI_QUESTIONS !== "undefined";
           if (which === "petro") return typeof PETRO_QUESTIONS !== "undefined";
+          if (which === "nibondhon") return typeof NIBONDHON_QUESTIONS !== "undefined";
           return typeof SSC_QUESTIONS !== "undefined";
         }
         function bankOverlay(mode) {
@@ -2081,7 +2129,7 @@
         /* পেজ পুরোপুরি খোলার পর ফাঁকে দুটো ব্যাংক আগে থেকে লোড রাখা —
            এতে বিষয়/অধ্যায়ে চাপ দিলে অপেক্ষা করতে হয় না। */
         window.addEventListener("load", function () {
-          var pf = function () { loadBank("ssc", null, true); loadBank("bcs", null, true); loadBank("hsc", null, true); loadBank("admission", null, true); loadBank("nsi", null, true); loadBank("petro", null, true); };
+          var pf = function () { loadBank("ssc", null, true); loadBank("bcs", null, true); loadBank("hsc", null, true); loadBank("admission", null, true); loadBank("nsi", null, true); loadBank("petro", null, true); loadBank("nibondhon", null, true); };
           if (window.requestIdleCallback) requestIdleCallback(pf, { timeout: 5000 });
           else setTimeout(pf, 2500);
         });
@@ -2099,7 +2147,7 @@
         var SHEET_ID = "1LjcHeni6qbj28tSTtvD4qyvQzTH35qnFQ4calXKv6Cs";
         var SHEET_TABS = { menu: "%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%81", lekhya: "%E0%A6%B2%E0%A7%87%E0%A6%96%E0%A6%BE", proshno: "Sheet1", live: "%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%AD%20%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE%E0%A6%AE", liveq: "%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%AD%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%B6%E0%A7%8D%E0%A6%A8" };
         var sheetData = { menu: null, lekhya: null, proshno: null, live: null, liveq: null };
-        var sheetAppliedBank = { ssc: false, bcs: false, hsc: false, admission: false, nsi: false, petro: false };
+        var sheetAppliedBank = { ssc: false, bcs: false, hsc: false, admission: false, nsi: false, petro: false, nibondhon: false };
         var sheetPendingFinish = null;
         if (!window.google) window.google = {};
         if (!window.google.visualization) window.google.visualization = {};
@@ -2826,6 +2874,7 @@
           ADMISSION_SUBJECTS.forEach(function (s) { out.push({ s: s, bank: "admission" }); });
         NSI_SUBJECTS.forEach(function (s) { out.push({ s: s, bank: "nsi" }); });
         PETRO_SUBJECTS.forEach(function (s) { out.push({ s: s, bank: "petro" }); });
+        NIBONDHON_SUBJECTS.forEach(function (s) { out.push({ s: s, bank: "nibondhon" }); });
           return out;
         }
         function sheetFindChapter(subjectName, chapterName) {
@@ -2873,6 +2922,8 @@
                 ? (typeof NSI_QUESTIONS !== "undefined" ? NSI_QUESTIONS : null)
               : which === "petro"
                 ? (typeof PETRO_QUESTIONS !== "undefined" ? PETRO_QUESTIONS : null)
+              : which === "nibondhon"
+                ? (typeof NIBONDHON_QUESTIONS !== "undefined" ? NIBONDHON_QUESTIONS : null)
                 : (typeof SSC_QUESTIONS !== "undefined" ? SSC_QUESTIONS : null);
           if (!bank) return;
           sheetData.proshno.forEach(function (row) {
@@ -2996,9 +3047,9 @@
           if (a0) a0.textContent = toBn(String(total).replace(/\B(?=(\d{3})+(?!\d))/g, ","));
         })();
         /* ---------- Govt Jobs কার্ডের সংখ্যা — HSC/Admission-এর মতোই ডেটা থেকে স্বয়ংক্রিয় ----------
-           NSI_SUBJECTS আর PETRO_SUBJECTS-এর chapters-এর সংখ্যা গুনে
-           #govt-card-total (হোমপেজ), #govt-nsi-total আর #govt-petro-total
-           (Govt Jobs পাতার দুই কার্ড) ভরে, যাতে নতুন পরীক্ষার বছর যোগ হলেই
+           NSI_SUBJECTS, PETRO_SUBJECTS আর NIBONDHON_SUBJECTS-এর chapters-এর সংখ্যা গুনে
+           #govt-card-total (হোমপেজ), #govt-nsi-total, #govt-petro-total আর #govt-nibondhon-total
+           (Govt Jobs পাতার তিন কার্ড) ভরে, যাতে নতুন পরীক্ষার বছর যোগ হলেই
            সংখ্যা নিজে নিজে হালনাগাদ থাকে। */
         (function () {
           function sumSubjects(list) {
@@ -3015,10 +3066,12 @@
           }
           var nsiTotal = sumSubjects(NSI_SUBJECTS);
           var petroTotal = sumSubjects(PETRO_SUBJECTS);
-          if (!nsiTotal && !petroTotal) return;
+          var nibondhonTotal = sumSubjects(NIBONDHON_SUBJECTS);
+          if (!nsiTotal && !petroTotal && !nibondhonTotal) return;
           fill("govt-nsi-total", nsiTotal);
           fill("govt-petro-total", petroTotal);
-          fill("govt-card-total", nsiTotal + petroTotal);
+          fill("govt-nibondhon-total", nibondhonTotal);
+          fill("govt-card-total", nsiTotal + petroTotal + nibondhonTotal);
         })();
         /* ---------- SSC পরিসংখ্যান সারি (বোর্ড/স্কুল/সাধারণ) ----------
            #view-ssc-র পরিসংখ্যান সারির সংখ্যাগুলো প্রশ্নব্যাংক লোড
@@ -3092,9 +3145,10 @@
            "admission" হলে admission (assets/admission-questions.js —
            ADMISSION_QUESTIONS), "nsi" হলে nsi (assets/nsi-questions.js —
            NSI_QUESTIONS), "petro" হলে petro (assets/petro-questions.js —
-           PETRO_QUESTIONS), নইলে ssc। */
-        function bankWhich(s) { return s.section === "bcs" ? "bcs" : s.section === "hsc" ? "hsc" : s.section === "admission" ? "admission" : s.section === "nsi" ? "nsi" : s.section === "petro" ? "petro" : "ssc"; }
-        function bankData(s) { var w = bankWhich(s); return w === "bcs" ? BCS_QUESTIONS : w === "hsc" ? HSC_QUESTIONS : w === "admission" ? ADMISSION_QUESTIONS : w === "nsi" ? NSI_QUESTIONS : w === "petro" ? PETRO_QUESTIONS : SSC_QUESTIONS; }
+           PETRO_QUESTIONS), "nibondhon" হলে nibondhon
+           (assets/nibondhon-questions.js — NIBONDHON_QUESTIONS), নইলে ssc। */
+        function bankWhich(s) { return s.section === "bcs" ? "bcs" : s.section === "hsc" ? "hsc" : s.section === "admission" ? "admission" : s.section === "nsi" ? "nsi" : s.section === "petro" ? "petro" : s.section === "nibondhon" ? "nibondhon" : "ssc"; }
+        function bankData(s) { var w = bankWhich(s); return w === "bcs" ? BCS_QUESTIONS : w === "hsc" ? HSC_QUESTIONS : w === "admission" ? ADMISSION_QUESTIONS : w === "nsi" ? NSI_QUESTIONS : w === "petro" ? PETRO_QUESTIONS : w === "nibondhon" ? NIBONDHON_QUESTIONS : SSC_QUESTIONS; }
 
         /* SSC-র বিষয়ের কার্ড — আবশ্যিক তালিকা আর বিভাগের পাতা, দুই
            জায়গাতেই একই কার্ড বসে। যেসব বিষয়ে কুইজ চালু, সেগুলোতে
@@ -3186,7 +3240,7 @@
           var name = typeof s === "string" ? s : s.name;
           if (typeof s !== "string" && s.quiz) {
             var total = subjectTotal(s);
-            var isJob = s.section === "nsi" || s.section === "petro";
+            var isJob = s.section === "nsi" || s.section === "petro" || s.section === "nibondhon";
             var liveBtn = document.createElement("button");
             liveBtn.className = "card";
             liveBtn.type = "button";
@@ -3275,6 +3329,13 @@
         var petroNote = el("petro-note");
         PETRO_SUBJECTS.forEach(function (s) { hscSubjectCard(s, petroGrid, petroNote); });
 
+        /* ---------- Nibondhon subject cards (তিনটি পর্যায়) ----------
+           স্কুল পর্যায়, স্কুল পর্যায়-২ ও কলেজ — তিনটি কার্ড; চাপ দিলে
+           ওই পর্যায়ের পরীক্ষার বছরের অধ্যায়-তালিকা খুলবে। */
+        var nibondhonGrid = el("nibondhon-subjects");
+        var nibondhonNote = el("nibondhon-note");
+        NIBONDHON_SUBJECTS.forEach(function (s) { hscSubjectCard(s, nibondhonGrid, nibondhonNote); });
+
         /* ---------- BCS Preliminary subject cards ----------
            English Language and Literature বিষয়ে অধ্যায়ভিত্তিক কুইজ
            চালু আছে (অধ্যায় ১: Parts of Speech, অধ্যায় ২: Noun, অধ্যায় ৩: Number, অধ্যায় ৪: Gender, অধ্যায় ৫: Pronoun, অধ্যায় ৬: Verb, অধ্যায় ৭: Adjective, অধ্যায় ৮: Articles, অধ্যায় ৯: Degree of Comparison, অধ্যায় ১০: Adverb, অধ্যায় ১১: Conjunction & Linkers, অধ্যায় ১২: Interjection) — ওই কার্ডে চাপ দিলে
@@ -3347,11 +3408,11 @@
           /* সারির সংখ্যা: ব্যাংকে যতগুলো প্রশ্ন আছে ততগুলোই দেখায় —
              শিট থেকে যোগ করা প্রশ্ন থাকলে সেগুলোও গুনতিতে আসে। */
           var shownCount = (hasQuiz && bank[bid][chKey].length) ? bank[bid][chKey].length : ch[1];
-          var isJob = s.section === "nsi" || s.section === "petro";
+          var isJob = s.section === "nsi" || s.section === "petro" || s.section === "nibondhon";
           var info =
             '<div class="ch-info"><span class="ch-num" aria-hidden="true">' + toBn(chNumOf(s, idx)) + "</span>" +
             "<div><h3>" + (isJob ? esc(ch[0]) : "অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + esc(ch[0])) + (isNewest ? '<span class="badge-new">নতুন</span>' : "") + "</h3>" +
-            "<p>" + toBn(shownCount) + (isBcs || s.section === "hsc" || s.section === "admission" || s.section === "nsi" || s.section === "petro" ? "টি প্রশ্ন" : "টি বোর্ড প্রশ্ন") + "</p></div></div>";
+            "<p>" + toBn(shownCount) + (isBcs || s.section === "hsc" || s.section === "admission" || s.section === "nsi" || s.section === "petro" || s.section === "nibondhon" ? "টি প্রশ্ন" : "টি বোর্ড প্রশ্ন") + "</p></div></div>";
           var row;
           if (hasQuiz) {
             /* যেসব অধ্যায়ের প্রশ্ন আছে, সেগুলোর সারির পাশেই দুটি বোতাম
@@ -3407,13 +3468,14 @@
           var isAdmission = s.section === "admission";
           var isNsi = s.section === "nsi";
           var isPetro = s.section === "petro";
+          var isNibondhon = s.section === "nibondhon";
           var bank = bankData(s);
-          el("subject-back").setAttribute("data-back", isBcs ? "bcs" : isHsc ? "hsc" : isAdmission ? "admission" : isNsi ? "nsi" : isPetro ? "petro" : "ssc");
-          el("subject-back-label").textContent = isBcs ? "BCS Preliminary বিভাগে ফিরুন" : isHsc ? "HSC বিভাগে ফিরুন" : isAdmission ? "Admission বিভাগে ফিরুন" : isNsi ? "NSI Exam বিভাগে ফিরুন" : isPetro ? "Petrobangla বিভাগে ফিরুন" : "SSC বিভাগে ফিরুন";
+          el("subject-back").setAttribute("data-back", isBcs ? "bcs" : isHsc ? "hsc" : isAdmission ? "admission" : isNsi ? "nsi" : isPetro ? "petro" : isNibondhon ? "nibondhon" : "ssc");
+          el("subject-back-label").textContent = isBcs ? "BCS Preliminary বিভাগে ফিরুন" : isHsc ? "HSC বিভাগে ফিরুন" : isAdmission ? "Admission বিভাগে ফিরুন" : isNsi ? "NSI Exam বিভাগে ফিরুন" : isPetro ? "Petrobangla বিভাগে ফিরুন" : isNibondhon ? "Nibondhon বিভাগে ফিরুন" : "SSC বিভাগে ফিরুন";
           el("subj-title").textContent = s.name;
           var list = el("chapter-list");
           list.innerHTML = "";
-          el("subj-sub").textContent = "মোট " + toBn(s.chapters.length) + (isNsi || isPetro ? "টি পরীক্ষা • " : "টি অধ্যায় • ") + toBn(subjectTotal(s)) + (isBcs || isHsc || isAdmission || isNsi || isPetro ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + (isNsi || isPetro ? "যেসব পরীক্ষার প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।" : "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।");
+          el("subj-sub").textContent = "মোট " + toBn(s.chapters.length) + (isNsi || isPetro || isNibondhon ? "টি পরীক্ষা • " : "টি অধ্যায় • ") + toBn(subjectTotal(s)) + (isBcs || isHsc || isAdmission || isNsi || isPetro || isNibondhon ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + (isNsi || isPetro || isNibondhon ? "যেসব পরীক্ষার প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।" : "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।");
           s.chapters.forEach(function (ch, idx) { addChapterRow(list, s, idx, bank); });
           addFinalExamRow(list, s, bank);
           showView("view-subject");
@@ -3432,7 +3494,7 @@
             s.chapters.forEach(function (ch, idx) {
               SEARCH_INDEX.push({
                 kind: "chapter", s: s, idx: idx,
-                label: (s.section === "nsi" || s.section === "petro") ? ch[0] : "অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + ch[0],
+                label: (s.section === "nsi" || s.section === "petro" || s.section === "nibondhon") ? ch[0] : "অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + ch[0],
                 sub: s.name + " • " + secLabel,
                 hay: base + " " + ch[0].toLowerCase()
               });
@@ -3446,6 +3508,7 @@
           ADMISSION_SUBJECTS.forEach(function (s) { addSubject(s, "Admission"); });
           NSI_SUBJECTS.forEach(function (s) { addSubject(s, "NSI Exam"); });
           PETRO_SUBJECTS.forEach(function (s) { addSubject(s, "Petrobangla"); });
+          NIBONDHON_SUBJECTS.forEach(function (s) { addSubject(s, "Nibondhon"); });
         })();
 
         (function initHomeSearch() {
@@ -3460,7 +3523,7 @@
             var which = bankWhich(r.s);
             currentSubject = r.s;
             needBank(which, function () {
-              var bank = which === "bcs" ? BCS_QUESTIONS : which === "hsc" ? HSC_QUESTIONS : which === "admission" ? ADMISSION_QUESTIONS : which === "nsi" ? NSI_QUESTIONS : which === "petro" ? PETRO_QUESTIONS : SSC_QUESTIONS;
+              var bank = which === "bcs" ? BCS_QUESTIONS : which === "hsc" ? HSC_QUESTIONS : which === "admission" ? ADMISSION_QUESTIONS : which === "nsi" ? NSI_QUESTIONS : which === "petro" ? PETRO_QUESTIONS : which === "nibondhon" ? NIBONDHON_QUESTIONS : SSC_QUESTIONS;
               if (bank[bankIdOf(r.s)] && bank[bankIdOf(r.s)][chKeyOf(r.s, r.idx)]) openChapter(r.s, r.idx);
               else openSubject(r.s);
             });
@@ -3509,7 +3572,7 @@
           if (!bankReady(bankWhich(s))) { needBank(bankWhich(s), function () { openChapter(s, idx); }); return; }
           currentChapter = { subject: s, chIdx: idx };
           var qs = bankData(s)[bankIdOf(s)][chKeyOf(s, idx)];
-          var isJob = s.section === "nsi" || s.section === "petro";
+          var isJob = s.section === "nsi" || s.section === "petro" || s.section === "nibondhon";
           el("chapter-title").textContent = isJob ? s.name + " — " + s.chapters[idx][0] : s.name + " — অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + s.chapters[idx][0];
           setChaptersBackText(isJob);
           el("chapter-count").textContent = "মোট " + toBn(qs.length) + "টি প্রশ্ন";
@@ -24642,9 +24705,9 @@ function drawMathCh14(kind) {
            তালিকা নতুন করে সাজিয়ে বর্তমান সার্চটাও আবার চালানো হয়। */
         function buildMcqFilter(qs) {
           var box = el("mcq-filter");
-          /* সরকারি চাকরি (NSI/Petrobangla)-তে বোর্ড/স্কুলের প্রশ্ন আসে না —
+          /* সরকারি চাকরি (NSI/Petrobangla/Nibondhon)-তে বোর্ড/স্কুলের প্রশ্ন আসে না —
              একটাই ধরনের প্রশ্ন, তাই ফিল্টারটা এখানে দেখানোই হয় না। */
-          if (currentChapter && currentChapter.subject && (currentChapter.subject.section === "nsi" || currentChapter.subject.section === "petro")) {
+          if (currentChapter && currentChapter.subject && (currentChapter.subject.section === "nsi" || currentChapter.subject.section === "petro" || currentChapter.subject.section === "nibondhon")) {
             box.hidden = true;
             box.innerHTML = "";
             return;
@@ -25907,7 +25970,7 @@ function drawMathCh14(kind) {
           stopTimer();
           var isBcs = subject.section === "bcs";
           var pool = bankData(subject)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
-          var isJob = subject.section === "nsi" || subject.section === "petro";
+          var isJob = subject.section === "nsi" || subject.section === "petro" || subject.section === "nibondhon";
           el("setup-title").textContent = isJob ? subject.name + " — " + subject.chapters[chIdx][0] : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0];
           el("setup-sub").textContent = "কত নম্বরের টেস্ট দিতে চান, বেছে নিন। প্রতিটা প্রশ্নের জন্য ১ মার্ক।" +
             (isBcs ? " প্রতিটি ভুল উত্তরে −০.২৫ নম্বর কাটা যাবে।" : " ভুল উত্তরে কোনো নম্বর কাটা যাবে না।");
@@ -25946,7 +26009,7 @@ function drawMathCh14(kind) {
           if (!bankReady(bankWhich(subject))) { needBank(bankWhich(subject), function () { startQuiz(subject, chIdx, size); }); return; }
           if (!lbGetName()) { showTestSetup(subject, chIdx); return; } // নাম ছাড়া টেস্ট শুরু হয় না — "আবার দিন" পথেও নামের ঘর খুলবে
           var sourceQs = bankData(subject)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
-          var isJob = subject.section === "nsi" || subject.section === "petro";
+          var isJob = subject.section === "nsi" || subject.section === "petro" || subject.section === "nibondhon";
           beginQuiz(subject, {
             title: isJob ? subject.name + " — " + subject.chapters[chIdx][0] : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0],
             label: isJob ? subject.name + " — " + subject.chapters[chIdx][0] + " (টেস্ট)" : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + " (টেস্ট)",
@@ -25995,7 +26058,7 @@ function drawMathCh14(kind) {
             answers: new Array(qs.length).fill(null),
             left: minutes * 60, label: plan.label, cfg: plan.cfg
           };
-          setChaptersBackText(subject.section === "nsi" || subject.section === "petro");
+          setChaptersBackText(subject.section === "nsi" || subject.section === "petro" || subject.section === "nibondhon");
           el("quiz-title").textContent = plan.title;
           el("quiz-mode").textContent = plan.mode + " • " + toBn(qs.length) + "টি প্রশ্ন";
           el("quiz-rule").textContent = subject.section === "bcs"
@@ -26224,7 +26287,7 @@ function drawMathCh14(kind) {
           nb.forEach(function (e) { byKey[e.key] = e; });
           var today = mkTodayStr();
           var chapterLabel = QZ.cfg.kind === "chapter"
-            ? ((QZ.subject.section === "nsi" || QZ.subject.section === "petro") ? QZ.subject.chapters[QZ.cfg.chIdx][0] : "অধ্যায় " + toBn(chNumOf(QZ.subject, QZ.cfg.chIdx)) + ": " + QZ.subject.chapters[QZ.cfg.chIdx][0])
+            ? ((QZ.subject.section === "nsi" || QZ.subject.section === "petro" || QZ.subject.section === "nibondhon") ? QZ.subject.chapters[QZ.cfg.chIdx][0] : "অধ্যায় " + toBn(chNumOf(QZ.subject, QZ.cfg.chIdx)) + ": " + QZ.subject.chapters[QZ.cfg.chIdx][0])
             : QZ.cfg.kind === "live"
               ? QZ.subject.name
               : "সব অধ্যায়ের পরীক্ষা";
