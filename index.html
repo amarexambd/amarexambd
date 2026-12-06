@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-06-petro-v1" />
+    <meta name="app-build" content="2026-12-06-no-chapter-labels" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1396,7 +1396,7 @@
       <main class="wrap-main">
         <button class="back-btn" type="button" id="chapter-back">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-          অধ্যায়ের তালিকায় ফিরুন
+          <span id="chapter-back-label">অধ্যায়ের তালিকায় ফিরুন</span>
         </button>
         <div class="sec-head" style="margin-top:22px">
           <h2 id="chapter-title"></h2>
@@ -1446,7 +1446,7 @@
       <main class="wrap-main">
         <button class="back-btn" type="button" id="quiz-back">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-          অধ্যায়ের তালিকায় ফিরুন
+          <span id="quiz-back-label">অধ্যায়ের তালিকায় ফিরুন</span>
         </button>
 
         <div id="quiz-setup" hidden>
@@ -1510,7 +1510,7 @@
           <div class="review" id="review-list"></div>
           <div class="quiz-nav">
             <button class="btn btn-ghost" type="button" id="btn-again">আবার দিন</button>
-            <button class="btn btn-solid" type="button" id="btn-to-chapters">অধ্যায়ের তালিকায় ফিরুন</button>
+            <button class="btn btn-solid" type="button" id="btn-to-chapters"><span id="btn-to-chapters-label">অধ্যায়ের তালিকায় ফিরুন</span></button>
           </div>
         </div>
       </main>
@@ -2012,7 +2012,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-06-petro-v1";
+          return v || "2026-12-06-no-chapter-labels";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0 };
@@ -3186,6 +3186,7 @@
           var name = typeof s === "string" ? s : s.name;
           if (typeof s !== "string" && s.quiz) {
             var total = subjectTotal(s);
+            var isJob = s.section === "nsi" || s.section === "petro";
             var liveBtn = document.createElement("button");
             liveBtn.className = "card";
             liveBtn.type = "button";
@@ -3193,8 +3194,8 @@
               '<span class="card-top"><span class="card-icon" aria-hidden="true">' + ICON_BOOK + '</span>' +
               '<span class="badge badge-live">কুইজ চালু</span></span>' +
               "<h3>" + esc(s.name) + "</h3>" +
-              "<p>" + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(total) + "টি প্রশ্ন। " + esc(s.chapters[0][0]) + "-এর কুইজ এখনই দেওয়া যাবে।</p>" +
-              '<span class="open-line">অধ্যায়ের তালিকা ' + ARR + "</span>";
+              "<p>" + toBn(s.chapters.length) + (isJob ? "টি পরীক্ষা • " : "টি অধ্যায় • ") + toBn(total) + "টি প্রশ্ন। " + esc(s.chapters[0][0]) + "-এর কুইজ এখনই দেওয়া যাবে।</p>" +
+              '<span class="open-line">' + (isJob ? "পরীক্ষার তালিকা " : "অধ্যায়ের তালিকা ") + ARR + "</span>";
             liveBtn.addEventListener("click", function () { openSubject(s); });
             grid.appendChild(liveBtn);
             return;
@@ -3412,7 +3413,7 @@
           el("subj-title").textContent = s.name;
           var list = el("chapter-list");
           list.innerHTML = "";
-          el("subj-sub").textContent = "মোট " + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(subjectTotal(s)) + (isBcs || isHsc || isAdmission || isNsi || isPetro ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।";
+          el("subj-sub").textContent = "মোট " + toBn(s.chapters.length) + (isNsi || isPetro ? "টি পরীক্ষা • " : "টি অধ্যায় • ") + toBn(subjectTotal(s)) + (isBcs || isHsc || isAdmission || isNsi || isPetro ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + (isNsi || isPetro ? "যেসব পরীক্ষার প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।" : "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।");
           s.chapters.forEach(function (ch, idx) { addChapterRow(list, s, idx, bank); });
           addFinalExamRow(list, s, bank);
           showView("view-subject");
@@ -3431,7 +3432,7 @@
             s.chapters.forEach(function (ch, idx) {
               SEARCH_INDEX.push({
                 kind: "chapter", s: s, idx: idx,
-                label: "অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + ch[0],
+                label: (s.section === "nsi" || s.section === "petro") ? ch[0] : "অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + ch[0],
                 sub: s.name + " • " + secLabel,
                 hay: base + " " + ch[0].toLowerCase()
               });
@@ -3508,7 +3509,9 @@
           if (!bankReady(bankWhich(s))) { needBank(bankWhich(s), function () { openChapter(s, idx); }); return; }
           currentChapter = { subject: s, chIdx: idx };
           var qs = bankData(s)[bankIdOf(s)][chKeyOf(s, idx)];
-          el("chapter-title").textContent = s.name + " — অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + s.chapters[idx][0];
+          var isJob = s.section === "nsi" || s.section === "petro";
+          el("chapter-title").textContent = isJob ? s.name + " — " + s.chapters[idx][0] : s.name + " — অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + s.chapters[idx][0];
+          setChaptersBackText(isJob);
           el("chapter-count").textContent = "মোট " + toBn(qs.length) + "টি প্রশ্ন";
           el("chapter-extra").innerHTML = (s.id === "biology" && idx === 0) ? classChartHtml() : "";
           var input = el("mcq-search");
@@ -25904,7 +25907,8 @@ function drawMathCh14(kind) {
           stopTimer();
           var isBcs = subject.section === "bcs";
           var pool = bankData(subject)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
-          el("setup-title").textContent = subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0];
+          var isJob = subject.section === "nsi" || subject.section === "petro";
+          el("setup-title").textContent = isJob ? subject.name + " — " + subject.chapters[chIdx][0] : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0];
           el("setup-sub").textContent = "কত নম্বরের টেস্ট দিতে চান, বেছে নিন। প্রতিটা প্রশ্নের জন্য ১ মার্ক।" +
             (isBcs ? " প্রতিটি ভুল উত্তরে −০.২৫ নম্বর কাটা যাবে।" : " ভুল উত্তরে কোনো নম্বর কাটা যাবে না।");
           var sizes = isBcs ? [30, 50, 100] : [30, 50];
@@ -25942,9 +25946,10 @@ function drawMathCh14(kind) {
           if (!bankReady(bankWhich(subject))) { needBank(bankWhich(subject), function () { startQuiz(subject, chIdx, size); }); return; }
           if (!lbGetName()) { showTestSetup(subject, chIdx); return; } // নাম ছাড়া টেস্ট শুরু হয় না — "আবার দিন" পথেও নামের ঘর খুলবে
           var sourceQs = bankData(subject)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
+          var isJob = subject.section === "nsi" || subject.section === "petro";
           beginQuiz(subject, {
-            title: subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0],
-            label: subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + " (টেস্ট)",
+            title: isJob ? subject.name + " — " + subject.chapters[chIdx][0] : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0],
+            label: isJob ? subject.name + " — " + subject.chapters[chIdx][0] + " (টেস্ট)" : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + " (টেস্ট)",
             mode: "টেস্ট • পূর্ণমান " + toBn(size),
             qs: buildTestQuestions(sourceQs, size),
             cfg: { kind: "chapter", chIdx: chIdx, size: size }
@@ -25990,6 +25995,7 @@ function drawMathCh14(kind) {
             answers: new Array(qs.length).fill(null),
             left: minutes * 60, label: plan.label, cfg: plan.cfg
           };
+          setChaptersBackText(subject.section === "nsi" || subject.section === "petro");
           el("quiz-title").textContent = plan.title;
           el("quiz-mode").textContent = plan.mode + " • " + toBn(qs.length) + "টি প্রশ্ন";
           el("quiz-rule").textContent = subject.section === "bcs"
@@ -26218,7 +26224,7 @@ function drawMathCh14(kind) {
           nb.forEach(function (e) { byKey[e.key] = e; });
           var today = mkTodayStr();
           var chapterLabel = QZ.cfg.kind === "chapter"
-            ? "অধ্যায় " + toBn(chNumOf(QZ.subject, QZ.cfg.chIdx)) + ": " + QZ.subject.chapters[QZ.cfg.chIdx][0]
+            ? ((QZ.subject.section === "nsi" || QZ.subject.section === "petro") ? QZ.subject.chapters[QZ.cfg.chIdx][0] : "অধ্যায় " + toBn(chNumOf(QZ.subject, QZ.cfg.chIdx)) + ": " + QZ.subject.chapters[QZ.cfg.chIdx][0])
             : QZ.cfg.kind === "live"
               ? QZ.subject.name
               : "সব অধ্যায়ের পরীক্ষা";
@@ -26394,6 +26400,13 @@ function drawMathCh14(kind) {
            currentSubject না থাকলে (যেমন ভুলের খাতা থেকে সরাসরি
            টেস্টে ঢুকলে) চলমান কুইজের বিষয়, সেটাও না থাকলে হোম —
            যাতে এই বোতাম কখনো নীরবে কিছু না করে। */
+        function setChaptersBackText(isJob) {
+          var t = isJob ? "পরীক্ষার তালিকায় ফিরুন" : "অধ্যায়ের তালিকায় ফিরুন";
+          var a = el("chapter-back-label"); if (a) a.textContent = t;
+          var b = el("quiz-back-label"); if (b) b.textContent = t;
+          var c = el("btn-to-chapters-label"); if (c) c.textContent = t;
+        }
+
         function backToChapters() {
           stopTimer();
           if (QZ && QZ.cfg && QZ.cfg.kind === "mistake") { openMistakesView(); return; }
