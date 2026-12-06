@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-06-nibondhon-v1" />
+    <meta name="app-build" content="2026-12-06-bcs10-50-v1" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1021,7 +1021,7 @@
 
       <div class="sec-head">
         <h2>পরীক্ষার বিভাগসমূহ</h2>
-        <p>সাইটটি ধাপে ধাপে তৈরি হচ্ছে। SSC, HSC ও BCS Preliminary বিভাগ খুলে গেছে — SSC-তে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে, BCS Preliminary-তে English-এর প্রথম <span id="bcs-count-word">সাঁইত্রিশটি</span> অধ্যায়ের কুইজ চালু হয়েছে, HSC-তে আপাতত বিষয়ের তালিকা আছে। বাকি বিভাগগুলোতে কী থাকবে, কার্ডে চাপ দিলেই দেখতে পাবেন।</p>
+        <p>সাইটটি ধাপে ধাপে তৈরি হচ্ছে। SSC, HSC ও BCS Preliminary বিভাগ খুলে গেছে — SSC-তে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে, BCS Preliminary-তে English-এর <span id="bcs-count-word">সাঁইত্রিশটি</span> অধ্যায়ের কুইজ চালু হয়েছে, আর ১০ম–৫০তম বিসিএস প্রিলিমিনারির প্রশ্নব্যাংকও (১১টি বিষয়) যুক্ত হয়েছে, HSC-তে আপাতত বিষয়ের তালিকা আছে। বাকি বিভাগগুলোতে কী থাকবে, কার্ডে চাপ দিলেই দেখতে পাবেন।</p>
       </div>
 
       <div class="cards" id="cards">
@@ -1076,7 +1076,7 @@
             <span class="badge badge-live">কুইজ চালু</span>
           </span>
           <h3>BCS Preliminary <span class="en">— বিসিএস প্রিলিমিনারি</span></h3>
-          <p>English Language and Literature-এ মোট ৭,০৯২টি প্রশ্ন। প্রিলিমিনারি পরীক্ষা মোট ২০০ নম্বরের।</p>
+          <p>English Language and Literature-এ মোট ৭,০৯২টি প্রশ্ন, আর ১০ম–৫০তম বিসিএস প্রিলিমিনারি প্রশ্নব্যাংকে মোট ৫,২৫৬টি প্রশ্ন। প্রিলিমিনারি পরীক্ষা মোট ২০০ নম্বরের।</p>
           <span class="open-line">বিভাগটি খুলুন
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </span>
@@ -1398,7 +1398,7 @@
         </button>
         <div class="sec-head" style="margin-top:22px">
           <h2>BCS Preliminary — বিসিএস প্রিলিমিনারি</h2>
-          <p id="bcs-intro-note">প্রিলিমিনারি পরীক্ষা মোট ২০০ নম্বরের। English Language and Literature-এ মোট ৭,০৯২টি প্রশ্ন (৩৭টি অধ্যায়)।</p>
+          <p id="bcs-intro-note">প্রিলিমিনারি পরীক্ষা মোট ২০০ নম্বরের। English Language and Literature-এ মোট ৭,০৯২টি প্রশ্ন (৩৭টি অধ্যায়)। ১০ম–৫০তম বিসিএস প্রিলিমিনারি প্রশ্নব্যাংকে মোট ৫,২৫৬টি প্রশ্ন (১১টি বিষয়)।</p>
         </div>
         <div class="cards" id="bcs-subjects"></div>
         <div class="note" id="bcs-note" role="status"></div>
@@ -1940,17 +1940,19 @@
          ব্লকে। বাকি বিষয়গুলোতে শুধু "শীঘ্রই আসছে" দেখানো হয়।
          পরে কোনো বিষয়ের প্রশ্ন তৈরি হলে SSC-র মতো করে কুইজ চালু করা যাবে। */
       var BCS_SUBJECTS = [
-        { name: "বাংলা ভাষা ও সাহিত্য", marks: 35 },
+        { id: "bcs-bank-bangla", section: "bcs", name: "বাংলা ভাষা ও সাহিত্য", marks: 35, quiz: true, qbank: true, chapters: [["প্রশ্ন ব্যাংক", 1016]] },
         { id: "bcs-english", section: "bcs", name: "English Language and Literature", bn: "ইংরেজি ভাষা ও সাহিত্য", marks: 35, quiz: true,
           chapters: [["Parts of Speech", 5], ["Noun", 306], ["Number", 189], ["Gender", 104], ["Pronoun", 245], ["Verb", 304], ["Adjective", 25], ["Articles", 235], ["Degree of Comparison", 188], ["Adverb", 48], ["Conjunction & Linkers", 229], ["Interjection", 5], ["Identification of Parts of Speech", 132], ["Interchange of Parts of Speech", 235], ["Derivatives", 75], ["Latin Adjectives", 34], ["Suffix & Prefix", 57], ["Position of Parts of Speech", 253], ["Same Word used as Different Parts of Speech", 68], ["Preposition", 340], ["Appropriate Prepositions", 937], ["Group Verbs", 461], ["Identification of Tense", 36], ["Active and Passive Voice", 289], ["Narration/Speech", 206], ["Subject-Verb Agreement", 313], ["Right Form of Verb", 1115], ["Sequence of Tenses", 28], ["Conditional Sentence", 182], ["Parallelism & Structure Agreement", 34], ["Redundancy", 28], ["Inversion of Verbs", 35], ["Affirmative & Negative Agreement", 46], ["Present Subjunctive", 38], ["Dangling Modifier", 167], ["Identification of Phrase", 61], ["Identification of Clause", 39]] },
-        { name: "বাংলাদেশ বিষয়াবলি", marks: 30 },
-        { name: "আন্তর্জাতিক বিষয়াবলি", marks: 20 },
-        { name: "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা", marks: 10 },
-        { name: "সাধারণ বিজ্ঞান", marks: 15 },
-        { name: "কম্পিউটার ও তথ্য প্রযুক্তি", marks: 15 },
-        { name: "গাণিতিক যুক্তি", marks: 15 },
-        { name: "মানসিক দক্ষতা", marks: 15 },
-        { name: "নৈতিকতা, মূল্যবোধ ও সুশাসন", marks: 10 }
+        { id: "bcs-bank-english", section: "bcs", name: "English (প্রশ্ন ব্যাংক)", marks: 35, quiz: true, qbank: true, chapters: [["প্রশ্ন ব্যাংক", 1004]] },
+        { id: "bcs-bank-math", section: "bcs", name: "গাণিতিক যুক্তি", marks: 15, quiz: true, qbank: true, chapters: [["প্রশ্ন ব্যাংক", 593]] },
+        { id: "bcs-bank-bd", section: "bcs", name: "বাংলাদেশ বিষয়াবলি", marks: 30, quiz: true, qbank: true, chapters: [["প্রশ্ন ব্যাংক", 799]] },
+        { id: "bcs-bank-intl", section: "bcs", name: "আন্তর্জাতিক বিষয়াবলি", marks: 20, quiz: true, qbank: true, chapters: [["প্রশ্ন ব্যাংক", 661]] },
+        { id: "bcs-bank-geo", section: "bcs", name: "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা", marks: 10, quiz: true, qbank: true, chapters: [["প্রশ্ন ব্যাংক", 182]] },
+        { id: "bcs-bank-science", section: "bcs", name: "সাধারণ বিজ্ঞান", marks: 15, quiz: true, qbank: true, chapters: [["প্রশ্ন ব্যাংক", 511]] },
+        { id: "bcs-bank-computer", section: "bcs", name: "কম্পিউটার ও তথ্য প্রযুক্তি", marks: 15, quiz: true, qbank: true, chapters: [["প্রশ্ন ব্যাংক", 207]] },
+        { id: "bcs-bank-mental", section: "bcs", name: "মানসিক দক্ষতা", marks: 15, quiz: true, qbank: true, chapters: [["প্রশ্ন ব্যাংক", 149]] },
+        { id: "bcs-bank-ethics", section: "bcs", name: "নৈতিকতা, মূল্যবোধ ও সুশাসন", marks: 10, quiz: true, qbank: true, chapters: [["প্রশ্ন ব্যাংক", 127]] },
+        { id: "bcs-bank-gk", section: "bcs", name: "সাধারণ জ্ঞান", quiz: true, qbank: true, chapters: [["প্রশ্ন ব্যাংক", 7]] }
       ];
 
       /* প্রশ্নব্যাংক — প্রতিটি প্রশ্ন: q = প্রশ্ন (শেষে বোর্ডের নাম),
@@ -2059,7 +2061,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-06-nibondhon-v1";
+          return v || "2026-12-06-bcs10-50-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
@@ -2976,7 +2978,9 @@
               if (i > 0) list += (i + 1 <= 7 ? ", " : " ও ");
               list += p;
             });
-            note.textContent = "প্রিলিমিনারি পরীক্ষা মোট ২০০ নম্বরের। English Language and Literature-এ মোট ৭,০৯২টি প্রশ্ন (৩৭টি অধ্যায়)।";
+            var bankTotal = 0; var bankCount = 0;
+            BCS_SUBJECTS.forEach(function (s) { if (s.qbank) { bankTotal += subjectTotal(s); bankCount += 1; } });
+            note.textContent = "প্রিলিমিনারি পরীক্ষা মোট ২০০ নম্বরের। English Language and Literature-এ মোট ৭,০৯২টি প্রশ্ন (৩৭টি অধ্যায়)। ১০ম–৫০তম বিসিএস প্রিলিমিনারি প্রশ্নব্যাংকে মোট " + toBn(String(bankTotal).replace(/\B(?=(\d{3})+(?!\d))/g, ",")) + "টি প্রশ্ন (" + toBn(bankCount) + "টি বিষয়)।";
           }
         }
         buildBcsDesc();
@@ -3339,10 +3343,13 @@
         /* ---------- BCS Preliminary subject cards ----------
            English Language and Literature বিষয়ে অধ্যায়ভিত্তিক কুইজ
            চালু আছে (অধ্যায় ১: Parts of Speech, অধ্যায় ২: Noun, অধ্যায় ৩: Number, অধ্যায় ৪: Gender, অধ্যায় ৫: Pronoun, অধ্যায় ৬: Verb, অধ্যায় ৭: Adjective, অধ্যায় ৮: Articles, অধ্যায় ৯: Degree of Comparison, অধ্যায় ১০: Adverb, অধ্যায় ১১: Conjunction & Linkers, অধ্যায় ১২: Interjection) — ওই কার্ডে চাপ দিলে
-           অধ্যায়ের তালিকা খোলে। বাকি বিষয়গুলোতে এখনো কোনো প্রশ্ন
-           নেই — HSC-র মতোই "শীঘ্রই আসছে", চাপ দিলে ছোট্ট নোট দেখায়।
-           কার্ডে বিষয়ের পূর্ণমানও দেখানো হয়। English Language and
-           Literature কার্ডটির নাম ইংরেজিতেই থাকে (সিলেবাসের নাম অনুযায়ী)। */
+           অধ্যায়ের তালিকা খোলে। ১০ম–৫০তম বিসিএস প্রিলিমিনারি প্রশ্নব্যাংকের
+           ১১টি বিষয়েও (qbank: true) কুইজ চালু — প্রতিটিতে একটাই অধ্যায়
+           ("প্রশ্ন ব্যাংক"), সব প্রশ্নের শেষে [বিসিএস N] লেবেল থাকে।
+           কার্ডে বিষয়ের পূর্ণমানও দেখানো হয় (সাধারণ জ্ঞান বিষয়ে কোনো
+           পূর্ণমান নেই, তাই সেখানে শুধু প্রশ্নের সংখ্যা দেখায়)। English
+           Language and Literature কার্ডটির নাম ইংরেজিতেই থাকে (সিলেবাসের
+           নাম অনুযায়ী)। */
         var bcsGrid = el("bcs-subjects");
         var bcsNote = el("bcs-note");
         BCS_SUBJECTS.forEach(function (s) {
@@ -3350,12 +3357,21 @@
           btn.className = "card";
           btn.type = "button";
           if (s.quiz) {
-            btn.innerHTML =
-              '<span class="card-top"><span class="card-icon" aria-hidden="true">' + ICON_BOOK + '</span>' +
-              '<span class="badge badge-live">কুইজ চালু</span></span>' +
-              "<h3>" + esc(s.name) + (s.bn ? ' <span class="en">— ' + esc(s.bn) + "</span>" : "") + "</h3>" +
-              "<p>পূর্ণমান: " + toBn(s.marks) + " নম্বর। " + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(subjectTotal(s)) + "টি প্রশ্ন (MASTER English বই থেকে) — অধ্যায়ভিত্তিক কুইজ এখনই দেওয়া যাবে।</p>" +
-              '<span class="open-line">অধ্যায়ের তালিকা ' + ARR + "</span>";
+            if (s.qbank) {
+              btn.innerHTML =
+                '<span class="card-top"><span class="card-icon" aria-hidden="true">' + ICON_BOOK + '</span>' +
+                '<span class="badge badge-live">কুইজ চালু</span></span>' +
+                "<h3>" + esc(s.name) + (s.bn ? ' <span class="en">— ' + esc(s.bn) + "</span>" : "") + "</h3>" +
+                "<p>" + (s.marks ? "পূর্ণমান: " + toBn(s.marks) + " নম্বর। " : "") + toBn(subjectTotal(s)) + "টি প্রশ্ন (১০ম–৫০তম বিসিএস প্রিলিমিনারি প্রশ্নব্যাংক) — কুইজ এখনই দেওয়া যাবে।</p>" +
+                '<span class="open-line">প্রশ্নের তালিকা ' + ARR + "</span>";
+            } else {
+              btn.innerHTML =
+                '<span class="card-top"><span class="card-icon" aria-hidden="true">' + ICON_BOOK + '</span>' +
+                '<span class="badge badge-live">কুইজ চালু</span></span>' +
+                "<h3>" + esc(s.name) + (s.bn ? ' <span class="en">— ' + esc(s.bn) + "</span>" : "") + "</h3>" +
+                "<p>পূর্ণমান: " + toBn(s.marks) + " নম্বর। " + toBn(s.chapters.length) + "টি অধ্যায় • " + toBn(subjectTotal(s)) + "টি প্রশ্ন (MASTER English বই থেকে) — অধ্যায়ভিত্তিক কুইজ এখনই দেওয়া যাবে।</p>" +
+                '<span class="open-line">অধ্যায়ের তালিকা ' + ARR + "</span>";
+            }
             btn.addEventListener("click", function () { openSubject(s); });
           } else {
             btn.classList.add("is-locked");
@@ -3409,9 +3425,10 @@
              শিট থেকে যোগ করা প্রশ্ন থাকলে সেগুলোও গুনতিতে আসে। */
           var shownCount = (hasQuiz && bank[bid][chKey].length) ? bank[bid][chKey].length : ch[1];
           var isJob = s.section === "nsi" || s.section === "petro" || s.section === "nibondhon";
+          var isQbank = !!s.qbank;
           var info =
             '<div class="ch-info"><span class="ch-num" aria-hidden="true">' + toBn(chNumOf(s, idx)) + "</span>" +
-            "<div><h3>" + (isJob ? esc(ch[0]) : "অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + esc(ch[0])) + (isNewest ? '<span class="badge-new">নতুন</span>' : "") + "</h3>" +
+            "<div><h3>" + (isJob || isQbank ? esc(ch[0]) : "অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + esc(ch[0])) + (isNewest ? '<span class="badge-new">নতুন</span>' : "") + "</h3>" +
             "<p>" + toBn(shownCount) + (isBcs || s.section === "hsc" || s.section === "admission" || s.section === "nsi" || s.section === "petro" || s.section === "nibondhon" ? "টি প্রশ্ন" : "টি বোর্ড প্রশ্ন") + "</p></div></div>";
           var row;
           if (hasQuiz) {
@@ -3453,8 +3470,8 @@
           row.className = "chapter-row final-exam-row";
           row.innerHTML =
             '<div class="ch-info"><span class="ch-num" aria-hidden="true">' + toBn(n) + "</span>" +
-            "<div><h3>সব " + (isBcs ? "টপিকের" : "অধ্যায়ের") + " পরীক্ষা — " + toBn(n) + "টি প্রশ্নের পরীক্ষা</h3>" +
-            "<p>পূর্ণমান " + toBn(n) + " • সব " + (isBcs ? "টপিক" : "অধ্যায়") + " থেকে প্রশ্ন • " + toBn(n) + "টি প্রশ্ন • সময় " + toBn(mins) + " মিনিট</p></div></div>" +
+            "<div><h3>সব " + (s.qbank ? "প্রশ্নের" : isBcs ? "টপিকের" : "অধ্যায়ের") + " পরীক্ষা — " + toBn(n) + "টি প্রশ্নের পরীক্ষা</h3>" +
+            "<p>পূর্ণমান " + toBn(n) + " • সব " + (s.qbank ? "প্রশ্ন" : isBcs ? "টপিক" : "অধ্যায়") + " থেকে প্রশ্ন • " + toBn(n) + "টি প্রশ্ন • সময় " + toBn(mins) + " মিনিট</p></div></div>" +
             '<div class="ch-actions"><button class="btn btn-solid btn-sm" type="button" data-act="final-exam">পরীক্ষা দিন</button></div>';
           row.querySelector('[data-act="final-exam"]').addEventListener("click", function () { startSubjectExam(s); });
           list.appendChild(row);
@@ -3475,7 +3492,11 @@
           el("subj-title").textContent = s.name;
           var list = el("chapter-list");
           list.innerHTML = "";
-          el("subj-sub").textContent = "মোট " + toBn(s.chapters.length) + (isNsi || isPetro || isNibondhon ? "টি পরীক্ষা • " : "টি অধ্যায় • ") + toBn(subjectTotal(s)) + (isBcs || isHsc || isAdmission || isNsi || isPetro || isNibondhon ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + (isNsi || isPetro || isNibondhon ? "যেসব পরীক্ষার প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।" : "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।");
+          if (s.qbank) {
+            el("subj-sub").textContent = "মোট " + toBn(subjectTotal(s)) + "টি প্রশ্ন। প্রশ্নগুলো দেখা ও টেস্ট দেওয়া যাবে।";
+          } else {
+            el("subj-sub").textContent = "মোট " + toBn(s.chapters.length) + (isNsi || isPetro || isNibondhon ? "টি পরীক্ষা • " : "টি অধ্যায় • ") + toBn(subjectTotal(s)) + (isBcs || isHsc || isAdmission || isNsi || isPetro || isNibondhon ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + (isNsi || isPetro || isNibondhon ? "যেসব পরীক্ষার প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।" : "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।");
+          }
           s.chapters.forEach(function (ch, idx) { addChapterRow(list, s, idx, bank); });
           addFinalExamRow(list, s, bank);
           showView("view-subject");
@@ -3494,7 +3515,7 @@
             s.chapters.forEach(function (ch, idx) {
               SEARCH_INDEX.push({
                 kind: "chapter", s: s, idx: idx,
-                label: (s.section === "nsi" || s.section === "petro" || s.section === "nibondhon") ? ch[0] : "অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + ch[0],
+                label: (s.section === "nsi" || s.section === "petro" || s.section === "nibondhon" || s.qbank) ? ch[0] : "অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + ch[0],
                 sub: s.name + " • " + secLabel,
                 hay: base + " " + ch[0].toLowerCase()
               });
@@ -3573,8 +3594,9 @@
           currentChapter = { subject: s, chIdx: idx };
           var qs = bankData(s)[bankIdOf(s)][chKeyOf(s, idx)];
           var isJob = s.section === "nsi" || s.section === "petro" || s.section === "nibondhon";
-          el("chapter-title").textContent = isJob ? s.name + " — " + s.chapters[idx][0] : s.name + " — অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + s.chapters[idx][0];
-          setChaptersBackText(isJob);
+          var isQbank = !!s.qbank;
+          el("chapter-title").textContent = (isJob || isQbank) ? s.name + " — " + s.chapters[idx][0] : s.name + " — অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + s.chapters[idx][0];
+          setChaptersBackText(isJob, isQbank);
           el("chapter-count").textContent = "মোট " + toBn(qs.length) + "টি প্রশ্ন";
           el("chapter-extra").innerHTML = (s.id === "biology" && idx === 0) ? classChartHtml() : "";
           var input = el("mcq-search");
@@ -24707,7 +24729,7 @@ function drawMathCh14(kind) {
           var box = el("mcq-filter");
           /* সরকারি চাকরি (NSI/Petrobangla/Nibondhon)-তে বোর্ড/স্কুলের প্রশ্ন আসে না —
              একটাই ধরনের প্রশ্ন, তাই ফিল্টারটা এখানে দেখানোই হয় না। */
-          if (currentChapter && currentChapter.subject && (currentChapter.subject.section === "nsi" || currentChapter.subject.section === "petro" || currentChapter.subject.section === "nibondhon")) {
+          if (currentChapter && currentChapter.subject && (currentChapter.subject.section === "nsi" || currentChapter.subject.section === "petro" || currentChapter.subject.section === "nibondhon" || currentChapter.subject.qbank)) {
             box.hidden = true;
             box.innerHTML = "";
             return;
@@ -25971,7 +25993,7 @@ function drawMathCh14(kind) {
           var isBcs = subject.section === "bcs";
           var pool = bankData(subject)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
           var isJob = subject.section === "nsi" || subject.section === "petro" || subject.section === "nibondhon";
-          el("setup-title").textContent = isJob ? subject.name + " — " + subject.chapters[chIdx][0] : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0];
+          el("setup-title").textContent = (isJob || subject.qbank) ? subject.name + " — " + subject.chapters[chIdx][0] : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0];
           el("setup-sub").textContent = "কত নম্বরের টেস্ট দিতে চান, বেছে নিন। প্রতিটা প্রশ্নের জন্য ১ মার্ক।" +
             (isBcs ? " প্রতিটি ভুল উত্তরে −০.২৫ নম্বর কাটা যাবে।" : " ভুল উত্তরে কোনো নম্বর কাটা যাবে না।");
           var sizes = isBcs ? [30, 50, 100] : [30, 50];
@@ -26011,8 +26033,8 @@ function drawMathCh14(kind) {
           var sourceQs = bankData(subject)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
           var isJob = subject.section === "nsi" || subject.section === "petro" || subject.section === "nibondhon";
           beginQuiz(subject, {
-            title: isJob ? subject.name + " — " + subject.chapters[chIdx][0] : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0],
-            label: isJob ? subject.name + " — " + subject.chapters[chIdx][0] + " (টেস্ট)" : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + " (টেস্ট)",
+            title: (isJob || subject.qbank) ? subject.name + " — " + subject.chapters[chIdx][0] : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0],
+            label: (isJob || subject.qbank) ? subject.name + " — " + subject.chapters[chIdx][0] + " (টেস্ট)" : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + " (টেস্ট)",
             mode: "টেস্ট • পূর্ণমান " + toBn(size),
             qs: buildTestQuestions(sourceQs, size),
             cfg: { kind: "chapter", chIdx: chIdx, size: size }
@@ -26033,9 +26055,9 @@ function drawMathCh14(kind) {
           var total = 0;
           pools.forEach(function (p) { total += p.length; });
           var n = Math.min(100, total);
-          lbEnsureName(subject, subject.name + " — সব অধ্যায়ের পরীক্ষা", function () {
+          lbEnsureName(subject, subject.name + " — " + (subject.qbank ? "সব প্রশ্নের পরীক্ষা" : "সব অধ্যায়ের পরীক্ষা"), function () {
             beginQuiz(subject, {
-              title: subject.name + " — সব " + (subject.section === "bcs" ? "টপিকের" : "অধ্যায়ের") + " পরীক্ষা",
+              title: subject.name + " — সব " + (subject.qbank ? "প্রশ্নের" : subject.section === "bcs" ? "টপিকের" : "অধ্যায়ের") + " পরীক্ষা",
               label: subject.name + " — " + toBn(n) + "টি প্রশ্নের পরীক্ষা",
               mode: "পরীক্ষা • পূর্ণমান " + toBn(n),
               qs: buildSubjectExamQuestions(pools, n),
@@ -26058,7 +26080,7 @@ function drawMathCh14(kind) {
             answers: new Array(qs.length).fill(null),
             left: minutes * 60, label: plan.label, cfg: plan.cfg
           };
-          setChaptersBackText(subject.section === "nsi" || subject.section === "petro" || subject.section === "nibondhon");
+          setChaptersBackText(subject.section === "nsi" || subject.section === "petro" || subject.section === "nibondhon", !!subject.qbank);
           el("quiz-title").textContent = plan.title;
           el("quiz-mode").textContent = plan.mode + " • " + toBn(qs.length) + "টি প্রশ্ন";
           el("quiz-rule").textContent = subject.section === "bcs"
@@ -26287,10 +26309,10 @@ function drawMathCh14(kind) {
           nb.forEach(function (e) { byKey[e.key] = e; });
           var today = mkTodayStr();
           var chapterLabel = QZ.cfg.kind === "chapter"
-            ? ((QZ.subject.section === "nsi" || QZ.subject.section === "petro" || QZ.subject.section === "nibondhon") ? QZ.subject.chapters[QZ.cfg.chIdx][0] : "অধ্যায় " + toBn(chNumOf(QZ.subject, QZ.cfg.chIdx)) + ": " + QZ.subject.chapters[QZ.cfg.chIdx][0])
+            ? ((QZ.subject.section === "nsi" || QZ.subject.section === "petro" || QZ.subject.section === "nibondhon" || QZ.subject.qbank) ? QZ.subject.chapters[QZ.cfg.chIdx][0] : "অধ্যায় " + toBn(chNumOf(QZ.subject, QZ.cfg.chIdx)) + ": " + QZ.subject.chapters[QZ.cfg.chIdx][0])
             : QZ.cfg.kind === "live"
               ? QZ.subject.name
-              : "সব অধ্যায়ের পরীক্ষা";
+              : (QZ.subject.qbank ? "সব প্রশ্নের পরীক্ষা" : "সব অধ্যায়ের পরীক্ষা");
           var added = 0;
           QZ.qs.forEach(function (q, qi) {
             if (QZ.answers[qi] !== null && QZ.answers[qi] === q.a) return;
@@ -26463,8 +26485,8 @@ function drawMathCh14(kind) {
            currentSubject না থাকলে (যেমন ভুলের খাতা থেকে সরাসরি
            টেস্টে ঢুকলে) চলমান কুইজের বিষয়, সেটাও না থাকলে হোম —
            যাতে এই বোতাম কখনো নীরবে কিছু না করে। */
-        function setChaptersBackText(isJob) {
-          var t = isJob ? "পরীক্ষার তালিকায় ফিরুন" : "অধ্যায়ের তালিকায় ফিরুন";
+        function setChaptersBackText(isJob, isQbank) {
+          var t = isQbank ? "প্রশ্নের তালিকায় ফিরুন" : isJob ? "পরীক্ষার তালিকায় ফিরুন" : "অধ্যায়ের তালিকায় ফিরুন";
           var a = el("chapter-back-label"); if (a) a.textContent = t;
           var b = el("quiz-back-label"); if (b) b.textContent = t;
           var c = el("btn-to-chapters-label"); if (c) c.textContent = t;
