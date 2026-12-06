@@ -696,6 +696,12 @@
       .quiz-head h2 { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.4; }
       .quiz-meta {
         display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center;
+        /* পরীক্ষার সময়টা সবসময় চোখের সামনে — প্রশ্ন স্ক্রল করলেও
+           এই বারটা উপরে আটকে থাকে (sticky)। #quiz-main লম্বা, তাই
+           বারটা পুরো প্রশ্নের তালিকা জুড়ে আটকে থাকতে পারে। */
+        position: sticky; top: 0; z-index: 30;
+        background: var(--bg); padding: 8px 0;
+        border-bottom: 1px solid var(--line);
       }
       .quiz-meta span {
         background: var(--surface-2); border: 1px solid var(--line);
@@ -1519,13 +1525,13 @@
         <div id="quiz-main">
           <div class="quiz-head">
             <h2 id="quiz-title"></h2>
-            <div class="quiz-meta">
-              <span id="quiz-mode"></span>
-              <span id="quiz-progress"></span>
-              <span class="timer" id="quiz-timer" hidden></span>
-            </div>
             <p class="quiz-rule" id="quiz-rule"></p>
             <div class="progress-bar"><span id="progress-fill"></span></div>
+          </div>
+          <div class="quiz-meta">
+            <span id="quiz-mode"></span>
+            <span id="quiz-progress"></span>
+            <span class="timer" id="quiz-timer" hidden></span>
           </div>
           <div id="q-list"></div>
           <div class="quiz-submit">
@@ -2017,15 +2023,66 @@
 
         /* ---------- View switching ---------- */
         var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-admission", "view-govt", "view-nsi", "view-petro", "view-nibondhon", "view-bcs", "view-subject", "view-chapter", "view-quiz", "view-live", "view-mistakes", "view-admin"];
-        function showView(id) {
-          if (examLock && id !== "view-quiz") {
-            examLockPending = function () { showView(id); };
-            examLockDialogShow();
-            return;
-          }
+        /* ---------- ধাপে ধাপে ব্যাক (মোবাইল ব্যাক বোতাম) ----------
+           প্রতিটা ভিউয়ের একটা হ্যাশ আছে (#view-ssc, #view-chapter …;
+           হোম = খালি হ্যাশ, অ্যাডমিন = #admin)। সামনে গেলে showView()
+           pushState দিয়ে হ্যাশ বসায় (ইতিহাসে এন্ট্রি পড়ে, কিন্তু
+           hashchange ওঠে না, পাতাও স্ক্রল হয় না)। ব্যাক বোতাম
+           (মোবাইলের সিস্টেম ব্যাক / সোয়াইপ-ব্যাক সহ) হ্যাশ বদলায়,
+           hashchange শুনে আগের ভিউ দেখায়। হোমই মূল — হোম থেকে ব্যাক
+           চাপলে সাইট থেকে বের হয়ে যায় (স্বাভাবিক ব্রাউজার আচরণ)।
+           পরীক্ষা চলাকালীন ব্যাক লকের popstate হ্যান্ডলারই সামলায়
+           (ডায়ালগ দেখায়) — hashchange তখন ভিউ বদলায় না। */
+        var navCurrent = "view-home";
+        function navHash(id) {
+          if (id === "view-home") return "";
+          if (id === "view-admin") return "#admin";
+          return "#" + id;
+        }
+        function navViewFromHash(h) {
+          if (!h || h === "#") return "view-home";
+          if (h === "#admin") return "view-admin";
+          var id = h.slice(1);
+          return VIEWS.indexOf(id) >= 0 ? id : null;
+        }
+        function navShow(id) {
+          navCurrent = id;
           VIEWS.forEach(function (v) { el(v).hidden = v !== id; });
           if (id === "view-ssc") computeSscStats();
           window.scrollTo(0, 0);
+        }
+        function navBack() {
+          try {
+            if (examLock) { examLockDialogShow(); return; }
+            history.back();
+          } catch (e) {}
+        }
+        function navOnHashChange() {
+          try {
+            var id = navViewFromHash(location.hash);
+            if (!id || id === navCurrent) return;
+            if (examLock && id !== "view-quiz") return;
+            if (id === "view-admin") { admOpen(); return; }
+            if (id === "view-subject" && !currentSubject) { navShow("view-home"); return; }
+            if (id === "view-chapter" && !currentChapter) { navShow("view-home"); return; }
+            if (id === "view-quiz" && !QZ) { navShow("view-home"); return; }
+            if (id === "view-mistakes") { openMistakesView(); return; }
+            navShow(id);
+          } catch (e) {}
+        }
+        window.addEventListener("hashchange", navOnHashChange);
+        function showView(id) {
+          if (examLock && id !== "view-quiz") {
+            examLockDialogShow();
+            return;
+          }
+          navShow(id);
+          try {
+            var h = navHash(id);
+            if (location.hash !== h) {
+              history.pushState(null, "", location.pathname + location.search + h);
+            }
+          } catch (e) {}
         }
 
         /* ---------- পরীক্ষা লক ----------
@@ -2042,7 +2099,6 @@
            নিজে নিজে জমা হয়ে যায় (অটো-জমা)। লকের কোডে কোনো ভুল
            হলেও কুইজ যেন না ভাঙে — সব জায়গায় try/catch। */
         var examLock = false;
-        var examLockPending = null;
         var examLockBeaconSent = false;
         var examLockGuard = false;
         function examLockDialogShow() {
@@ -2060,10 +2116,10 @@
         function examLockOn() {
           examLock = true;
           examLockBeaconSent = false;
-          examLockPending = null;
           /* গার্ড এন্ট্রি একটাই থাকে — প্রতিবার টেস্টে নতুন করে
-             ঠেললে স্ট্যাকে একই ঠিকানার এন্ট্রি জমে যেত, আর "জমা
-             দিন"-এর পর history.go(-2) আসল আগের পেজে ফিরত না। */
+             ঠেললে স্ট্যাকে একই ঠিকানার এন্ট্রি জমে যেত। জমা দিলে
+             examLockOff() গার্ডটা তুলে নেয় (history.back), তাই
+             পরীক্ষার পর ব্যাক চাপলেই আগের ভিউ আসে। */
           if (!examLockGuard) {
             try { history.pushState({ examLock: 1 }, "", location.href); examLockGuard = true; } catch (e) {}
           }
@@ -2072,17 +2128,24 @@
         }
         function examLockOff() {
           examLock = false;
-          examLockPending = null;
           try {
             window.removeEventListener("beforeunload", examLockBeforeUnload);
             window.removeEventListener("pagehide", examLockPageHide);
           } catch (e) {}
           examLockDialogHide();
+          /* গার্ড এন্ট্রি তুলে নেওয়া — না হলে পরীক্ষার পর প্রথম ব্যাক
+             চাপ শুধু গার্ডটাই খাবে, ভিউ বদলাবে না (দুইবার চাপতে হতো)। */
+          if (examLockGuard) {
+            examLockGuard = false;
+            try { history.back(); } catch (e) {}
+          }
         }
         function examLockBeforeUnload(e) {
           if (!examLock) return;
           e.preventDefault();
-          e.returnValue = "";
+          /* খালি returnValue-তে নতুন Chrome ডায়ালগ দেখায় না — তাই
+             খালি নয়, বাংলা লেখা বসানো হলো। */
+          e.returnValue = "পরীক্ষা চলছে — বের হলে উত্তর জমা হয়ে যাবে।";
         }
         function examLockPageHide() {
           if (!examLock || examLockBeaconSent) return;
@@ -2140,20 +2203,19 @@
           }
         }
         function examLockSubmitAndLeave() {
-          var pending = examLockPending;
-          examLockPending = null;
+          /* ডায়ালগে "জমা দিন" — পরীক্ষা জমা হয়, ফলাফলের পাতাতেই
+             থাকা হয় (আগে pending চালিয়ে ফলাফল না দেখিয়েই সরিয়ে
+             নেওয়া হতো)। লক finishQuiz-ই খুলে দেয়, তাই এখান থেকে
+             নেভিগেশন আর দরকার নেই — ব্যবহারকারী ফলাফল দেখে নিজে যাবে। */
           examLockDialogHide();
           try { finishQuiz(); } catch (e) {}
-          if (pending) { try { pending(); } catch (e) {} }
         }
         function examLockContinue() {
-          examLockPending = null;
           examLockDialogHide();
         }
         window.addEventListener("popstate", function () {
           if (!examLock) { examLockGuard = false; return; }
           try { history.pushState({ examLock: 1 }, "", location.href); examLockGuard = true; } catch (e) {}
-          examLockPending = function () { try { history.go(-2); } catch (e) {} };
           examLockDialogShow();
         });
         (function () {
@@ -2210,11 +2272,16 @@
           });
         });
 
-        /* ---------- Back buttons ---------- */
-        var BACK_VIEWS = { home: "view-home", ssc: "view-ssc", hsc: "view-hsc", admission: "view-admission", govt: "view-govt", nsi: "view-nsi", petro: "view-petro", nibondhon: "view-nibondhon", bcs: "view-bcs" };
+        /* ---------- Back buttons ----------
+           (BACK_VIEWS ম্যাপ আর দরকার নেই — ব্যাক বোতাম এখন ইতিহাস
+           থেকে এক ধাপ পেছনে যায়, নির্দিষ্ট ভিউয়ে ঠেলে না।) */
         document.querySelectorAll("[data-back]").forEach(function (b) {
           b.addEventListener("click", function () {
-            showView(BACK_VIEWS[b.getAttribute("data-back")] || "view-home");
+            /* অ্যাডমিনের ব্যাক বোতাম সরাসরি হোমে যায় (নিচে নিজের
+               replaceState হ্যান্ডলারও আছে); বাকি সব ব্যাক বোতাম
+               ইতিহাস থেকে এক ধাপ পেছনে যায় — নতুন এন্ট্রি ঠেলে না। */
+            if (b.id === "admin-back") { showView("view-home"); return; }
+            navBack();
           });
         });
 
@@ -2998,8 +3065,6 @@
           showView("view-admin");
           if (!admLoaded) admLoad();
         }
-        function admCheckHash() { if (location.hash === "#admin") admOpen(); }
-        window.addEventListener("hashchange", admCheckHash);
         var admBackBtn = el("admin-back");
         if (admBackBtn) admBackBtn.addEventListener("click", function () {
           try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
@@ -3033,7 +3098,8 @@
           admPwMsg("", "");
         });
         admPwRefresh();
-        admCheckHash();
+        /* পাতা খোলা: ঠিকানায় হ্যাশ থাকলে সেই ভিউ দেখায় (#admin সহ)। */
+        navOnHashChange();
         function sheetAllSubjects() {
           var out = [];
           SSC_COMPULSORY.forEach(function (s) { out.push({ s: s, bank: "ssc" }); });
@@ -26252,7 +26318,6 @@ function drawMathCh14(kind) {
             answers: new Array(qs.length).fill(null),
             left: minutes * 60, label: plan.label, cfg: plan.cfg
           };
-          examLockOn();
           setChaptersBackText(subject.section === "nsi" || subject.section === "petro" || subject.section === "nibondhon", !!subject.qbank);
           el("quiz-title").textContent = plan.title;
           el("quiz-mode").textContent = plan.mode + " • " + toBn(qs.length) + "টি প্রশ্ন";
@@ -26273,6 +26338,11 @@ function drawMathCh14(kind) {
           el("quiz-main").hidden = false;
           renderAll();
           showView("view-quiz");
+          /* লক showView-এর পরে চালু হয় — গার্ড এন্ট্রি যেন কুইজের
+             হ্যাশ (#view-quiz) নিয়েই পড়ে। আগে চালু করলে গার্ড
+             আগের পেজের হ্যাশ নিয়ে পড়ত, আর ব্যাক চাপলে হ্যাশ
+             বদলে যেত। */
+          examLockOn();
           window.scrollTo(0, 0);
         }
 
@@ -26667,13 +26737,12 @@ function drawMathCh14(kind) {
         }
 
         function backToChapters() {
-          if (examLock) { examLockPending = backToChapters; examLockDialogShow(); return; }
+          if (examLock) { examLockDialogShow(); return; }
           stopTimer();
-          if (QZ && QZ.cfg && QZ.cfg.kind === "mistake") { openMistakesView(); return; }
-          if (QZ && QZ.cfg && QZ.cfg.kind === "live") { showView("view-live"); liveRenderDetail(QZ.cfg.section); return; }
-          var s = currentSubject || (QZ && QZ.subject);
-          if (s) { openSubject(s); return; }
-          showView("view-home");
+          /* ইতিহাস থেকে এক ধাপ পেছনে — যেখান থেকে পরীক্ষায় ঢুকেছিল
+             সেখানেই ফেরে (অধ্যায়ের প্রশ্নের তালিকা / ভুলের খাতা /
+             লাইভ এক্সাম)। নতুন এন্ট্রি ঠেলে না। */
+          try { history.back(); } catch (e) {}
         }
         el("quiz-back").addEventListener("click", backToChapters);
         el("btn-to-chapters").addEventListener("click", backToChapters);
