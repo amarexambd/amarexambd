@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-06-hsc-intro-v1" />
+    <meta name="app-build" content="2026-12-06-hsc-intro-v2" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1266,7 +1266,7 @@
         <div class="sec-head" style="margin-top:22px">
           <h2>HSC — এইচএসসি</h2>
           <p class="live-line" id="live-line-hsc" hidden></p>
-          <p>প্রথমে আবশ্যিক বিষয়, তারপর বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা — তিন বিভাগের বিষয়ের তালিকা। বাংলা ১ম পত্র, পদার্থবিজ্ঞান ১ম পত্র ও রসায়ন ১ম পত্র সম্পূর্ণ; পদার্থবিজ্ঞান ২য় পত্রের ২টি অধ্যায় ও রসায়ন ২য় পত্রের জৈব রসায়ন চালু হয়েছে — মোট ৫৭১৮টি প্রশ্ন।</p>
+          <p>মোট ৫৭১৮টি প্রশ্ন।</p>
         </div>
         <div class="sec-head" style="margin-top:26px">
           <h2 style="font-size:1.12rem">আবশ্যিক বিষয় (সবার জন্য)</h2>
@@ -1800,8 +1800,7 @@
       ];
 
       /* HSC-র বিষয়ের তালিকা — আবশ্যিক বিষয় + তিনটি বিভাগ।
-         প্রথমে আবশ্যিক বিষয়, তারপর বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা — তিন বিভাগের বিষয়ের তালিকা। বাংলা ১ম পত্র, পদার্থবিজ্ঞান ১ম পত্র ও
-         রসায়ন ১ম পত্র সম্পূর্ণ; পদার্থবিজ্ঞান ২য় পত্রের ২টি অধ্যায় ও রসায়ন ২য় পত্রের জৈব রসায়ন চালু হয়েছে — মোট ৫৭১৮টি প্রশ্ন। চালু বিষয়ে
+         মোট ৫৭১৮টি প্রশ্ন। চালু বিষয়ে
          "chapters" যোগ করা আছে, বাকি বিষয়গুলোতে শুধু
          "শীঘ্রই আসছে" দেখানো হয়। পরে কোনো বিষয়ের প্রশ্ন তৈরি
          হলে এখানে ওই বিষয়ে "chapters" যোগ করলেই কুইজ চালু করা
@@ -2300,7 +2299,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-06-hsc-intro-v1";
+          return v || "2026-12-06-hsc-intro-v2";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
