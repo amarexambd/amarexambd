@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-07-ict-ch1-v1" />
+    <meta name="app-build" content="2026-12-07-hsc-ui-v1" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1267,8 +1267,14 @@
           <h2>HSC — এইচএসসি</h2>
           <p class="live-line" id="live-line-hsc" hidden></p>
           <p>মোট ৮২৬৩টি প্রশ্ন।</p>
+          <div class="hero-tags" id="hsc-jump" aria-label="HSC বিভাগে যান">
+            <button type="button" data-jump="hsc-compulsory-head">আবশ্যিক বিষয়</button>
+            <button type="button" data-jump="hsc-group-science">বিজ্ঞান বিভাগ</button>
+            <button type="button" data-jump="hsc-group-humanities">মানবিক বিভাগ</button>
+            <button type="button" data-jump="hsc-group-business">ব্যবসায় শিক্ষা বিভাগ</button>
+          </div>
         </div>
-        <div class="sec-head" style="margin-top:26px">
+        <div class="sec-head" id="hsc-compulsory-head" style="margin-top:26px">
           <h2 style="font-size:1.12rem">আবশ্যিক বিষয় (সবার জন্য)</h2>
         </div>
         <div class="cards" id="hsc-compulsory"></div>
@@ -2300,7 +2306,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-07-ict-ch1-v1";
+          return v || "2026-12-07-hsc-ui-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
@@ -3526,22 +3532,43 @@
 
         var hscGroupGrid = el("hsc-groups");
         HSC_GROUPS.forEach(function (g) {
+          /* বিভাগের কার্ড: চালু বিষয় (chapters আছে) থাকলে খোলা কার্ড,
+             না থাকলে "শীঘ্রই আসছে" + তালা। */
+          var liveCount = g.subjects.filter(function (s) { return typeof s !== "string" && s.chapters; }).length;
           var btn = document.createElement("button");
-          btn.className = "card is-locked";
+          btn.className = liveCount ? "card" : "card is-locked";
           btn.type = "button";
+          btn.id = "hsc-group-" + g.id;
           btn.innerHTML =
             '<span class="card-top"><span class="card-icon" aria-hidden="true">' + HSC_GROUP_ICONS[g.id] + '</span>' +
-            '<span class="badge">' + LOCK + 'শীঘ্রই আসছে</span></span>' +
+            (liveCount
+              ? '<span class="badge badge-live">কুইজ চালু</span></span>'
+              : '<span class="badge">' + LOCK + 'শীঘ্রই আসছে</span></span>') +
             "<h3>" + esc(g.name) + "</h3>" +
-            "<p>মোট " + toBn(g.subjects.length) + "টি বিষয় (১ম ও ২য় পত্রসহ)। সব বিষয়ের প্রশ্নব্যাংক এখন তৈরি হচ্ছে।</p>" +
+            "<p>মোট " + toBn(g.subjects.length) + "টি বিষয় (১ম ও ২য় পত্রসহ)। " +
+            (liveCount
+              ? toBn(liveCount) + "টি বিষয়ের প্রশ্নব্যাংক চালু হয়েছে।"
+              : "সব বিষয়ের প্রশ্নব্যাংক এখন তৈরি হচ্ছে।") + "</p>" +
             '<span class="open-line">বিষয়ের তালিকা ' + ARR + "</span>";
           btn.addEventListener("click", function () { openHscGroup(g); });
           hscGroupGrid.appendChild(btn);
         });
 
+        /* HSC পেজের উপরের দ্রুত-যাওয়ার অপশন — চাপ দিলে ওই অংশে স্ক্রল করে। */
+        document.querySelectorAll("#hsc-jump button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var t = el(b.getAttribute("data-jump"));
+            if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
         function openHscGroup(g) {
           el("hsc-group-title").textContent = "HSC — " + g.name;
-          el("hsc-group-sub").textContent = "মোট " + toBn(g.subjects.length) + "টি বিষয়। HSC-র প্রশ্ন এখনো তৈরি হয়নি, তাই সব বিষয়েই আপাতত \"শীঘ্রই আসছে\"।";
+          var gLive = g.subjects.filter(function (s) { return typeof s !== "string" && s.chapters; }).length;
+          el("hsc-group-sub").textContent = "মোট " + toBn(g.subjects.length) + "টি বিষয়। " +
+            (gLive
+              ? toBn(gLive) + "টি বিষয়ের প্রশ্ন তৈরি হয়েছে, বাকিগুলো আসছে।"
+              : "HSC-র প্রশ্ন এখনো তৈরি হয়নি, তাই সব বিষয়েই আপাতত \"শীঘ্রই আসছে\"।");
           var grid = el("hsc-group-subjects");
           var note = el("hsc-group-note");
           grid.innerHTML = "";
