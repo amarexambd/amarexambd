@@ -3694,6 +3694,11 @@
            পরীক্ষার সারি — সব অধ্যায় মিলিয়ে প্রশ্ন আসে। এটি শুধু
            UI-এর সারি; প্রশ্নের ডেটায় কোনো ভুয়া অধ্যায় যোগ হয় না।
            যেসব বিষয়ের কোনো অধ্যায়েই প্রশ্ন নেই, সেখানে সারি আসে না। */
+        /* ছোট ফাইনাল (২৫/৩০ মার্ক): বিজ্ঞান বিভাগের বিষয়ে ২৫ মার্ক,
+           বাকি সব বিষয়ে ৩০ মার্ক; সময় দুটোতেই ২৫ মিনিট। */
+        var SCIENCE_SUBJECT_IDS = ["phy1", "phy2", "chem1", "chem2", "bio1", "bio2", "hm1", "hm2", "physics", "chemistry", "biology", "higher-math"];
+        function isScienceSubject(s) { try { return SCIENCE_SUBJECT_IDS.indexOf(s.id || "") !== -1; } catch (e) { return false; } }
+        function shortFinalMarks(s) { return isScienceSubject(s) ? 25 : 30; }
         function addFinalExamRow(list, s, bank) {
           var total = 0;
           s.chapters.forEach(function (ch, idx) {
@@ -3712,6 +3717,23 @@
             "<p>পূর্ণমান " + toBn(n) + " • সব " + (s.qbank ? "প্রশ্ন" : isBcs ? "টপিক" : "অধ্যায়") + " থেকে প্রশ্ন • " + toBn(n) + "টি প্রশ্ন • সময় " + toBn(mins) + " মিনিট</p></div></div>" +
             '<div class="ch-actions"><button class="btn btn-solid btn-sm" type="button" data-act="final-exam">পরীক্ষা দিন</button></div>';
           row.querySelector('[data-act="final-exam"]').addEventListener("click", function () { startSubjectExam(s); });
+          list.appendChild(row);
+          addShortFinalExamRow(list, s, bank, total);
+        }
+
+        /* ছোট ফাইনালের সারি — ১০০ মার্কের সারির ঠিক পরে বসে। */
+        function addShortFinalExamRow(list, s, bank, total) {
+          var isBcs = s.section === "bcs";
+          var marks = shortFinalMarks(s);
+          var n = Math.min(marks, total);
+          var row = document.createElement("div");
+          row.className = "chapter-row final-exam-row short-final-row";
+          row.innerHTML =
+            '<div class="ch-info"><span class="ch-num" aria-hidden="true">' + toBn(n) + "</span>" +
+            "<div><h3>সব " + (s.qbank ? "প্রশ্নের" : isBcs ? "টপিকের" : "অধ্যায়ের") + " পরীক্ষা — " + toBn(n) + " মার্ক • ২৫ মিনিট</h3>" +
+            "<p>পূর্ণমান " + toBn(n) + " • সব " + (s.qbank ? "প্রশ্ন" : isBcs ? "টপিক" : "অধ্যায়") + " থেকে প্রশ্ন • " + toBn(n) + "টি প্রশ্ন • সময় ২৫ মিনিট</p></div></div>" +
+            '<div class="ch-actions"><button class="btn btn-solid btn-sm" type="button" data-act="short-final-exam">পরীক্ষা দিন</button></div>';
+          row.querySelector('[data-act="short-final-exam"]').addEventListener("click", function () { startSubjectExam(s, true); });
           list.appendChild(row);
         }
 
@@ -24948,6 +24970,24 @@ function drawMathCh14(kind) {
           return out;
         }
 
+        /* রিভিউতে "সঠিক উত্তর" যেন ঠিক একবারই দেখায় — FIX 3।
+           q.t (ব্যাখ্যা) সব প্রশ্নেই "সঠিক উত্তর: (X) <উত্তর>" দিয়ে শুরু হয়,
+           যেখানে X হলো মূল (শাফল-আগের) অক্ষর। রিভিউতে অপশন শাফল করা হয়,
+           তাই ওপরের "সঠিক উত্তর: (Y) ..." লাইনের অক্ষর (Y) আর t-এর অক্ষর (X)
+           আলাদা হয়ে যেত — একই উত্তরের দুই অক্ষর দেখাত। তাই রিভিউতে t থেকে
+           ওই প্রিফিক্স + উত্তরের লেখাটুকু ছেঁটে শুধু বাড়তি ব্যাখ্যা (যদি থাকে)
+           দেখানো হয়; বাড়তি কিছু না থাকলে t-এর লাইনটাই আসে না। */
+        function reviewTipsText(q) {
+          if (!q || !q.t) return "";
+          var m = q.t.match(/^সঠিক উত্তর:\s*\([কখগঘঙ]\)\s*/);
+          if (!m) return q.t;
+          var rest = q.t.slice(m[0].length);
+          var ans = q.o && q.o[q.a] != null ? String(q.o[q.a]) : "";
+          if (ans && rest.indexOf(ans) === 0) rest = rest.slice(ans.length);
+          rest = rest.replace(/^[—–\-:;,.।\s]+/, "").trim();
+          return rest;
+        }
+
         /* প্রশ্নের গোত্র: স্টেমের শেষের বন্ধনীর লেবেল দেখে ঠিক হয় —
            লেবেলে "বো." বা "বোর্ড" থাকলে বোর্ড প্রশ্ন, অন্য কোনো
            বন্ধনী-লেবেল থাকলে স্কুলের প্রশ্ন, লেবেল না থাকলে সাধারণ
@@ -25050,9 +25090,13 @@ function drawMathCh14(kind) {
         }
         el("mcq-search").addEventListener("input", applyMcqSearch);
 
-        el("chapter-back").addEventListener("click", function () {
-          if (currentSubject) openSubject(currentSubject);
-        });
+        /* FIX 1 — অধ্যায়ের পেজের ব্যাক বোতাম: navBack() (পপ) ব্যবহার করা হয়।
+           আগে openSubject(currentSubject) ডাকা হতো, যা showView() দিয়ে
+           #view-subject-এর নতুন এন্ট্রি ঠেলে দিত — স্ট্যাকে নিচে পুরনো
+           #view-chapter এন্ট্রি রয়ে যেত, আর পরের ব্যাক চাপ history.back()
+           দিয়ে সেই পুরনো এন্ট্রিতে ফিরে যেত (সামনে যাওয়া)। এখন প্রতিটা
+           ব্যাক চাপ ঠিক এক ধাপ পেছনে যায় — ব্রাউজার ব্যাক বোতামের মতো। */
+        el("chapter-back").addEventListener("click", navBack);
 
         /* ---------- Quiz engine ---------- */
         var QZ = null;
@@ -25990,7 +26034,7 @@ function drawMathCh14(kind) {
         function lbTestId(subject, cfg) {
           if (cfg.kind === "live") return "live:" + cfg.examId;
           var sec = subject.section || "ssc";
-          if (cfg.kind === "subject") return sec + ":" + (subject.id || subject.name) + ":final";
+          if (cfg.kind === "subject") return sec + ":" + (subject.id || subject.name) + (cfg.shortFinal ? ":final-short" : ":final");
           return sec + ":" + (subject.id || subject.name) + ":" + chKeyOf(subject, cfg.chIdx) + ":" + cfg.size;
         }
         function lbGetName() { try { return (localStorage.getItem(LB_NAME_KEY) || "").trim(); } catch (e) { return ""; } }
@@ -26281,8 +26325,8 @@ function drawMathCh14(kind) {
 
         /* বিষয়ের সব অধ্যায়/টপিক মিলিয়ে ১০০টি প্রশ্নের চূড়ান্ত
            পরীক্ষা — আনুপাতিক বণ্টনে প্রতিটি অধ্যায় থেকে প্রশ্ন। */
-        function startSubjectExam(subject) {
-          if (!bankReady(bankWhich(subject))) { needBank(bankWhich(subject), function () { startSubjectExam(subject); }); return; }
+        function startSubjectExam(subject, shortFinal) {
+          if (!bankReady(bankWhich(subject))) { needBank(bankWhich(subject), function () { startSubjectExam(subject, shortFinal); }); return; }
           var bank = bankData(subject)[bankIdOf(subject)] || {};
           var pools = [];
           subject.chapters.forEach(function (ch, idx) {
@@ -26292,14 +26336,15 @@ function drawMathCh14(kind) {
           if (!pools.length) return;
           var total = 0;
           pools.forEach(function (p) { total += p.length; });
-          var n = Math.min(100, total);
-          lbEnsureName(subject, subject.name + " — " + (subject.qbank ? "সব প্রশ্নের পরীক্ষা" : "সব অধ্যায়ের পরীক্ষা"), function () {
+          var marks = shortFinal ? shortFinalMarks(subject) : 100;
+          var n = Math.min(marks, total);
+          lbEnsureName(subject, subject.name + " — " + (subject.qbank ? "সব প্রশ্নের পরীক্ষা" : "সব অধ্যায়ের পরীক্ষা") + (shortFinal ? " (" + toBn(n) + " মার্ক)" : ""), function () {
             beginQuiz(subject, {
-              title: subject.name + " — সব " + (subject.qbank ? "প্রশ্নের" : subject.section === "bcs" ? "টপিকের" : "অধ্যায়ের") + " পরীক্ষা",
+              title: subject.name + " — সব " + (subject.qbank ? "প্রশ্নের" : subject.section === "bcs" ? "টপিকের" : "অধ্যায়ের") + " পরীক্ষা" + (shortFinal ? " (" + toBn(n) + " মার্ক)" : ""),
               label: subject.name + " — " + toBn(n) + "টি প্রশ্নের পরীক্ষা",
               mode: "পরীক্ষা • পূর্ণমান " + toBn(n),
               qs: buildSubjectExamQuestions(pools, n),
-              cfg: { kind: "subject", size: n }
+              cfg: { kind: "subject", size: n, shortFinal: !!shortFinal }
             });
           }, "পূর্ণমান " + toBn(n) + " • " + toBn(n) + "টি প্রশ্ন");
         }
@@ -26309,7 +26354,7 @@ function drawMathCh14(kind) {
           var minutes = plan.cfg.kind === "mistake"
             ? qs.length
             : plan.cfg.kind === "subject"
-              ? finalExamMinutes(subject, qs.length)
+              ? (plan.cfg.shortFinal ? 25 : finalExamMinutes(subject, qs.length))
               : plan.cfg.kind === "live"
                 ? Math.max(1, Math.min(qs.length, plan.cfg.windowLeftMin || qs.length))
                 : chapterTestMinutes(subject, qs.length, plan.cfg.size);
@@ -26466,12 +26511,13 @@ function drawMathCh14(kind) {
             else mineLine = '<p class="bad">আপনার উত্তর: (' + MARKS[mine] + ") " + optHtml(q.o[mine]) + " — ভুল</p>";
             var item = document.createElement("div");
             item.className = "review-item";
+            var rt = reviewTipsText(q);
             item.innerHTML =
               '<p class="rq">' + toBn(qi + 1) + ". " + esc(q.q) + "</p>" +
               figHtml(q) +
               mineLine +
               '<p class="ok">সঠিক উত্তর: (' + MARKS[q.a] + ") " + optHtml(q.o[q.a]) + "</p>" +
-              (q.t ? '<p class="rt">' + tipsHtml(q.t) + "</p>" : "") +
+              (rt ? '<p class="rt">' + tipsHtml(rt) + "</p>" : "") +
               (q.e ? '<p class="rt">ব্যাখ্যা: ' + esc(q.e) + "</p>" : "");
             rev.appendChild(item);
           });
@@ -26556,7 +26602,7 @@ function drawMathCh14(kind) {
             ? ((QZ.subject.section === "nsi" || QZ.subject.section === "petro" || QZ.subject.section === "nibondhon" || QZ.subject.qbank) ? QZ.subject.chapters[QZ.cfg.chIdx][0] : "অধ্যায় " + toBn(chNumOf(QZ.subject, QZ.cfg.chIdx)) + ": " + QZ.subject.chapters[QZ.cfg.chIdx][0])
             : QZ.cfg.kind === "live"
               ? QZ.subject.name
-              : (QZ.subject.qbank ? "সব প্রশ্নের পরীক্ষা" : "সব অধ্যায়ের পরীক্ষা");
+              : (QZ.cfg.shortFinal ? (QZ.subject.qbank ? "সব প্রশ্নের পরীক্ষা (ছোট ফাইনাল)" : "সব অধ্যায়ের পরীক্ষা (ছোট ফাইনাল)") : (QZ.subject.qbank ? "সব প্রশ্নের পরীক্ষা" : "সব অধ্যায়ের পরীক্ষা"));
           var added = 0;
           QZ.qs.forEach(function (q, qi) {
             if (QZ.answers[qi] !== null && QZ.answers[qi] === q.a) return;
@@ -26749,7 +26795,7 @@ function drawMathCh14(kind) {
         el("btn-again").addEventListener("click", function () {
           if (!QZ || !QZ.cfg) return;
           if (QZ.cfg.kind === "mistake") startMistakeQuiz();
-          else if (QZ.cfg.kind === "subject") startSubjectExam(QZ.subject);
+          else if (QZ.cfg.kind === "subject") startSubjectExam(QZ.subject, !!QZ.cfg.shortFinal);
           else startQuiz(QZ.subject, QZ.cfg.chIdx, QZ.cfg.size);
         });
       })();
