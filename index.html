@@ -766,6 +766,27 @@
         color: var(--green-deep);
       }
       @media (prefers-color-scheme: dark) { .q-locked-note { color: var(--green); } }
+      /* ---------- পরীক্ষা লক — সতর্কতা ডায়ালগ ---------- */
+      .exam-lock-overlay {
+        position: fixed; inset: 0; z-index: 999;
+        background: rgba(0, 0, 0, .55);
+        display: flex; align-items: center; justify-content: center;
+        padding: 18px;
+      }
+      .exam-lock-overlay[hidden] { display: none; }
+      .exam-lock-dialog {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 24px 22px;
+        max-width: 420px; width: 100%;
+        text-align: center;
+      }
+      .exam-lock-dialog h3 { margin: 0 0 8px; font-size: 1.25rem; }
+      .exam-lock-dialog p { margin: 0 0 18px; color: var(--ink-2); }
+      .exam-lock-actions { display: flex; flex-direction: column; gap: 10px; }
+      .exam-lock-actions .btn { width: 100%; }
       .quiz-submit { margin-top: 22px; text-align: center; }
       .submit-note { margin: 0 0 10px; color: var(--ink-2); font-weight: 600; font-size: .95rem; }
       .btn-submit { width: 100%; max-width: 420px; min-height: 3.2rem; font-size: 1.1rem; }
@@ -1544,6 +1565,17 @@
         </div>
       </main>
     </div>
+    <!-- ================= পরীক্ষা লক — সতর্কতা ডায়ালগ ================= -->
+    <div class="exam-lock-overlay" id="exam-lock-overlay" hidden>
+      <div class="exam-lock-dialog" role="alertdialog" aria-labelledby="exam-lock-title">
+        <h3 id="exam-lock-title">পরীক্ষা চলছে</h3>
+        <p>পরীক্ষা চলছে — বের হতে হলে আগে জমা দিন। জমা না দিলে বের হতে পারবেন না।</p>
+        <div class="exam-lock-actions">
+          <button class="btn btn-solid" type="button" id="exam-lock-submit">জমা দিন</button>
+          <button class="btn btn-ghost" type="button" id="exam-lock-continue">পরীক্ষা চালিয়ে যান</button>
+        </div>
+      </div>
+    </div>
     <!-- ================= LIVE EXAM VIEW (আজকের লাইভ এক্সাম) ================= -->
     <div id="view-live" class="view" hidden>
       <main class="wrap-main">
@@ -1986,10 +2018,150 @@
         /* ---------- View switching ---------- */
         var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-admission", "view-govt", "view-nsi", "view-petro", "view-nibondhon", "view-bcs", "view-subject", "view-chapter", "view-quiz", "view-live", "view-mistakes", "view-admin"];
         function showView(id) {
+          if (examLock && id !== "view-quiz") {
+            examLockPending = function () { showView(id); };
+            examLockDialogShow();
+            return;
+          }
           VIEWS.forEach(function (v) { el(v).hidden = v !== id; });
           if (id === "view-ssc") computeSscStats();
           window.scrollTo(0, 0);
         }
+
+        /* ---------- পরীক্ষা লক ----------
+           পরীক্ষা চলাকালীন (beginQuiz থেকে finishQuiz পর্যন্ত) পরীক্ষার্থী
+           অ্যাপের ভেতর দিয়ে বের হতে পারবে না — ব্যাক বোতাম, হোম/অধ্যায়ের
+           বোতাম, সব নেভিগেশন showView-এর গার্ডে আটকায়, আর সতর্কতা
+           ডায়ালগ দেখায়। ডায়ালগে "জমা দিন" চাপলে পরীক্ষা জমা হয়
+           (finishQuiz — সাধারণ জমার পথেই, লিডারবোর্ডসহ), তারপর যেখানে
+           যেতে চেয়েছিল সেখানে যায়; "পরীক্ষা চালিয়ে যান" চাপলে ডায়ালগ
+           বন্ধ হয়ে পরীক্ষা চলতে থাকে। জমা না দিয়ে বের হওয়ার কোনো
+           বোতাম নেই। ব্রাউজারের ট্যাব বন্ধ/রিফ্রেশ কোনো ওয়েবসাইটই
+           আটকাতে পারে না — সেখানে beforeunload ডায়ালগ দেখায়, আর
+           pagehide-এ sendBeacon দিয়ে এখন পর্যন্ত দেওয়া উত্তরগুলো
+           নিজে নিজে জমা হয়ে যায় (অটো-জমা)। লকের কোডে কোনো ভুল
+           হলেও কুইজ যেন না ভাঙে — সব জায়গায় try/catch। */
+        var examLock = false;
+        var examLockPending = null;
+        var examLockBeaconSent = false;
+        var examLockGuard = false;
+        function examLockDialogShow() {
+          try {
+            var ov = el("exam-lock-overlay");
+            if (ov) ov.hidden = false;
+          } catch (e) {}
+        }
+        function examLockDialogHide() {
+          try {
+            var ov = el("exam-lock-overlay");
+            if (ov) ov.hidden = true;
+          } catch (e) {}
+        }
+        function examLockOn() {
+          examLock = true;
+          examLockBeaconSent = false;
+          examLockPending = null;
+          /* গার্ড এন্ট্রি একটাই থাকে — প্রতিবার টেস্টে নতুন করে
+             ঠেললে স্ট্যাকে একই ঠিকানার এন্ট্রি জমে যেত, আর "জমা
+             দিন"-এর পর history.go(-2) আসল আগের পেজে ফিরত না। */
+          if (!examLockGuard) {
+            try { history.pushState({ examLock: 1 }, "", location.href); examLockGuard = true; } catch (e) {}
+          }
+          window.addEventListener("beforeunload", examLockBeforeUnload);
+          window.addEventListener("pagehide", examLockPageHide);
+        }
+        function examLockOff() {
+          examLock = false;
+          examLockPending = null;
+          try {
+            window.removeEventListener("beforeunload", examLockBeforeUnload);
+            window.removeEventListener("pagehide", examLockPageHide);
+          } catch (e) {}
+          examLockDialogHide();
+        }
+        function examLockBeforeUnload(e) {
+          if (!examLock) return;
+          e.preventDefault();
+          e.returnValue = "";
+        }
+        function examLockPageHide() {
+          if (!examLock || examLockBeaconSent) return;
+          examLockBeaconSent = true;
+          try { examLockAutoSubmit(); } catch (e) {}
+        }
+        /* finishQuiz-এর মতোই নম্বর হিসাব — শুধু DOM ছোঁয় না, তাই
+           পেজ বন্ধ হওয়ার মুহূর্তেও (pagehide) চালানো যায়। */
+        function examLockScore() {
+          var correct = 0, wrong = 0, skipped = 0;
+          QZ.qs.forEach(function (q, qi) {
+            if (QZ.answers[qi] === null) skipped += 1;
+            else if (QZ.answers[qi] === q.a) correct += 1;
+            else wrong += 1;
+          });
+          var total = QZ.qs.length;
+          var score = QZ.subject.section === "bcs" ? correct - wrong * 0.25 : correct;
+          var pct = Math.max(0, Math.round(score / total * 1000) / 10);
+          var passed = score >= (QZ.subject.section === "bcs" ? total * 0.4 : total * 0.33);
+          return { correct: correct, wrong: wrong, skipped: skipped, score: score, pct: pct, passed: passed };
+        }
+        /* অটো-জমা: lbSubmitAndShow-এর মতোই পেলোড, একই /exec ঠিকানায়।
+           ভুলের খাতা ও লাইভ অনুশীলনীতে লিডারবোর্ডে জমা হয় না
+           (lbSubmitAndShow-ও সেখানে ফেরে) — সেগুলোতে বীকন পাঠানো হয় না। */
+        function examLockAutoSubmit() {
+          if (!QZ || !QZ.cfg) return;
+          var kind = QZ.cfg.kind;
+          if (kind !== "chapter" && kind !== "subject" && kind !== "live") return;
+          if (kind === "live" && QZ.cfg.practice) return;
+          var name = "";
+          try { name = lbGetName(); } catch (e) { name = ""; }
+          if (!name) name = "নামহীন";
+          var st = examLockScore();
+          QZ.attemptId = QZ.attemptId || lbAttemptId();
+          var payload = {
+            action: "submit", name: name, testId: lbTestId(QZ.subject, QZ.cfg),
+            label: QZ.label + " (অটো-জমা)", subject: QZ.subject.name,
+            section: QZ.subject.section || "ssc",
+            total: QZ.qs.length, correct: st.correct, wrong: st.wrong,
+            skipped: st.skipped, score: st.score, pct: st.pct,
+            passed: st.passed, attemptId: QZ.attemptId, auto: true
+          };
+          var body = JSON.stringify(payload);
+          var sent = false;
+          try {
+            if (navigator.sendBeacon) sent = navigator.sendBeacon(LB_SCRIPT_URL, body);
+          } catch (e) { sent = false; }
+          if (!sent) {
+            try {
+              fetch(LB_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: body, keepalive: true });
+            } catch (e) {}
+          }
+          if (kind === "live" && QZ.cfg.examId) {
+            try { liveMarkDone(QZ.cfg.examId, QZ.attemptId); } catch (e) {}
+          }
+        }
+        function examLockSubmitAndLeave() {
+          var pending = examLockPending;
+          examLockPending = null;
+          examLockDialogHide();
+          try { finishQuiz(); } catch (e) {}
+          if (pending) { try { pending(); } catch (e) {} }
+        }
+        function examLockContinue() {
+          examLockPending = null;
+          examLockDialogHide();
+        }
+        window.addEventListener("popstate", function () {
+          if (!examLock) { examLockGuard = false; return; }
+          try { history.pushState({ examLock: 1 }, "", location.href); examLockGuard = true; } catch (e) {}
+          examLockPending = function () { try { history.go(-2); } catch (e) {} };
+          examLockDialogShow();
+        });
+        (function () {
+          var s = el("exam-lock-submit");
+          if (s) s.addEventListener("click", examLockSubmitAndLeave);
+          var c = el("exam-lock-continue");
+          if (c) c.addEventListener("click", examLockContinue);
+        })();
 
         /* ---------- Homepage cards (notes) ---------- */
         var cards = document.querySelectorAll("#cards .card[data-note]");
@@ -26080,6 +26252,7 @@ function drawMathCh14(kind) {
             answers: new Array(qs.length).fill(null),
             left: minutes * 60, label: plan.label, cfg: plan.cfg
           };
+          examLockOn();
           setChaptersBackText(subject.section === "nsi" || subject.section === "petro" || subject.section === "nibondhon", !!subject.qbank);
           el("quiz-title").textContent = plan.title;
           el("quiz-mode").textContent = plan.mode + " • " + toBn(qs.length) + "টি প্রশ্ন";
@@ -26167,6 +26340,7 @@ function drawMathCh14(kind) {
         el("q-submit").addEventListener("click", function () { finishQuiz(); });
 
         function finishQuiz() {
+          examLockOff();
           stopTimer();
           var correct = 0, wrong = 0, skipped = 0;
           QZ.qs.forEach(function (q, qi) {
@@ -26493,6 +26667,7 @@ function drawMathCh14(kind) {
         }
 
         function backToChapters() {
+          if (examLock) { examLockPending = backToChapters; examLockDialogShow(); return; }
           stopTimer();
           if (QZ && QZ.cfg && QZ.cfg.kind === "mistake") { openMistakesView(); return; }
           if (QZ && QZ.cfg && QZ.cfg.kind === "live") { showView("view-live"); liveRenderDetail(QZ.cfg.section); return; }
