@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-07-ict-ch4-v1" />
+    <meta name="app-build" content="2026-12-07-ict-ch5-v1" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1075,7 +1075,7 @@
             <span class="badge badge-live">চালু হয়েছে</span>
           </span>
           <h3>HSC <span class="en">— এইচএসসি</span></h3>
-          <p>মোট <span id="hsc-card-total">১১১৪১</span>টি প্রশ্ন।</p>
+          <p>মোট <span id="hsc-card-total">১১৭৭৬</span>টি প্রশ্ন।</p>
           <span class="open-line">বিভাগটি খুলুন
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </span>
@@ -1266,7 +1266,7 @@
         <div class="sec-head" style="margin-top:22px">
           <h2>HSC — এইচএসসি</h2>
           <p class="live-line" id="live-line-hsc" hidden></p>
-          <p>মোট ১১১৪১টি প্রশ্ন।</p>
+          <p>মোট ১১৭৭৬টি প্রশ্ন।</p>
           <div class="hero-tags" id="hsc-jump" aria-label="HSC বিভাগে যান">
             <button type="button" data-jump="hsc-compulsory-head">আবশ্যিক বিষয়</button>
             <button type="button" data-jump="hsc-group-science">বিজ্ঞান বিভাগ</button>
@@ -1806,7 +1806,7 @@
       ];
 
       /* HSC-র বিষয়ের তালিকা — আবশ্যিক বিষয় + তিনটি বিভাগ।
-         মোট ১১১৪১টি প্রশ্ন। চালু বিষয়ে
+         মোট ১১৭৭৬টি প্রশ্ন। চালু বিষয়ে
          "chapters" যোগ করা আছে, বাকি বিষয়গুলোতে শুধু
          "শীঘ্রই আসছে" দেখানো হয়। পরে কোনো বিষয়ের প্রশ্ন তৈরি
          হলে এখানে ওই বিষয়ে "chapters" যোগ করলেই কুইজ চালু করা
@@ -1818,7 +1818,7 @@
         "ইংরেজি ১ম পত্র",
         "ইংরেজি ২য় পত্র",
         { id: "ict", name: "তথ্য ও যোগাযোগ প্রযুক্তি", section: "hsc", quiz: true, bankId: "ict",
-          chapters: [["তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত", 1093], ["কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং", 1097], ["সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস", 1179], ["ওয়েব ডিজাইন পরিচিতি এবং HTML", 602]] }
+          chapters: [["তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত", 1093], ["কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং", 1097], ["সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস", 1179], ["ওয়েব ডিজাইন পরিচিতি এবং HTML", 602], ["প্রোগ্রামিং ভাষা", 635]] }
       ];
 
       /* Admission বিভাগের বিষয়ের তালিকা — HSC বইয়ের ভর্তি-প্রশ্নব্যাংক
@@ -2306,7 +2306,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-07-ict-ch4-v1";
+          return v || "2026-12-07-ict-ch5-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
