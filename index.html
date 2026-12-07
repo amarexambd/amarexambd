@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-07-bio2-ch4-v1" />
+    <meta name="app-build" content="2026-12-07-bio2-ch5-v1" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1075,7 +1075,7 @@
             <span class="badge badge-live">চালু হয়েছে</span>
           </span>
           <h3>HSC <span class="en">— এইচএসসি</span></h3>
-          <p>মোট <span id="hsc-card-total">১৫২৫৪</span>টি প্রশ্ন।</p>
+          <p>মোট <span id="hsc-card-total">১৫৪২৭</span>টি প্রশ্ন।</p>
           <span class="open-line">বিভাগটি খুলুন
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </span>
@@ -1089,7 +1089,7 @@
             <span class="badge badge-live">চালু হয়েছে</span>
           </span>
           <h3>Admission <span class="en">— ভর্তি পরীক্ষা</span></h3>
-          <p>মোট <span id="admission-card-total">১,২৯৫</span>টি প্রশ্ন।</p>
+          <p>মোট <span id="admission-card-total">১,২৯৮</span>টি প্রশ্ন।</p>
           <span class="open-line">বিভাগটি খুলুন
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </span>
@@ -1168,7 +1168,7 @@
       </div>
 
       <div class="note" id="note-admission" role="status">
-        <strong>Admission বিভাগটি চালু হয়েছে।</strong> মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন — আইসিটি, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ও উচ্চতর গণিতের মোট ১,২৯৫টি প্রশ্ন, বিষয় ও অধ্যায় ধরে কুইজ দেওয়া যাবে।
+        <strong>Admission বিভাগটি চালু হয়েছে।</strong> মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন — আইসিটি, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ও উচ্চতর গণিতের মোট ১,২৯৮টি প্রশ্ন, বিষয় ও অধ্যায় ধরে কুইজ দেওয়া যাবে।
       </div>
       <div class="note" id="note-govt" role="status">
         <strong>NSI Exam চালু হয়েছে।</strong> ফিল্ড স্টাফ ও ফিল্ড অফিসার — দুটি পদের বিগত বছরের প্রশ্ন এখানে পাওয়া যাবে। পদ বেছে নিলেই ওই পদের পরীক্ষার বছরের কুইজ খুলবে।
@@ -1266,7 +1266,7 @@
         <div class="sec-head" style="margin-top:22px">
           <h2>HSC — এইচএসসি</h2>
           <p class="live-line" id="live-line-hsc" hidden></p>
-          <p>মোট ১৫২৫৪টি প্রশ্ন।</p>
+          <p>মোট ১৫৪২৭টি প্রশ্ন।</p>
           <div class="hero-tags" id="hsc-jump" aria-label="HSC বিভাগে যান">
             <button type="button" data-jump="hsc-compulsory-head">আবশ্যিক বিষয়</button>
             <button type="button" data-jump="hsc-group-science">বিজ্ঞান বিভাগ</button>
@@ -1312,7 +1312,7 @@
         </button>
         <div class="sec-head" style="margin-top:22px">
           <h2>Admission — ভর্তি পরীক্ষা</h2>
-          <p>মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন — বিষয় ধরে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে। মোট ১,২৯৫টি প্রশ্ন।</p>
+          <p>মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন — বিষয় ধরে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে। মোট ১,২৯৮টি প্রশ্ন।</p>
         </div>
         <div class="cards" id="admission-subjects"></div>
         <div class="note" id="admission-note" role="status"></div>
@@ -1806,7 +1806,7 @@
       ];
 
       /* HSC-র বিষয়ের তালিকা — আবশ্যিক বিষয় + তিনটি বিভাগ।
-         মোট ১৫২৫৪টি প্রশ্ন। চালু বিষয়ে
+         মোট ১৫৪২৭টি প্রশ্ন। চালু বিষয়ে
          "chapters" যোগ করা আছে, বাকি বিষয়গুলোতে শুধু
          "শীঘ্রই আসছে" দেখানো হয়। পরে কোনো বিষয়ের প্রশ্ন তৈরি
          হলে এখানে ওই বিষয়ে "chapters" যোগ করলেই কুইজ চালু করা
@@ -1823,7 +1823,7 @@
 
       /* Admission বিভাগের বিষয়ের তালিকা — HSC বইয়ের ভর্তি-প্রশ্নব্যাংক
          থেকে নেওয়া মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের
-         প্রশ্ন (মোট ১,২৯৫টি)। একই প্রশ্ন HSC অধ্যায়েও আছে, এখানে বিষয়
+         প্রশ্ন (মোট ১,২৯৮টি)। একই প্রশ্ন HSC অধ্যায়েও আছে, এখানে বিষয়
          ধরে সাজানো। শুধু যেসব অধ্যায়ে ভর্তির প্রশ্ন আছে, সেগুলোই
          তালিকায় আছে। chNums: পদার্থবিজ্ঞান ১ম পত্রের প্রশ্ন শুধু
          অধ্যায় ১-এ, রসায়ন ১ম পত্রের প্রশ্ন শুধু অধ্যায় ৩-এ — অধ্যায়ের
@@ -1840,7 +1840,7 @@
         { id: "bio1", name: "জীববিজ্ঞান ১ম পত্র", section: "admission", quiz: true,
           chapters: [["কোষ ও এর গঠন", 37], ["কোষ বিভাজন", 25], ["কোষ রসায়ন", 34], ["অণুজীব", 46], ["শৈবাল ও ছত্রাক", 28], ["ব্রায়োফাইটা ও টেরিডোফাইটা", 8], ["নগ্নবীজী ও আবৃতবীজী উদ্ভিদ", 25], ["টিস্যু ও টিস্যুতন্ত্র", 12]] },
         { id: "bio2", name: "জীববিজ্ঞান ২য় পত্র", section: "admission", quiz: true,
-          chapters: [["প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস", 36], ["প্রাণীর পরিচিতি", 50], ["মানব শারীরতত্ত্ব: পরিপাক ও শোষণ", 45], ["মানব শারীরতত্ত্ব: রক্ত ও সঞ্চালন", 42], ["মানব শারীরতত্ত্ব: শ্বাসক্রিয়া ও শ্বসন", 17], ["মানব শারীরতত্ত্ব: বর্জ্য ও নিষ্কাশন", 13], ["মানব শারীরতত্ত্ব: চলন ও অঙ্গচালনা", 26], ["মানব শারীরতত্ত্ব: সমন্বয় ও নিয়ন্ত্রণ", 19]] },
+          chapters: [["প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস", 36], ["প্রাণীর পরিচিতি", 50], ["মানব শারীরতত্ত্ব: পরিপাক ও শোষণ", 45], ["মানব শারীরতত্ত্ব: রক্ত ও সঞ্চালন", 42], ["মানব শারীরতত্ত্ব: শ্বাসক্রিয়া ও শ্বসন", 20], ["মানব শারীরতত্ত্ব: বর্জ্য ও নিষ্কাশন", 13], ["মানব শারীরতত্ত্ব: চলন ও অঙ্গচালনা", 26], ["মানব শারীরতত্ত্ব: সমন্বয় ও নিয়ন্ত্রণ", 19]] },
         { id: "hm1", name: "উচ্চতর গণিত ১ম পত্র", section: "admission", quiz: true,
           chapters: [["ম্যাট্রিক্স ও নির্ণায়ক", 58], ["ভেক্টর", 45], ["সরলরেখা", 114], ["বৃত্ত", 45]] },
         { id: "hm2", name: "উচ্চতর গণিত ২য় পত্র", section: "admission", quiz: true,
@@ -1923,7 +1923,7 @@
           { id: "phy2", name: "পদার্থবিজ্ঞান ২য় পত্র", section: "hsc", quiz: true, bankId: "phy2", chapters: [["তাপগতিবিদ্যা", 433], ["স্থির তড়িৎ", 366], ["চল তড়িৎ", 378], ["তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব", 233], ["তাড়িতচৌম্বকীয় আবেশ ও পরিবর্তী প্রবাহ", 214], ["জ্যামিতিক আলোকবিজ্ঞান", 264]] },
           { id: "chem1", name: "রসায়ন ১ম পত্র", section: "hsc", quiz: true, bankId: "chem1", chapters: [["ল্যাবরেটরির নিরাপদ ব্যবহার", 81], ["গুণগত রসায়ন", 78], ["মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন", 84], ["রাসায়নিক পরিবর্তন", 75], ["কর্মমুখী রসায়ন", 66]] },
           { id: "chem2", name: "রসায়ন ২য় পত্র", section: "hsc", quiz: true, bankId: "chem2", chNums: [1, 2], chapters: [["পরিবেশ রসায়ন", 363], ["জৈব রসায়ন", 938]] },
-          { id: "bio1", name: "জীববিজ্ঞান ১ম পত্র", section: "hsc", quiz: true, bankId: "bio1", chapters: [["কোষ ও এর গঠন", 440], ["কোষ বিভাজন", 234], ["কোষ রসায়ন", 257], ["অণুজীব", 371], ["শৈবাল ও ছত্রাক", 239], ["ব্রায়োফাইটা ও টেরিডোফাইটা", 172], ["নগ্নবীজী ও আবৃতবীজী উদ্ভিদ", 290], ["টিস্যু ও টিস্যুতন্ত্র", 287]] }, { id: "bio2", name: "জীববিজ্ঞান ২য় পত্র", section: "hsc", quiz: true, bankId: "bio2", chapters: [["প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস", 205], ["প্রাণীর পরিচিতি", 432], ["মানব শারীরতত্ত্ব: পরিপাক ও শোষণ", 306], ["মানব শারীরতত্ত্ব: রক্ত ও সঞ্চালন", 245]] },
+          { id: "bio1", name: "জীববিজ্ঞান ১ম পত্র", section: "hsc", quiz: true, bankId: "bio1", chapters: [["কোষ ও এর গঠন", 440], ["কোষ বিভাজন", 234], ["কোষ রসায়ন", 257], ["অণুজীব", 371], ["শৈবাল ও ছত্রাক", 239], ["ব্রায়োফাইটা ও টেরিডোফাইটা", 172], ["নগ্নবীজী ও আবৃতবীজী উদ্ভিদ", 290], ["টিস্যু ও টিস্যুতন্ত্র", 287]] }, { id: "bio2", name: "জীববিজ্ঞান ২য় পত্র", section: "hsc", quiz: true, bankId: "bio2", chapters: [["প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস", 205], ["প্রাণীর পরিচিতি", 432], ["মানব শারীরতত্ত্ব: পরিপাক ও শোষণ", 306], ["মানব শারীরতত্ত্ব: রক্ত ও সঞ্চালন", 245], ["মানব শারীরতত্ত্ব: শ্বাসক্রিয়া ও শ্বসন", 173]] },
           "উচ্চতর গণিত ১ম পত্র", "উচ্চতর গণিত ২য় পত্র"
         ] },
         { id: "humanities", name: "মানবিক বিভাগ", subjects: [
@@ -2306,7 +2306,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-07-bio2-ch4-v1";
+          return v || "2026-12-07-bio2-ch5-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
@@ -2631,13 +2631,13 @@
           { where: "বিভাগসমূহ", place: "শিরোনাম", text: "পরীক্ষার বিভাগসমূহ" },
           { where: "SSC", place: "কার্ডের বিবরণ", text: "মোট ৪৬,৫৫০টি প্রশ্ন।" },
           { where: "HSC", place: "কার্ডের বিবরণ", text: "শীঘ্রই আসছে।" },
-          { where: "Admission", place: "কার্ডের বিবরণ", text: "মোট ১,২৯৫টি প্রশ্ন।" },
+          { where: "Admission", place: "কার্ডের বিবরণ", text: "মোট ১,২৯৮টি প্রশ্ন।" },
           { where: "BCS", place: "কার্ডের বিবরণ", text: "English Language and Literature-এ মোট ৭,০৯২টি প্রশ্ন। প্রিলিমিনারি পরীক্ষা মোট ২০০ নম্বরের।" },
           { where: "Govt Jobs", place: "কার্ডের বিবরণ", text: "শীঘ্রই আসছে।" },
           { where: "Daily Quiz", place: "কার্ডের বিবরণ", text: "শীঘ্রই আসছে।" },
           { where: "PDF Library", place: "কার্ডের বিবরণ", text: "শীঘ্রই আসছে।" },
           { where: "Routine & Syllabus", place: "কার্ডের বিবরণ", text: "শীঘ্রই আসছে।" },
-          { where: "Admission", place: "নোট", text: "Admission বিভাগটি চালু হয়েছে। মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন — আইসিটি, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ও উচ্চতর গণিতের মোট ১,২৯৫টি প্রশ্ন, বিষয় ও অধ্যায় ধরে কুইজ দেওয়া যাবে।" },
+          { where: "Admission", place: "নোট", text: "Admission বিভাগটি চালু হয়েছে। মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন — আইসিটি, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ও উচ্চতর গণিতের মোট ১,২৯৮টি প্রশ্ন, বিষয় ও অধ্যায় ধরে কুইজ দেওয়া যাবে।" },
           { where: "Govt Jobs", place: "নোট", text: "Govt Jobs বিভাগটি এখন তৈরি হচ্ছে। এটি হবে সাইটের পরের ধাপগুলোর একটি — খুললেই চাকরির পরীক্ষার প্রশ্নব্যাংক আর সাধারণ জ্ঞান প্র্যাকটিস পাওয়া যাবে। ততক্ষণে অন্য বিভাগ বেছে নিন, অথবা পরে আবার আসুন।" },
           { where: "Daily Quiz", place: "নোট", text: "Daily Quiz এখন তৈরি হচ্ছে। এটি হবে সাইটের পরের ধাপগুলোর একটি — খুললেই প্রতিদিনের ছোট্ট কুইজে অংশ নেওয়া যাবে। ততক্ষণে অন্য বিভাগ বেছে নিন, অথবা পরে আবার আসুন।" },
           { where: "PDF Library", place: "নোট", text: "PDF Library এখন তৈরি হচ্ছে। এটি হবে সাইটের পরের ধাপগুলোর একটি — খুললেই বিভাগ অনুযায়ী সাজানো গাইড, নোট আর প্রশ্নব্যাংকের PDF পাওয়া যাবে। ততক্ষণে অন্য বিভাগ বেছে নিন, অথবা পরে আবার আসুন।" },
