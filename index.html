@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-09-chem2-ch4-v1" />
+    <meta name="app-build" content="2026-12-09-chem2-ch5-v1" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1084,7 +1084,7 @@
             <span class="badge badge-live">চালু হয়েছে</span>
           </span>
           <h3>HSC <span class="en">— এইচএসসি</span></h3>
-          <p>মোট <span id="hsc-card-total">১৯০০২</span>টি প্রশ্ন।</p>
+          <p>মোট <span id="hsc-card-total">১৯০৯৩</span>টি প্রশ্ন।</p>
           <span class="open-line">বিভাগটি খুলুন
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </span>
@@ -1275,7 +1275,7 @@
         <div class="sec-head" style="margin-top:22px">
           <h2>HSC — এইচএসসি</h2>
           <p class="live-line" id="live-line-hsc" hidden></p>
-          <p>মোট ১৯০০২টি প্রশ্ন।</p>
+          <p>মোট ১৯০৯৩টি প্রশ্ন।</p>
           <div class="hero-tags" id="hsc-jump" aria-label="HSC বিভাগে যান">
             <button type="button" data-jump="hsc-compulsory-head">আবশ্যিক বিষয়</button>
             <button type="button" data-jump="hsc-group-science">বিজ্ঞান বিভাগ</button>
@@ -1815,7 +1815,7 @@
       ];
 
       /* HSC-র বিষয়ের তালিকা — আবশ্যিক বিষয় + তিনটি বিভাগ।
-         মোট ১৯০০২টি প্রশ্ন। চালু বিষয়ে
+         মোট ১৯০৯৩টি প্রশ্ন। চালু বিষয়ে
          "chapters" যোগ করা আছে, বাকি বিষয়গুলোতে শুধু
          "শীঘ্রই আসছে" দেখানো হয়। পরে কোনো বিষয়ের প্রশ্ন তৈরি
          হলে এখানে ওই বিষয়ে "chapters" যোগ করলেই কুইজ চালু করা
@@ -1934,7 +1934,7 @@
           { id: "phy1", name: "পদার্থবিজ্ঞান ১ম পত্র", section: "hsc", quiz: true, bankId: "phy1", chapters: [["ভৌত জগৎ ও পরিমাপ", 101], ["ভেক্টর", 101], ["গতিবিদ্যা", 92], ["নিউটনীয় বলবিদ্যা", 153], ["কাজ, শক্তি ও ক্ষমতা", 106], ["মহাকর্ষ ও অভিকর্ষ", 110], ["পদার্থের গাঠনিক ধর্ম", 131], ["পর্যায়বৃত্ত গতি", 87], ["তরঙ্গ", 113], ["আদর্শ গ্যাস", 101]] },
           { id: "phy2", name: "পদার্থবিজ্ঞান ২য় পত্র", section: "hsc", quiz: true, bankId: "phy2", chapters: [["তাপগতিবিদ্যা", 433], ["স্থির তড়িৎ", 366], ["চল তড়িৎ", 378], ["তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব", 233], ["তাড়িতচৌম্বকীয় আবেশ ও পরিবর্তী প্রবাহ", 214], ["জ্যামিতিক আলোকবিজ্ঞান", 264]] },
           { id: "chem1", name: "রসায়ন ১ম পত্র", section: "hsc", quiz: true, bankId: "chem1", chapters: [["ল্যাবরেটরির নিরাপদ ব্যবহার", 81], ["গুণগত রসায়ন", 78], ["মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন", 84], ["রাসায়নিক পরিবর্তন", 75], ["কর্মমুখী রসায়ন", 66]] },
-          { id: "chem2", name: "রসায়ন ২য় পত্র", section: "hsc", quiz: true, bankId: "chem2", chNums: [1, 2, 3, 4], chapters: [["পরিবেশ রসায়ন", 363], ["জৈব রসায়ন", 938], ["পরিমাণগত রসায়ন", 260], ["তড়িৎ রসায়ন", 219]] },
+          { id: "chem2", name: "রসায়ন ২য় পত্র", section: "hsc", quiz: true, bankId: "chem2", chNums: [1, 2, 3, 4, 5], chapters: [["পরিবেশ রসায়ন", 363], ["জৈব রসায়ন", 938], ["পরিমাণগত রসায়ন", 260], ["তড়িৎ রসায়ন", 219], ["অর্থনৈতিক রসায়ন", 91]] },
           { id: "bio1", name: "জীববিজ্ঞান ১ম পত্র", section: "hsc", quiz: true, bankId: "bio1", chapters: [["কোষ ও এর গঠন", 440], ["কোষ বিভাজন", 234], ["কোষ রসায়ন", 257], ["অণুজীব", 371], ["শৈবাল ও ছত্রাক", 239], ["ব্রায়োফাইটা ও টেরিডোফাইটা", 172], ["নগ্নবীজী ও আবৃতবীজী উদ্ভিদ", 290], ["টিস্যু ও টিস্যুতন্ত্র", 287]] }, { id: "bio2", name: "জীববিজ্ঞান ২য় পত্র", section: "hsc", quiz: true, bankId: "bio2", chapters: [["প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস", 205], ["প্রাণীর পরিচিতি", 432], ["মানব শারীরতত্ত্ব: পরিপাক ও শোষণ", 306], ["মানব শারীরতত্ত্ব: রক্ত ও সঞ্চালন", 245], ["মানব শারীরতত্ত্ব: শ্বাসক্রিয়া ও শ্বসন", 173], ["মানব শারীরতত্ত্ব: বর্জ্য ও নিষ্কাশন", 153], ["মানব শারীরতত্ত্ব: চলন ও অঙ্গচালনা", 265], ["মানব শারীরতত্ত্ব: সমন্বয় ও নিয়ন্ত্রণ", 198], ["মানব জীবনের ধারাবাহিকতা", 199]] },
           { id: "hm1", name: "উচ্চতর গণিত ১ম পত্র", section: "hsc", quiz: true, bankId: "hm1", chapters: [["ম্যাট্রিক্স ও নির্ণায়ক", 443], ["ভেক্টর", 241], ["সরলরেখা", 387], ["বৃত্ত", 274], ["বিন্যাস ও সমাবেশ", 306]] }, { id: "hm2", name: "উচ্চতর গণিত ২য় পত্র", section: "hsc", quiz: true, bankId: "hm2", chNums: [1, 2, 3], chapters: [["বাস্তব সংখ্যা ও অসমতা", 256], ["জটিল সংখ্যা", 155], ["যোগাশ্রয়ী প্রোগ্রাম", 193]] }
         ] },
@@ -2318,7 +2318,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-09-chem2-ch4-v1";
+          return v || "2026-12-09-chem2-ch5-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
