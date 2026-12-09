@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-09-ban2-ch16-v1" />
+    <meta name="app-build" content="2026-12-09-ban2-ch17-v1" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1134,7 +1134,7 @@
             <span class="badge badge-live">চালু হয়েছে</span>
           </span>
           <h3>HSC <span class="en">— এইচএসসি</span></h3>
-          <p>মোট <span id="hsc-card-total">১৯৩০৪</span>টি প্রশ্ন।</p>
+          <p>মোট <span id="hsc-card-total">১৯৩১৭</span>টি প্রশ্ন।</p>
           <span class="open-line">বিভাগটি খুলুন
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </span>
@@ -1340,7 +1340,7 @@
         <div class="sec-head" style="margin-top:22px">
           <h2>HSC — এইচএসসি</h2>
           <p class="live-line" id="live-line-hsc" hidden></p>
-          <p>মোট ১৯৩০৪টি প্রশ্ন।</p>
+          <p>মোট ১৯৩১৭টি প্রশ্ন।</p>
           <div class="hero-tags" id="hsc-jump" aria-label="HSC বিভাগে যান">
             <button type="button" data-jump="hsc-compulsory-head">আবশ্যিক বিষয়</button>
             <button type="button" data-jump="hsc-group-science">বিজ্ঞান বিভাগ</button>
@@ -1961,7 +1961,7 @@
       ];
 
       /* HSC-র বিষয়ের তালিকা — আবশ্যিক বিষয় + তিনটি বিভাগ।
-         মোট ১৯৩০৪টি প্রশ্ন। চালু বিষয়ে
+         মোট ১৯৩১৭টি প্রশ্ন। চালু বিষয়ে
          "chapters" যোগ করা আছে, বাকি বিষয়গুলোতে শুধু
          "শীঘ্রই আসছে" দেখানো হয়। পরে কোনো বিষয়ের প্রশ্ন তৈরি
          হলে এখানে ওই বিষয়ে "chapters" যোগ করলেই কুইজ চালু করা
@@ -1969,8 +1969,8 @@
       var HSC_COMPULSORY = [
         { id: "ban1", name: "বাংলা ১ম পত্র", section: "hsc", quiz: true, bankId: "ban1",
           chapters: [["বাঙ্গালার নব্য লেখকদিগের প্রতি নিবেদন", 136], ["অপরিচিতা", 153], ["সাহিত্যে খেলা", 97], ["বিলাসী", 102], ["অর্ধাঙ্গী", 99], ["যৌবনের গান", 97], ["জীবন ও বৃক্ষ", 119], ["গন্তব্য কাবুল", 123], ["মাসি-পিসি", 104], ["কপিলদাস মুর্মুর শেষ কাজ", 125], ["রেইনকোট", 143], ["নেকলেস", 146], ["ঋতু বর্ণন", 122], ["বিভীষণের প্রতি মেঘনাদ", 116], ["সোনার তরী", 101], ["বিদ্রোহী", 95], ["সুচেতনা", 109], ["প্রতিদান", 117], ["তাহারেই পড়ে মনে", 155], ["পদ্মা", 106], ["আঠারো বছর বয়স", 137]] },
-        { id: "ban2", name: "বাংলা ২য় পত্র", section: "hsc", quiz: true, bankId: "ban2", chNums: [1, 2, 3, 4, 6, 7, 9, 10, 14, 15, 16],
-          chapters: [["সমাস", 15], ["কারক", 3], ["প্রকৃতি প্রত্যয়", 8], ["ণ-ত্ব বিধান ও ষ-ত্ব বিধান", 7], ["ক্রিয়াপদ", 12], ["বিশেষ্য, বিশেষণ, সর্বনাম পদ", 11], ["ক্রিয়ার কাল", 17], ["বাচ্য", 10], ["ধ্বনিতত্ত্ব", 10], ["ধ্বনির পরিবর্তন", 10], ["বাক্য", 11]] },
+        { id: "ban2", name: "বাংলা ২য় পত্র", section: "hsc", quiz: true, bankId: "ban2", chNums: [1, 2, 3, 4, 6, 7, 9, 10, 14, 15, 16, 17],
+          chapters: [["সমাস", 15], ["কারক", 3], ["প্রকৃতি প্রত্যয়", 8], ["ণ-ত্ব বিধান ও ষ-ত্ব বিধান", 7], ["ক্রিয়াপদ", 12], ["বিশেষ্য, বিশেষণ, সর্বনাম পদ", 11], ["ক্রিয়ার কাল", 17], ["বাচ্য", 10], ["ধ্বনিতত্ত্ব", 10], ["ধ্বনির পরিবর্তন", 10], ["বাক্য", 11], ["বিরামচিহ্ন", 13]] },
         "ইংরেজি ১ম পত্র",
         "ইংরেজি ২য় পত্র",
         { id: "ict", name: "তথ্য ও যোগাযোগ প্রযুক্তি", section: "hsc", quiz: true, bankId: "ict",
@@ -2465,7 +2465,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-09-ban2-ch16-v1";
+          return v || "2026-12-09-ban2-ch17-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
