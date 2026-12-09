@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-10-admission-tracks-v1" />
-    <!-- pages rebuild trigger: 2026-12-10-admission-tracks-v1 -->
+    <meta name="app-build" content="2026-12-10-admission-tracks-v2" />
+    <!-- pages rebuild trigger: 2026-12-10-admission-tracks-v2 -->
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -2137,10 +2137,19 @@
       function trackHas(q, trackId) { return !!trackSetOf(q)[trackId]; }
       /* (বিষয়, অধ্যায়) জোড়ার প্রশ্ন — বিষয়ে track থাকলে শুধু ওই
          ট্র্যাকের প্রশ্ন, না থাকলে পুরো অধ্যায়। ব্যাংক বা অধ্যায় না
-         থাকলে খালি তালিকা (কোনো ভুল নয়)। */
+         থাকলে খালি তালিকা (কোনো ভুল নয়)।
+         সতর্কতা: এই ফাংশন প্রথম <script>-এ (গ্লোবাল স্কোপে) থাকে,
+         আর bankData/bankIdOf/chKeyOf থাকে দ্বিতীয় <script>-এর
+         IIFE-র ভেতরে — সেখান থেকে এখানে দেখা যায় না (তাই আগে
+         কার্ডে চাপ দিলে "bankData is not defined" হয়ে ভিউ খুলত
+         না)। তাই Admission ব্যাংক সরাসরি গ্লোবাল
+         ADMISSION_QUESTIONS থেকে নেওয়া হয় — ট্র্যাকের বিষয় সবই
+         Admission-এর, তাই এটাই সঠিক ব্যাংক। */
       function trackChapterQs(s, idx) {
-        var bank = bankData(s);
-        var arr = bank && bank[bankIdOf(s)] && bank[bankIdOf(s)][chKeyOf(s, idx)];
+        if (typeof ADMISSION_QUESTIONS === "undefined") return [];
+        var chKey = "ch" + (s.chNums ? s.chNums[idx] : idx + 1);
+        var subj = ADMISSION_QUESTIONS[s.bankId || s.id];
+        var arr = subj && subj[chKey];
         if (!arr) return [];
         if (!s.track) return arr;
         return arr.filter(function (q) { return trackHas(q, s.track); });
@@ -2837,7 +2846,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-10-admission-tracks-v1";
+          return v || "2026-12-10-admission-tracks-v2";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
@@ -4427,22 +4436,26 @@
           el("track-title").textContent = tr.name;
           el("track-custom-exam").onclick = function () { openCustomPicker("admission", trackId); };
           ADMISSION_SUBJECTS.forEach(function (s) {
-            var w = trackSubjectView(s, trackId);
-            var chs = [];
-            s.chapters.forEach(function (ch, idx) {
-              var arr = trackChapterQs(w, idx);
-              if (arr && arr.length) chs.push({ idx: idx, count: arr.length });
-            });
-            if (!chs.length) return;
-            var st = 0;
-            chs.forEach(function (c) { st += c.count; });
-            total += st;
-            var h = document.createElement("h3");
-            h.className = "custom-group-head";
-            h.textContent = s.name + " — " + toBn(chs.length) + "টি অধ্যায় • " + toBn(st) + "টি প্রশ্ন";
-            list.appendChild(h);
-            chs.forEach(function (c) { addChapterRow(list, w, c.idx, ADMISSION_QUESTIONS); });
-            addFinalExamRow(list, w, ADMISSION_QUESTIONS);
+            try {
+              var w = trackSubjectView(s, trackId);
+              var chs = [];
+              s.chapters.forEach(function (ch, idx) {
+                var arr = trackChapterQs(w, idx);
+                if (arr && arr.length) chs.push({ idx: idx, count: arr.length });
+              });
+              if (!chs.length) return;
+              var st = 0;
+              chs.forEach(function (c) { st += c.count; });
+              total += st;
+              var h = document.createElement("h3");
+              h.className = "custom-group-head";
+              h.textContent = s.name + " — " + toBn(chs.length) + "টি অধ্যায় • " + toBn(st) + "টি প্রশ্ন";
+              list.appendChild(h);
+              chs.forEach(function (c) { addChapterRow(list, w, c.idx, ADMISSION_QUESTIONS); });
+              addFinalExamRow(list, w, ADMISSION_QUESTIONS);
+            } catch (e) { /* এক বিষয়ে ভুল হলে পুরো ট্র্যাক ভিউ মরবে না — ওই বিষয়টা বাদ দিয়েই বাকিগুলো খুলবে। */
+              try { console.error("track subject failed", s && s.id, e); } catch (e2) {}
+            }
           });
           el("track-sub").textContent = tr.desc + "। মোট " + toBn(total) + "টি প্রশ্ন। বিষয় ধরে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে।";
           showView("view-admission-track");
