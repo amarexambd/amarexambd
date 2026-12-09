@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-09-ban2-ch9-v1" />
+    <meta name="app-build" content="2026-12-09-custom-exam-v1" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -387,6 +387,56 @@
       /* ---------- বিষয়ের শেষে ১০০ নম্বরের চূড়ান্ত পরীক্ষার সারি ---------- */
       .final-exam-row { border: 1.5px solid var(--green); background: var(--green-soft); }
       .final-exam-row .ch-num { background: var(--green); color: #fff; font-size: .8rem; }
+      /* ---------- নিজের মতো পরীক্ষা (custom exam picker) ---------- */
+      .custom-count {
+        margin: 14px 2px 0; font-size: 1rem; font-weight: 700; color: var(--green-deep);
+      }
+      @media (prefers-color-scheme: dark) { .custom-count { color: var(--green); } }
+      .custom-group-head {
+        margin: 24px 2px 10px; font-size: 1.05rem; font-weight: 800; color: var(--ink);
+      }
+      .custom-subject {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        margin-top: 10px;
+        overflow: hidden;
+      }
+      .custom-subj-head {
+        width: 100%; text-align: left;
+        background: transparent; border: 0; color: var(--ink);
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 14px 16px; cursor: pointer; font: inherit;
+      }
+      .custom-subj-head:hover { background: var(--green-soft); }
+      .custom-subj-head:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+      .custom-subj-name { font-weight: 800; font-size: 1rem; line-height: 1.45; }
+      .custom-subj-count { color: var(--ink-2); font-size: .88rem; font-weight: 600; white-space: nowrap; }
+      .custom-subj-head .chev { flex: 0 0 auto; width: 16px; height: 16px; color: var(--green); transition: transform .15s ease; }
+      .custom-subj-head[aria-expanded="true"] .chev { transform: rotate(180deg); }
+      .custom-chapters { border-top: 1px solid var(--line); padding: 6px 8px 10px; }
+      .custom-chapter {
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px 10px; border-radius: 10px; cursor: pointer;
+        font-size: .97rem; line-height: 1.5;
+      }
+      .custom-chapter:hover { background: var(--green-soft); }
+      .custom-chapter input[type="checkbox"] {
+        flex: 0 0 auto; width: 22px; height: 22px; margin: 0;
+        accent-color: var(--green); cursor: pointer;
+      }
+      .custom-chapter .cc-name { flex: 1; min-width: 0; }
+      .custom-chapter .cc-count { color: var(--ink-2); font-size: .88rem; font-weight: 600; white-space: nowrap; }
+      .custom-bar {
+        position: sticky; bottom: 0; z-index: 20;
+        display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+        margin-top: 22px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+      }
+      .custom-bar .btn { flex: 1 1 auto; }
+      .custom-bar #custom-start { flex: 2 1 160px; }
       /* ---------- "নতুন" ব্যাজ — প্রতিটি বিষয়ের সবচেয়ে নতুন (সর্বোচ্চ
          নম্বরের) লাইভ অধ্যায়ের সারিতে শুধু একটাই বসে ---------- */
       .badge-new {
@@ -1236,6 +1286,21 @@
           <p class="live-line" id="live-line-ssc" hidden></p>
           <div class="ssc-stats" id="ssc-stats" role="status" aria-label="SSC প্রশ্নব্যাংকের পরিসংখ্যান"><div class="stat"><span class="stat-num" id="st-subjects">…</span><span class="stat-label">টি বিষয়ে কুইজ চালু</span></div><div class="stat"><span class="stat-num" id="st-board">…</span><span class="stat-label">বোর্ড প্রশ্ন</span></div><div class="stat"><span class="stat-num" id="st-school">…</span><span class="stat-label">স্কুলের প্রশ্ন</span></div><div class="stat"><span class="stat-num" id="st-general">…</span><span class="stat-label">সাধারণ প্রশ্ন</span></div><div class="stat"><span class="stat-num" id="st-total">…</span><span class="stat-label">মোট প্রশ্ন</span></div></div>
         </div>
+        <div class="cards" style="margin-top:26px">
+          <button class="card" type="button" data-custom-exam="ssc">
+            <span class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <span class="badge badge-live">নতুন</span>
+            </span>
+            <h3>নিজের মতো পরীক্ষা</h3>
+            <p>যেকোনো অধ্যায় বেছে নিন — নিজের ইচ্ছামতো পরীক্ষা দিন।</p>
+            <span class="open-line">অধ্যায় বাছাই করুন
+              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </button>
+        </div>
         <div class="sec-head" style="margin-top:26px">
           <h2 style="font-size:1.12rem">আবশ্যিক বিষয় (সবার জন্য)</h2>
         </div>
@@ -1283,6 +1348,21 @@
             <button type="button" data-jump="hsc-group-business">ব্যবসায় শিক্ষা বিভাগ</button>
           </div>
         </div>
+        <div class="cards" style="margin-top:26px">
+          <button class="card" type="button" data-custom-exam="hsc">
+            <span class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <span class="badge badge-live">নতুন</span>
+            </span>
+            <h3>নিজের মতো পরীক্ষা</h3>
+            <p>যেকোনো অধ্যায় বেছে নিন — নিজের ইচ্ছামতো পরীক্ষা দিন।</p>
+            <span class="open-line">অধ্যায় বাছাই করুন
+              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </button>
+        </div>
         <div class="sec-head" id="hsc-compulsory-head" style="margin-top:26px">
           <h2 style="font-size:1.12rem">আবশ্যিক বিষয় (সবার জন্য)</h2>
         </div>
@@ -1323,6 +1403,21 @@
           <h2>Admission — ভর্তি পরীক্ষা</h2>
           <p>মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন — বিষয় ধরে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে। মোট ১,৩৮২টি প্রশ্ন।</p>
         </div>
+        <div class="cards">
+          <button class="card" type="button" data-custom-exam="admission">
+            <span class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <span class="badge badge-live">নতুন</span>
+            </span>
+            <h3>নিজের মতো পরীক্ষা</h3>
+            <p>যেকোনো অধ্যায় বেছে নিন — নিজের ইচ্ছামতো পরীক্ষা দিন।</p>
+            <span class="open-line">অধ্যায় বাছাই করুন
+              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </button>
+        </div>
         <div class="cards" id="admission-subjects"></div>
         <div class="note" id="admission-note" role="status"></div>
       </main>
@@ -1354,6 +1449,21 @@
         <div class="sec-head" style="margin-top:22px">
           <h2>Govt Jobs — সরকারি চাকরি</h2>
           <p>সরকারি চাকরির বিগত বছরের প্রশ্ন — NSI, পেট্রোবাংলা (গ্যাস কোম্পানি) ও শিক্ষক নিবন্ধন — পরীক্ষা ধরে কুইজ দেওয়া যাবে। মোট ৬,০১৩টি প্রশ্ন।</p>
+        </div>
+        <div class="cards">
+          <button class="card" type="button" data-custom-exam="govt">
+            <span class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <span class="badge badge-live">নতুন</span>
+            </span>
+            <h3>নিজের মতো পরীক্ষা</h3>
+            <p>যেকোনো পরীক্ষা বেছে নিন — নিজের ইচ্ছামতো পরীক্ষা দিন।</p>
+            <span class="open-line">পরীক্ষা বাছাই করুন
+              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </button>
         </div>
         <div class="cards">
           <button class="card" type="button" id="govt-card-nsi">
@@ -1442,6 +1552,21 @@
           <h2>BCS Preliminary — বিসিএস প্রিলিমিনারি</h2>
           <p id="bcs-intro-note">প্রিলিমিনারি পরীক্ষা মোট ২০০ নম্বরের। English Language and Literature-এ মোট ৭,০৯২টি প্রশ্ন (৩৭টি অধ্যায়)। ১০ম–৫০তম বিসিএস প্রিলিমিনারি প্রশ্নব্যাংকে মোট ৫,২৫৬টি প্রশ্ন (১১টি বিষয়)।</p>
         </div>
+        <div class="cards">
+          <button class="card" type="button" data-custom-exam="bcs">
+            <span class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <span class="badge badge-live">নতুন</span>
+            </span>
+            <h3>নিজের মতো পরীক্ষা</h3>
+            <p>যেকোনো টপিক বেছে নিন — নিজের ইচ্ছামতো পরীক্ষা দিন।</p>
+            <span class="open-line">টপিক বাছাই করুন
+              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </button>
+        </div>
         <div class="cards" id="bcs-subjects"></div>
         <div class="note" id="bcs-note" role="status"></div>
       </main>
@@ -1509,6 +1634,27 @@
           <h2 style="font-size:1.12rem">পরে</h2>
         </div>
         <div class="mk-list" id="mk-later-list"></div>
+      </main>
+    </div>
+
+    <!-- ================= CUSTOM EXAM VIEW (নিজের মতো পরীক্ষা) ================= -->
+    <div id="view-custom" class="view" hidden>
+      <main class="wrap-main">
+        <button class="back-btn" type="button" data-back>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          <span id="custom-back-label">HSC বিভাগে ফিরুন</span>
+        </button>
+        <div class="sec-head" style="margin-top:22px">
+          <h2 id="custom-title">নিজের মতো পরীক্ষা</h2>
+          <p id="custom-sub"></p>
+        </div>
+        <p class="custom-count" id="custom-count" role="status"></p>
+        <div id="custom-subjects"></div>
+        <div class="custom-bar">
+          <button class="btn btn-ghost" type="button" id="custom-select-all">সব বাছাই করুন</button>
+          <button class="btn btn-ghost" type="button" id="custom-clear">বাছাই বাতিল করুন</button>
+          <button class="btn btn-solid" type="button" id="custom-start" disabled>পরীক্ষা শুরু করুন</button>
+        </div>
       </main>
     </div>
 
@@ -2040,7 +2186,7 @@
         }
 
         /* ---------- View switching ---------- */
-        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-admission", "view-govt", "view-nsi", "view-petro", "view-nibondhon", "view-bcs", "view-subject", "view-chapter", "view-quiz", "view-live", "view-mistakes", "view-admin"];
+        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-admission", "view-govt", "view-nsi", "view-petro", "view-nibondhon", "view-bcs", "view-subject", "view-chapter", "view-custom", "view-quiz", "view-live", "view-mistakes", "view-admin"];
         /* ---------- ধাপে ধাপে ব্যাক (মোবাইল ব্যাক বোতাম) ----------
            প্রতিটা ভিউয়ের একটা হ্যাশ আছে (#view-ssc, #view-chapter …;
            হোম = খালি হ্যাশ, অ্যাডমিন = #admin)। সামনে গেলে showView()
@@ -2083,6 +2229,7 @@
             if (id === "view-admin") { admOpen(); return; }
             if (id === "view-subject" && !currentSubject) { navShow("view-home"); return; }
             if (id === "view-chapter" && !currentChapter) { navShow("view-home"); return; }
+            if (id === "view-custom" && !customSection) { navShow("view-home"); return; }
             if (id === "view-quiz" && !QZ) { navShow("view-home"); return; }
             if (id === "view-mistakes") { openMistakesView(); return; }
             navShow(id);
@@ -2318,7 +2465,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-09-ban2-ch9-v1";
+          return v || "2026-12-09-custom-exam-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
@@ -26388,15 +26535,269 @@ function drawMathCh14(kind) {
           }, "পূর্ণমান " + toBn(n) + " • " + toBn(n) + "টি প্রশ্ন");
         }
 
+        /* ---------- নিজের মতো পরীক্ষা (custom exam) ----------
+           প্রতিটি বিভাগে (SSC / HSC / Admission / BCS / Govt Jobs)
+           একটা করে কার্ড — চাপ দিলে বাছাইয়ের পাতা খোলে। সেখানে
+           ওই বিভাগের যেকোনো বিষয়ের যেকোনো অধ্যায় টিক দিয়ে
+           পরীক্ষা দেওয়া যায়। বাছাই করা অধ্যায়গুলোর সব প্রশ্ন
+           একসাথে মিশিয়ে পরীক্ষা হয় — চূড়ান্ত পরীক্ষার মতোই
+           পূর্ণমান = মোট প্রশ্ন। সময়: প্রতিটি বিষয়ের বাছাই করা
+           প্রশ্নের ওপর ওই বিষয়ের চূড়ান্ত পরীক্ষার সময়ের নিয়ম
+           (finalExamMinutes) প্রয়োগ করে যোগ করা হয়।
+           BCS-এ "টপিক", Govt Jobs-এ "পরীক্ষা" — "অধ্যায়" শব্দটি
+           ওই দুই বিভাগে আসে না। শুধু live বিষয় (quiz:true +
+           chapters আছে) বাছাই করা যায়; "শীঘ্রই আসছে" বিষয়
+           তালিকাতেই আসে না। */
+        var CUSTOM_SECTIONS = {
+          ssc: { label: "SSC", back: "SSC বিভাগে ফিরুন", unit: "অধ্যায়" },
+          hsc: { label: "HSC", back: "HSC বিভাগে ফিরুন", unit: "অধ্যায়" },
+          admission: { label: "Admission", back: "Admission বিভাগে ফিরুন", unit: "অধ্যায়" },
+          bcs: { label: "BCS", back: "BCS Preliminary বিভাগে ফিরুন", unit: "টপিক" },
+          govt: { label: "Govt Jobs", back: "সরকারি চাকরি বিভাগে ফিরুন", unit: "পরীক্ষা" }
+        };
+        function customLiveSubjects(list) {
+          return (list || []).filter(function (s) {
+            return s && typeof s === "object" && s.quiz && s.chapters && s.chapters.length;
+          });
+        }
+        function customGroupsFor(section) {
+          if (section === "ssc") {
+            var g = [{ heading: "আবশ্যিক বিষয়", subjects: customLiveSubjects(SSC_COMPULSORY) }];
+            SSC_GROUPS.forEach(function (gr) {
+              var live = customLiveSubjects(gr.subjects);
+              if (live.length) g.push({ heading: gr.name, subjects: live });
+            });
+            return g;
+          }
+          if (section === "hsc") {
+            var g2 = [{ heading: "আবশ্যিক বিষয়", subjects: customLiveSubjects(HSC_COMPULSORY) }];
+            HSC_GROUPS.forEach(function (gr) {
+              var live = customLiveSubjects(gr.subjects);
+              if (live.length) g2.push({ heading: gr.name, subjects: live });
+            });
+            return g2;
+          }
+          if (section === "admission") return [{ heading: "", subjects: customLiveSubjects(ADMISSION_SUBJECTS) }];
+          if (section === "bcs") return [{ heading: "", subjects: customLiveSubjects(BCS_SUBJECTS) }];
+          if (section === "govt") return [
+            { heading: "NSI Exam", subjects: customLiveSubjects(NSI_SUBJECTS) },
+            { heading: "Petrobangla", subjects: customLiveSubjects(PETRO_SUBJECTS) },
+            { heading: "Nibondhon", subjects: customLiveSubjects(NIBONDHON_SUBJECTS) }
+          ];
+          return [];
+        }
+        var customSection = null;
+        var customPicked = {}; /* key: subject.id + ":" + chIdx */
+        function customPickKey(s, idx) { return s.id + ":" + idx; }
+        function customPicks() {
+          return Object.keys(customPicked).map(function (k) { return customPicked[k]; });
+        }
+        function customChLabel(s, idx) {
+          var isJob = s.section === "nsi" || s.section === "petro" || s.section === "nibondhon";
+          if (isJob || s.qbank || s.section === "bcs") return s.chapters[idx][0];
+          return "অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + s.chapters[idx][0];
+        }
+        function openCustomPicker(section) {
+          var cfg = CUSTOM_SECTIONS[section];
+          if (!cfg) return;
+          if (customSection !== section) { customSection = section; customPicked = {}; }
+          el("custom-title").textContent = "নিজের মতো পরীক্ষা — " + cfg.label;
+          el("custom-sub").textContent = cfg.unit === "টপিক"
+            ? "যেকোনো টপিক টিক দিন — বাছাই করা টপিকগুলোর সব প্রশ্ন মিলিয়ে পরীক্ষা হবে।"
+            : cfg.unit === "পরীক্ষা"
+              ? "যেকোনো পরীক্ষা টিক দিন — বাছাই করা পরীক্ষাগুলোর সব প্রশ্ন মিলিয়ে পরীক্ষা হবে।"
+              : "যেকোনো অধ্যায় টিক দিন — বাছাই করা অধ্যায়গুলোর সব প্রশ্ন মিলিয়ে পরীক্ষা হবে।";
+          el("custom-back-label").textContent = cfg.back;
+          var wrap = el("custom-subjects");
+          wrap.innerHTML = "";
+          customGroupsFor(section).forEach(function (grp) {
+            if (grp.heading) {
+              var h = document.createElement("h3");
+              h.className = "custom-group-head";
+              h.textContent = grp.heading;
+              wrap.appendChild(h);
+            }
+            grp.subjects.forEach(function (s) { wrap.appendChild(customSubjectBlock(s, cfg)); });
+          });
+          customUpdateCount();
+          showView("view-custom");
+        }
+        function customSubjectBlock(s, cfg) {
+          var box = document.createElement("div");
+          box.className = "custom-subject";
+          box.setAttribute("data-subject", s.id);
+          var head = document.createElement("button");
+          head.className = "custom-subj-head";
+          head.type = "button";
+          head.setAttribute("aria-expanded", "false");
+          var baseCount = toBn(s.chapters.length) + "টি " + cfg.unit + " • " + toBn(subjectTotal(s)) + "টি প্রশ্ন";
+          head.innerHTML =
+            '<span class="custom-subj-name">' + esc(s.name) + "</span>" +
+            '<span class="custom-subj-count" data-base="' + esc(baseCount) + '">' + esc(baseCount) + "</span>" +
+            '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+          var list = document.createElement("div");
+          list.className = "custom-chapters";
+          list.hidden = true;
+          var hasPick = false;
+          s.chapters.forEach(function (ch, idx) {
+            var key = customPickKey(s, idx);
+            if (customPicked[key]) hasPick = true;
+            var lab = document.createElement("label");
+            lab.className = "custom-chapter";
+            var cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = !!customPicked[key];
+            cb.addEventListener("change", function () {
+              if (cb.checked) customPicked[key] = { s: s, idx: idx };
+              else delete customPicked[key];
+              customUpdateCount();
+            });
+            var nm = document.createElement("span");
+            nm.className = "cc-name";
+            nm.textContent = customChLabel(s, idx);
+            var ct = document.createElement("span");
+            ct.className = "cc-count";
+            ct.textContent = toBn(ch[1]) + "টি প্রশ্ন";
+            lab.appendChild(cb); lab.appendChild(nm); lab.appendChild(ct);
+            list.appendChild(lab);
+          });
+          head.addEventListener("click", function () {
+            var open = list.hidden;
+            list.hidden = !open;
+            head.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+          if (hasPick) { list.hidden = false; head.setAttribute("aria-expanded", "true"); }
+          box.appendChild(head);
+          box.appendChild(list);
+          return box;
+        }
+        function customExamMinutes(perSubject) {
+          var total = 0;
+          Object.keys(perSubject).forEach(function (k) {
+            total += finalExamMinutes(perSubject[k].s, perSubject[k].n);
+          });
+          return Math.max(1, total);
+        }
+        function customUpdateCount() {
+          var cfg = CUSTOM_SECTIONS[customSection];
+          if (!cfg) return;
+          var picks = customPicks();
+          var totalQ = 0;
+          var perSubject = {};
+          picks.forEach(function (p) {
+            var n = p.s.chapters[p.idx][1];
+            totalQ += n;
+            var k = p.s.id;
+            if (!perSubject[k]) perSubject[k] = { s: p.s, n: 0 };
+            perSubject[k].n += n;
+          });
+          if (picks.length) {
+            el("custom-count").textContent = "মোট " + toBn(picks.length) + "টি " + cfg.unit + " • " + toBn(totalQ) + "টি প্রশ্ন বাছাই হয়েছে • সময় " + toBn(customExamMinutes(perSubject)) + " মিনিট";
+          } else {
+            el("custom-count").textContent = "এখনো কিছু বাছাই হয়নি — নিচে বিষয় খুলে " + cfg.unit + " টিক দিন।";
+          }
+          el("custom-start").disabled = picks.length === 0;
+          document.querySelectorAll("#custom-subjects .custom-subject").forEach(function (box) {
+            var sid = box.getAttribute("data-subject");
+            var cnt = 0;
+            picks.forEach(function (p) { if (p.s.id === sid) cnt += 1; });
+            var countEl = box.querySelector(".custom-subj-count");
+            if (!countEl) return;
+            var base = countEl.getAttribute("data-base") || countEl.textContent;
+            countEl.textContent = cnt ? base + " • " + toBn(cnt) + "টি বাছাই" : base;
+          });
+        }
+        function customSetBackLabel() {
+          ["quiz-back-label", "btn-to-chapters-label"].forEach(function (id) {
+            var n = el(id); if (n) n.textContent = "বাছাইয়ে ফিরুন";
+          });
+        }
+        function startCustomExam() {
+          var cfg = CUSTOM_SECTIONS[customSection];
+          if (!cfg) return;
+          var picks = customPicks();
+          if (!picks.length) return;
+          /* দরকারি সব ব্যাংক লোড হওয়া পর্যন্ত অপেক্ষা — Govt Jobs-এ
+             তিনটি ব্যাংক (nsi / petro / nibondhon) লাগতে পারে। */
+          var banks = [];
+          picks.forEach(function (p) {
+            var w = bankWhich(p.s);
+            if (banks.indexOf(w) < 0) banks.push(w);
+          });
+          var i = 0;
+          (function nextBank() {
+            if (i >= banks.length) { startCustomExamReady(picks, cfg); return; }
+            var w = banks[i++];
+            if (bankReady(w)) nextBank();
+            else needBank(w, nextBank);
+          })();
+        }
+        function startCustomExamReady(picks, cfg) {
+          var pools = [];
+          var perSubject = {};
+          picks.forEach(function (p) {
+            var bank = bankData(p.s);
+            var arr = bank && bank[bankIdOf(p.s)] && bank[bankIdOf(p.s)][chKeyOf(p.s, p.idx)];
+            if (arr && arr.length) {
+              pools.push(arr);
+              var k = p.s.id;
+              if (!perSubject[k]) perSubject[k] = { s: p.s, n: 0 };
+              perSubject[k].n += arr.length;
+            }
+          });
+          if (!pools.length) return;
+          var qs = shuffledCopy([].concat.apply([], pools)).map(withShuffledOptions);
+          var n = qs.length;
+          var mins = customExamMinutes(perSubject);
+          var section = customSection;
+          /* beginQuiz-এর জন্য একটা ছদ্ম-বিষয়: section-টা আসল বিভাগের
+             মতোই রাখা হয়, যাতে BCS-এর নেগেটিভ মার্কিং / ৪০% পাস আর
+             Govt Jobs-এর "অধ্যায়"-বিহীন নিয়ম ঠিকমতো কাজ করে। */
+          var pseudo = { id: "custom-" + section, name: "নিজের মতো পরীক্ষা — " + cfg.label, section: section === "govt" ? "nsi" : section, qbank: false };
+          lbEnsureName(pseudo, "নিজের মতো পরীক্ষা — " + cfg.label, function () {
+            beginQuiz(pseudo, {
+              title: "নিজের মতো পরীক্ষা — " + cfg.label + " (" + toBn(n) + "টি প্রশ্ন)",
+              label: "নিজের মতো পরীক্ষা — " + toBn(n) + "টি প্রশ্নের পরীক্ষা",
+              mode: "পরীক্ষা • পূর্ণমান " + toBn(n),
+              qs: qs,
+              cfg: { kind: "custom", section: section, perSubject: perSubject, size: n }
+            });
+            customSetBackLabel();
+          }, "পূর্ণমান " + toBn(n) + " • " + toBn(n) + "টি প্রশ্ন • সময় " + toBn(mins) + " মিনিট");
+        }
+        document.querySelectorAll("[data-custom-exam]").forEach(function (b) {
+          b.addEventListener("click", function () { openCustomPicker(b.getAttribute("data-custom-exam")); });
+        });
+        el("custom-select-all").addEventListener("click", function () {
+          if (!customSection) return;
+          customGroupsFor(customSection).forEach(function (grp) {
+            grp.subjects.forEach(function (s) {
+              s.chapters.forEach(function (ch, idx) {
+                customPicked[customPickKey(s, idx)] = { s: s, idx: idx };
+              });
+            });
+          });
+          document.querySelectorAll("#custom-subjects input[type=checkbox]").forEach(function (cb) { cb.checked = true; });
+          customUpdateCount();
+        });
+        el("custom-clear").addEventListener("click", function () {
+          customPicked = {};
+          document.querySelectorAll("#custom-subjects input[type=checkbox]").forEach(function (cb) { cb.checked = false; });
+          customUpdateCount();
+        });
+        el("custom-start").addEventListener("click", function () { startCustomExam(); });
+
         function beginQuiz(subject, plan) {
           var qs = plan.qs;
           var minutes = plan.cfg.kind === "mistake"
             ? qs.length
             : plan.cfg.kind === "subject"
               ? (plan.cfg.shortFinal ? 25 : finalExamMinutes(subject, qs.length))
-              : plan.cfg.kind === "live"
-                ? Math.max(1, Math.min(qs.length, plan.cfg.windowLeftMin || qs.length))
-                : chapterTestMinutes(subject, qs.length, plan.cfg.size);
+              : plan.cfg.kind === "custom"
+                ? customExamMinutes(plan.cfg.perSubject)
+                : plan.cfg.kind === "live"
+                  ? Math.max(1, Math.min(qs.length, plan.cfg.windowLeftMin || qs.length))
+                  : chapterTestMinutes(subject, qs.length, plan.cfg.size);
           QZ = {
             subject: subject, chIdx: plan.cfg.chIdx, qs: qs,
             answers: new Array(qs.length).fill(null),
@@ -26835,6 +27236,7 @@ function drawMathCh14(kind) {
           if (!QZ || !QZ.cfg) return;
           if (QZ.cfg.kind === "mistake") startMistakeQuiz();
           else if (QZ.cfg.kind === "subject") startSubjectExam(QZ.subject, !!QZ.cfg.shortFinal);
+          else if (QZ.cfg.kind === "custom") openCustomPicker(QZ.cfg.section);
           else startQuiz(QZ.subject, QZ.cfg.chIdx, QZ.cfg.size);
         });
       })();
