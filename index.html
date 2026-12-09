@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-10-admission-medical-2025-26-ext-v1" />
-    <!-- pages rebuild trigger: 2026-12-10-admission-medical-2025-26-ext-v1 -->
+    <meta name="app-build" content="2026-12-10-admission-tracks-v1" />
+    <!-- pages rebuild trigger: 2026-12-10-admission-tracks-v1 -->
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1471,8 +1471,29 @@
             </span>
           </button>
         </div>
+        <div class="cards" id="admission-tracks"></div>
         <div class="cards" id="admission-subjects"></div>
         <div class="note" id="admission-note" role="status"></div>
+      </main>
+    </div>
+
+    <!-- ================= ADMISSION TRACK VIEW ================= -->
+    <div class="view" id="view-admission-track">
+      <main class="page">
+        <div class="topbar">
+          <button class="back-btn" data-back="" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span class="back-label" data-back-label>ভর্তি পরীক্ষায় ফিরুন</span></button>
+        </div>
+        <header class="section-head">
+          <h1 id="track-title">ভর্তি প্রস্তুতি</h1>
+          <p id="track-sub" class="section-sub"></p>
+        </header>
+        <button class="card card-custom" id="track-custom-exam" type="button">
+          <span class="card-top"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span class="badge badge-new">নতুন</span></span>
+          <h3>নিজের মতো পরীক্ষা</h3>
+          <p>এই ট্র্যাকের যেকোনো অধ্যায় টিক দিন — প্রতিটি অধ্যায় থেকে সমান সংখ্যক প্রশ্ন নিয়ে ৩০ বা ৫০ মার্কের মক পরীক্ষা হবে।</p>
+          <span class="open-line">মক পরীক্ষা দিন <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        </button>
+        <div id="track-list"></div>
       </main>
     </div>
 
@@ -2059,6 +2080,97 @@
           chapters: [["বাস্তব সংখ্যা ও অসমতা", 38], ["যোগাশ্রয়ী প্রোগ্রাম", 15]] }
       ];
 
+      /* ---------- Admission ট্র্যাক — মেডিকেল / ইঞ্জিনিয়ারিং / বিশ্ববিদ্যালয় ----------
+         প্রশ্নের শেষের [...] লেবেলের ভিত্তিতে ট্র্যাক ঠিক হয় (যেমন
+         [MBBS 25], [BUET 20], [DU 24]) — নতুন প্রশ্ন বা নতুন বিষয়
+         এলেও লেবেল থাকলে নিজে নিজে ট্র্যাকে ঢুকে যায়। এখানে কোনো
+         বিষয়ের তালিকা হার্ডকোড করা নেই, প্রশ্নের ডেটাও নকল করা হয়
+         না — ছাঁকা হয় শুধু লেবেল দেখে। "[ভর্তি পরীক্ষা]" লেখা
+         প্রশ্নগুলো মেডিকেল আর বিশ্ববিদ্যালয় — দুই ট্র্যাকেই যায়
+         (জীববিজ্ঞান দুই পরীক্ষাতেই আসে, ইঞ্জিনিয়ারিংয়ে আসে না)।
+         লেবেল না থাকলে কোনো ট্র্যাকেই যায় না। এক প্রশ্নের লেবেলে
+         দুই ট্র্যাকের পরীক্ষা থাকলে দুই ট্র্যাকেই যায়। */
+      var ADMISSION_TRACKS = [
+        { id: "medical", name: "মেডিকেল ভর্তি প্রস্তুতি", desc: "MBBS ও BDS ভর্তি পরীক্ষার প্রশ্ন", codes: ["MBBS", "BDS"], generic: true, icon: "leaf" },
+        { id: "engineering", name: "ইঞ্জিনিয়ারিং ভর্তি প্রস্তুতি", desc: "BUET, KUET, RUET, CUET ভর্তি পরীক্ষার প্রশ্ন", codes: ["BUET", "KUET", "RUET", "CUET", "CKRUET", "BUTEX", "বুয়েট"], generic: false, icon: "atom" },
+        { id: "university", name: "বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি", desc: "ঢাবি, রাবি, জাবি, চবি, গুচ্ছ ভর্তি পরীক্ষার প্রশ্ন", codes: ["DU", "RU", "JU", "CU", "GST", "SUST", "JNU", "IU", "KU", "NSTU", "PUST", "COU", "MBSTU", "BAU", "JUST", "BRUR", "BU", "NUST", "MARINE", "MSMRSTU", "IUST", "BRU", "IUAD", "SAU", "NU"], generic: true, icon: "book" }
+      ];
+
+      /* প্রশ্নের শেষের [...] লেবেলের ভেতরের লেখা (না থাকলে null)। */
+      function trackLabelOf(q) {
+        var m = /\[([^\]]*)\]\s*$/.exec(q && q.q ? q.q : "");
+        return m ? m[1] : null;
+      }
+      /* লেবেলের একটা টুকরো ("DU 24", "BUET: 12-13", "RU-G4") থেকে
+         পরীক্ষার কোডটা বের করা — শেষের সাল/সালের রেঞ্জ আর হাইফেনের
+         পরের ইউনিট (RU-G4 -> RU) বাদ দিয়ে। */
+      function trackCodeOf(tok) {
+        var t = (tok || "").replace(/^\s+|\s+$/g, "");
+        t = t.replace(/[:\s]*[0-9০-৯][0-9০-৯\-–\/]*\s*$/, "").replace(/^\s+|\s+$/g, "");
+        var hy = t.indexOf("-");
+        if (hy > 0) t = t.slice(0, hy).replace(/^\s+|\s+$/g, "");
+        return t;
+      }
+      /* একটা প্রশ্ন কোন কোন ট্র্যাকে যায় — টোকেন ধরে কোড মেলানো হয়
+         (সাবস্ট্রিং নয়: BUET-এ "BU" আছে বলে বিশ্ববিদ্যালয় ধরা
+         যাবে না)। "[ভর্তি পরীক্ষা]" লেখা প্রশ্ন generic ট্র্যাকগুলোতে
+         যায় (মেডিকেল + বিশ্ববিদ্যালয়)। */
+      function trackSetOf(q) {
+        var lab = trackLabelOf(q);
+        if (lab === null) return {};
+        if (lab.replace(/^\s+|\s+$/g, "") === "ভর্তি পরীক্ষা") {
+          var g = {};
+          ADMISSION_TRACKS.forEach(function (tr) { if (tr.generic) g[tr.id] = true; });
+          return g;
+        }
+        var out = {};
+        lab.split(";").forEach(function (tok) {
+          var c = trackCodeOf(tok);
+          if (!c) return;
+          var up = c.toUpperCase();
+          ADMISSION_TRACKS.forEach(function (tr) {
+            if (tr.codes.indexOf(up) !== -1 || tr.codes.indexOf(c) !== -1) out[tr.id] = true;
+          });
+        });
+        return out;
+      }
+      function trackHas(q, trackId) { return !!trackSetOf(q)[trackId]; }
+      /* (বিষয়, অধ্যায়) জোড়ার প্রশ্ন — বিষয়ে track থাকলে শুধু ওই
+         ট্র্যাকের প্রশ্ন, না থাকলে পুরো অধ্যায়। ব্যাংক বা অধ্যায় না
+         থাকলে খালি তালিকা (কোনো ভুল নয়)। */
+      function trackChapterQs(s, idx) {
+        var bank = bankData(s);
+        var arr = bank && bank[bankIdOf(s)] && bank[bankIdOf(s)][chKeyOf(s, idx)];
+        if (!arr) return [];
+        if (!s.track) return arr;
+        return arr.filter(function (q) { return trackHas(q, s.track); });
+      }
+      /* তিন ট্র্যাকের মোট — কার্ডের সংখ্যা এখান থেকে আসে (হার্ডকোড নয়)। */
+      function trackTotals() {
+        var out = { medical: 0, engineering: 0, university: 0 };
+        if (typeof ADMISSION_QUESTIONS === "undefined") return out;
+        Object.keys(ADMISSION_QUESTIONS).forEach(function (sid) {
+          var subj = ADMISSION_QUESTIONS[sid];
+          Object.keys(subj).forEach(function (ch) {
+            subj[ch].forEach(function (q) {
+              var ts = trackSetOf(q);
+              if (ts.medical) out.medical += 1;
+              if (ts.engineering) out.engineering += 1;
+              if (ts.university) out.university += 1;
+            });
+          });
+        });
+        return out;
+      }
+      /* বিষয়ের ছায়া-কপি, শুধু track জোড়া — আসল বিষয় যেমন আছে
+         তেমনই থাকে; ছাঁকা প্রশ্নের পথে এই কপিটাই ঘোরে। */
+      function trackSubjectView(s, trackId) {
+        var w = {};
+        for (var k in s) { if (Object.prototype.hasOwnProperty.call(s, k)) w[k] = s[k]; }
+        w.track = trackId;
+        return w;
+      }
+
       /* NSI বিষয় — আটটি পদ। অধ্যায় = পরীক্ষার বছর, নতুন বছর আগে
          (chNums উল্টো: সর্বশেষ বছরের অধ্যায়-নম্বরই সবচেয়ে বড়, তাই
          "নতুন" ব্যাজটি সর্বশেষ বছরের সারিতেই বসে)। ডেটা
@@ -2445,7 +2557,7 @@
         hbRender();
 
         /* ---------- View switching ---------- */
-        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-admission", "view-govt", "view-nsi", "view-petro", "view-nibondhon", "view-bcs", "view-subject", "view-chapter", "view-custom", "view-quiz", "view-live", "view-mistakes", "view-admin"];
+        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-admission", "view-admission-track", "view-govt", "view-nsi", "view-petro", "view-nibondhon", "view-bcs", "view-subject", "view-chapter", "view-custom", "view-quiz", "view-live", "view-mistakes", "view-admin"];
         /* ---------- ধাপে ধাপে ব্যাক (মোবাইল ব্যাক বোতাম) ----------
            প্রতিটা ভিউয়ের একটা হ্যাশ আছে (#view-ssc, #view-chapter …;
            হোম = খালি হ্যাশ, অ্যাডমিন = #admin)। সামনে গেলে showView()
@@ -2489,6 +2601,7 @@
             if (id === "view-subject" && !currentSubject) { navShow("view-home"); return; }
             if (id === "view-chapter" && !currentChapter) { navShow("view-home"); return; }
             if (id === "view-custom" && !customSection) { navShow("view-home"); return; }
+            if (id === "view-admission-track" && !currentTrack) { navShow("view-admission"); return; }
             if (id === "view-quiz" && !QZ) { navShow("view-home"); return; }
             if (id === "view-mistakes") { openMistakesView(); return; }
             navShow(id);
@@ -2724,7 +2837,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-10-admission-medical-2025-26-ext-v1";
+          return v || "2026-12-10-admission-tracks-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
@@ -4258,6 +4371,82 @@
         var admGrid = el("admission-subjects");
         var admNote = el("admission-note");
         ADMISSION_SUBJECTS.forEach(function (s) { hscSubjectCard(s, admGrid, admNote); });
+        renderAdmissionTracks();
+
+        /* ---------- Admission ট্র্যাক কার্ড + ট্র্যাক ভিউ ---------- */
+        var currentTrack = null;
+        function renderAdmissionTracks() {
+          var grid = el("admission-tracks");
+          if (!grid) return;
+          grid.innerHTML = "";
+          ADMISSION_TRACKS.forEach(function (tr) {
+            var btn = document.createElement("button");
+            btn.className = "card";
+            btn.type = "button";
+            btn.setAttribute("data-track", tr.id);
+            var ic = tr.icon === "leaf" ? ICON_LEAF : tr.icon === "atom" ? ICON_ATOM : ICON_BOOK;
+            btn.innerHTML =
+              '<span class="card-top"><span class="card-icon" aria-hidden="true">' + ic + '</span>' +
+              '<span class="badge badge-live">কুইজ চালু</span></span>' +
+              "<h3>" + esc(tr.name) + "</h3>" +
+              "<p>" + esc(tr.desc) + "। মোট <span id=\"track-count-" + tr.id + "\">…</span>টি প্রশ্ন।</p>" +
+              '<span class="open-line">বিষয়ের তালিকা ' + ARR + "</span>";
+            btn.addEventListener("click", function () { openTrack(tr.id); });
+            grid.appendChild(btn);
+          });
+          fillAdmissionTrackCounts();
+        }
+        /* ট্র্যাক কার্ডের সংখ্যা — ব্যাংক লোড হলে (বা লোড হয়ে গেলে)
+           ডেটা থেকে গুনে বসানো হয়। Sheet-এর প্রশ্ন ব্যাংক লোডের সময়
+           আগেই জোড়া হয়, তাই গুনতিতে সেগুলোও থাকে। */
+        function fillAdmissionTrackCounts(ok) {
+          if (!bankReady("admission")) {
+            if (ok === false) return; // ব্যাংক লোড হয়নি — "…" থাকুক
+            loadBank("admission", fillAdmissionTrackCounts, true);
+            return;
+          }
+          var counts = trackTotals();
+          ADMISSION_TRACKS.forEach(function (tr) {
+            var e0 = document.getElementById("track-count-" + tr.id);
+            if (e0) e0.textContent = toBn(String(counts[tr.id]).replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+          });
+        }
+        /* ট্র্যাক ভিউ — বিষয়ের তালিকা, শুধু ওই ট্র্যাকের প্রশ্ন আছে
+           এমন বিষয়/অধ্যায়। অধ্যায়ের সারি, ফাইনাল পরীক্ষার সারি আর
+           "নিজের মতো পরীক্ষা" — সবই ছাঁকা সেটের ওপর চলে (wrapper
+           বিষয়ে .track জোড়া থাকে)। */
+        function openTrack(trackId) {
+          var tr = null;
+          ADMISSION_TRACKS.forEach(function (t) { if (t.id === trackId) tr = t; });
+          if (!tr) return;
+          if (!bankReady("admission")) { needBank("admission", function () { openTrack(trackId); }); return; }
+          currentTrack = trackId;
+          var total = 0;
+          var list = el("track-list");
+          list.innerHTML = "";
+          el("track-title").textContent = tr.name;
+          el("track-custom-exam").onclick = function () { openCustomPicker("admission", trackId); };
+          ADMISSION_SUBJECTS.forEach(function (s) {
+            var w = trackSubjectView(s, trackId);
+            var chs = [];
+            s.chapters.forEach(function (ch, idx) {
+              var arr = trackChapterQs(w, idx);
+              if (arr && arr.length) chs.push({ idx: idx, count: arr.length });
+            });
+            if (!chs.length) return;
+            var st = 0;
+            chs.forEach(function (c) { st += c.count; });
+            total += st;
+            var h = document.createElement("h3");
+            h.className = "custom-group-head";
+            h.textContent = s.name + " — " + toBn(chs.length) + "টি অধ্যায় • " + toBn(st) + "টি প্রশ্ন";
+            list.appendChild(h);
+            chs.forEach(function (c) { addChapterRow(list, w, c.idx, ADMISSION_QUESTIONS); });
+            addFinalExamRow(list, w, ADMISSION_QUESTIONS);
+          });
+          el("track-sub").textContent = tr.desc + "। মোট " + toBn(total) + "টি প্রশ্ন। বিষয় ধরে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে।";
+          showView("view-admission-track");
+        }
 
         /* ---------- NSI subject cards (আটটি পদ) ----------
            আটটি পদের আটটি কার্ড; চাপ দিলে ওই পদের পরীক্ষার বছরের
@@ -4351,19 +4540,23 @@
           var isBcs = s.section === "bcs";
           var chKey = chKeyOf(s, idx);
           var bid = bankIdOf(s);
-          var hasQuiz = bank[bid] && bank[bid][chKey];
+          /* ট্র্যাকে (s.track) ছাঁকা প্রশ্ন, নইলে পুরো অধ্যায় — ব্যাংক
+             পড়ার একটাই পথ, যাতে "নতুন" ব্যাজ আর সংখ্যা দুটোই ছাঁকা
+             সেটের সঙ্গে মেলে। */
+          var chQs = s.track ? trackChapterQs(s, idx) : (bank[bid] && bank[bid][chKey]);
+          var hasQuiz = s.track ? !!(chQs && chQs.length) : chQs;
           /* "নতুন" ব্যাজ: এই বিষয়ের লাইভ অধ্যায়গুলোর মধ্যে সর্বোচ্চ
              অধ্যায়-নম্বর যেটির, শুধু সেই একটিতেই ব্যাজ বসে — যাতে
              শিক্ষার্থী এক নজরে বুঝতে পারে কোন অধ্যায়টা সবচেয়ে নতুন। */
           var newestNum = -1;
           s.chapters.forEach(function (c2, i2) {
-            var arr2 = bank[bid] && bank[bid][chKeyOf(s, i2)];
+            var arr2 = s.track ? trackChapterQs(s, i2) : (bank[bid] && bank[bid][chKeyOf(s, i2)]);
             if (arr2 && arr2.length && chNumOf(s, i2) > newestNum) newestNum = chNumOf(s, i2);
           });
           var isNewest = !!hasQuiz && chNumOf(s, idx) === newestNum;
           /* সারির সংখ্যা: ব্যাংকে যতগুলো প্রশ্ন আছে ততগুলোই দেখায় —
              শিট থেকে যোগ করা প্রশ্ন থাকলে সেগুলোও গুনতিতে আসে। */
-          var shownCount = (hasQuiz && bank[bid][chKey].length) ? bank[bid][chKey].length : ch[1];
+          var shownCount = (hasQuiz && chQs && chQs.length) ? chQs.length : ch[1];
           var isJob = s.section === "nsi" || s.section === "petro" || s.section === "nibondhon";
           var isQbank = !!s.qbank;
           var info =
@@ -4404,7 +4597,7 @@
         function addFinalExamRow(list, s, bank) {
           var total = 0;
           s.chapters.forEach(function (ch, idx) {
-            var arr = bank[bankIdOf(s)] && bank[bankIdOf(s)][chKeyOf(s, idx)];
+            var arr = s.track ? trackChapterQs(s, idx) : (bank[bankIdOf(s)] && bank[bankIdOf(s)][chKeyOf(s, idx)]);
             if (arr && arr.length) total += arr.length;
           });
           if (!total) return;
@@ -4451,6 +4644,11 @@
           var bank = bankData(s);
           el("subject-back").setAttribute("data-back", isBcs ? "bcs" : isHsc ? "hsc" : isAdmission ? "admission" : isNsi ? "nsi" : isPetro ? "petro" : isNibondhon ? "nibondhon" : "ssc");
           el("subject-back-label").textContent = isBcs ? "BCS Preliminary বিভাগে ফিরুন" : isHsc ? "HSC বিভাগে ফিরুন" : isAdmission ? "Admission বিভাগে ফিরুন" : isNsi ? "NSI Exam বিভাগে ফিরুন" : isPetro ? "Petrobangla বিভাগে ফিরুন" : isNibondhon ? "Nibondhon বিভাগে ফিরুন" : "SSC বিভাগে ফিরুন";
+          if (s.track) {
+            var trBack = null;
+            ADMISSION_TRACKS.forEach(function (t) { if (t.id === s.track) trBack = t; });
+            if (trBack) el("subject-back-label").textContent = trBack.name + "তে ফিরুন";
+          }
           el("subj-title").textContent = s.name;
           var list = el("chapter-list");
           list.innerHTML = "";
@@ -4554,7 +4752,7 @@
         function openChapter(s, idx) {
           if (!bankReady(bankWhich(s))) { needBank(bankWhich(s), function () { openChapter(s, idx); }); return; }
           currentChapter = { subject: s, chIdx: idx };
-          var qs = bankData(s)[bankIdOf(s)][chKeyOf(s, idx)];
+          var qs = trackChapterQs(s, idx);
           var isJob = s.section === "nsi" || s.section === "petro" || s.section === "nibondhon";
           var isQbank = !!s.qbank;
           el("chapter-title").textContent = (isJob || isQbank) ? s.name + " — " + s.chapters[idx][0] : s.name + " — অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + s.chapters[idx][0];
@@ -26736,8 +26934,9 @@ function drawMathCh14(kind) {
         function lbTestId(subject, cfg) {
           if (cfg.kind === "live") return "live:" + cfg.examId;
           var sec = subject.section || "ssc";
-          if (cfg.kind === "subject") return sec + ":" + (subject.id || subject.name) + (cfg.shortFinal ? ":final-short" : ":final");
-          return sec + ":" + (subject.id || subject.name) + ":" + chKeyOf(subject, cfg.chIdx) + ":" + cfg.size;
+          var tr = cfg.track ? ":" + cfg.track : "";
+          if (cfg.kind === "subject") return sec + ":" + (subject.id || subject.name) + (cfg.shortFinal ? ":final-short" : ":final") + tr;
+          return sec + ":" + (subject.id || subject.name) + ":" + chKeyOf(subject, cfg.chIdx) + ":" + cfg.size + tr;
         }
         function lbGetName() { try { return (localStorage.getItem(LB_NAME_KEY) || "").trim(); } catch (e) { return ""; } }
         function lbSetName(n) { try { localStorage.setItem(LB_NAME_KEY, n); } catch (e) {} }
@@ -26996,7 +27195,7 @@ function drawMathCh14(kind) {
           if (!bankReady(bankWhich(subject))) { needBank(bankWhich(subject), function () { showTestSetup(subject, chIdx); }); return; }
           stopTimer();
           var isBcs = subject.section === "bcs";
-          var pool = bankData(subject)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
+          var pool = trackChapterQs(subject, chIdx);
           var isJob = subject.section === "nsi" || subject.section === "petro" || subject.section === "nibondhon";
           el("setup-title").textContent = (isJob || subject.qbank) ? subject.name + " — " + subject.chapters[chIdx][0] : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0];
           el("setup-sub").textContent = "কত নম্বরের টেস্ট দিতে চান, বেছে নিন। প্রতিটা প্রশ্নের জন্য ১ মার্ক।" +
@@ -27035,14 +27234,14 @@ function drawMathCh14(kind) {
         function startQuiz(subject, chIdx, size) {
           if (!bankReady(bankWhich(subject))) { needBank(bankWhich(subject), function () { startQuiz(subject, chIdx, size); }); return; }
           if (!lbGetName()) { showTestSetup(subject, chIdx); return; } // নাম ছাড়া টেস্ট শুরু হয় না — "আবার দিন" পথেও নামের ঘর খুলবে
-          var sourceQs = bankData(subject)[bankIdOf(subject)][chKeyOf(subject, chIdx)];
+          var sourceQs = trackChapterQs(subject, chIdx);
           var isJob = subject.section === "nsi" || subject.section === "petro" || subject.section === "nibondhon";
           beginQuiz(subject, {
             title: (isJob || subject.qbank) ? subject.name + " — " + subject.chapters[chIdx][0] : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0],
             label: (isJob || subject.qbank) ? subject.name + " — " + subject.chapters[chIdx][0] + " (টেস্ট)" : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + " (টেস্ট)",
             mode: "টেস্ট • পূর্ণমান " + toBn(size),
             qs: buildTestQuestions(sourceQs, size),
-            cfg: { kind: "chapter", chIdx: chIdx, size: size }
+            cfg: { kind: "chapter", chIdx: chIdx, size: size, track: subject.track || null }
           });
         }
 
@@ -27050,10 +27249,9 @@ function drawMathCh14(kind) {
            পরীক্ষা — আনুপাতিক বণ্টনে প্রতিটি অধ্যায় থেকে প্রশ্ন। */
         function startSubjectExam(subject, shortFinal) {
           if (!bankReady(bankWhich(subject))) { needBank(bankWhich(subject), function () { startSubjectExam(subject, shortFinal); }); return; }
-          var bank = bankData(subject)[bankIdOf(subject)] || {};
           var pools = [];
           subject.chapters.forEach(function (ch, idx) {
-            var arr = bank[chKeyOf(subject, idx)];
+            var arr = trackChapterQs(subject, idx);
             if (arr && arr.length) pools.push(arr);
           });
           if (!pools.length) return;
@@ -27067,7 +27265,7 @@ function drawMathCh14(kind) {
               label: subject.name + " — " + toBn(n) + "টি প্রশ্নের পরীক্ষা",
               mode: "পরীক্ষা • পূর্ণমান " + toBn(n),
               qs: buildSubjectExamQuestions(pools, n),
-              cfg: { kind: "subject", size: n, shortFinal: !!shortFinal }
+              cfg: { kind: "subject", size: n, shortFinal: !!shortFinal, track: subject.track || null }
             });
           }, "পূর্ণমান " + toBn(n) + " • " + toBn(n) + "টি প্রশ্ন");
         }
@@ -27096,7 +27294,7 @@ function drawMathCh14(kind) {
             return s && typeof s === "object" && s.quiz && s.chapters && s.chapters.length;
           });
         }
-        function customGroupsFor(section) {
+        function customGroupsFor(section, trackId) {
           if (section === "ssc") {
             var g = [{ heading: "আবশ্যিক বিষয়", subjects: customLiveSubjects(SSC_COMPULSORY) }];
             SSC_GROUPS.forEach(function (gr) {
@@ -27113,7 +27311,18 @@ function drawMathCh14(kind) {
             });
             return g2;
           }
-          if (section === "admission") return [{ heading: "", subjects: customLiveSubjects(ADMISSION_SUBJECTS) }];
+          if (section === "admission") {
+            if (!trackId) return [{ heading: "", subjects: customLiveSubjects(ADMISSION_SUBJECTS) }];
+            var liveTrack = [];
+            ADMISSION_SUBJECTS.forEach(function (s) {
+              if (!s.quiz || !s.chapters || !s.chapters.length) return;
+              var w = trackSubjectView(s, trackId);
+              var has = false;
+              s.chapters.forEach(function (ch, idx) { if (trackChapterQs(w, idx).length) has = true; });
+              if (has) liveTrack.push(w);
+            });
+            return [{ heading: "", subjects: liveTrack }];
+          }
           if (section === "bcs") return [{ heading: "", subjects: customLiveSubjects(BCS_SUBJECTS) }];
           if (section === "govt") return [
             { heading: "NSI Exam", subjects: customLiveSubjects(NSI_SUBJECTS) },
@@ -27123,6 +27332,7 @@ function drawMathCh14(kind) {
           return [];
         }
         var customSection = null;
+        var customTrack = null;
         var customPicked = {}; /* key: subject.id + ":" + chIdx */
         function customPickKey(s, idx) { return s.id + ":" + idx; }
         function customPicks() {
@@ -27133,20 +27343,26 @@ function drawMathCh14(kind) {
           if (isJob || s.qbank || s.section === "bcs") return s.chapters[idx][0];
           return "অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + s.chapters[idx][0];
         }
-        function openCustomPicker(section) {
+        function openCustomPicker(section, trackId) {
           var cfg = CUSTOM_SECTIONS[section];
           if (!cfg) return;
-          if (customSection !== section) { customSection = section; customPicked = {}; }
-          el("custom-title").textContent = "নিজের মতো পরীক্ষা — " + cfg.label;
-          el("custom-sub").textContent = cfg.unit === "টপিক"
-            ? "যেকোনো টপিক টিক দিন — প্রতিটি টপিক থেকে সমান সংখ্যক প্রশ্ন নিয়ে ৩০ বা ৫০ মার্কের মক পরীক্ষা হবে।"
-            : cfg.unit === "পরীক্ষা"
-              ? "যেকোনো পরীক্ষা টিক দিন — প্রতিটি পরীক্ষা থেকে সমান সংখ্যক প্রশ্ন নিয়ে ৩০ বা ৫০ মার্কের মক পরীক্ষা হবে।"
-              : "যেকোনো অধ্যায় টিক দিন — প্রতিটি অধ্যায় থেকে সমান সংখ্যক প্রশ্ন নিয়ে ৩০ বা ৫০ মার্কের মক পরীক্ষা হবে।";
-          el("custom-back-label").textContent = cfg.back;
+          var tid = trackId || null;
+          if (section === "admission" && tid && !bankReady("admission")) { needBank("admission", function () { openCustomPicker(section, tid); }); return; }
+          if (customSection !== section || customTrack !== tid) { customSection = section; customTrack = tid; customPicked = {}; }
+          var tr = null;
+          if (tid) ADMISSION_TRACKS.forEach(function (t) { if (t.id === tid) tr = t; });
+          el("custom-title").textContent = tr ? "নিজের মতো পরীক্ষা — " + tr.name : "নিজের মতো পরীক্ষা — " + cfg.label;
+          el("custom-sub").textContent = tr
+            ? "এই ট্র্যাকের যেকোনো অধ্যায় টিক দিন — প্রতিটি অধ্যায় থেকে সমান সংখ্যক প্রশ্ন নিয়ে ৩০ বা ৫০ মার্কের মক পরীক্ষা হবে।"
+            : cfg.unit === "টপিক"
+              ? "যেকোনো টপিক টিক দিন — প্রতিটি টপিক থেকে সমান সংখ্যক প্রশ্ন নিয়ে ৩০ বা ৫০ মার্কের মক পরীক্ষা হবে।"
+              : cfg.unit === "পরীক্ষা"
+                ? "যেকোনো পরীক্ষা টিক দিন — প্রতিটি পরীক্ষা থেকে সমান সংখ্যক প্রশ্ন নিয়ে ৩০ বা ৫০ মার্কের মক পরীক্ষা হবে।"
+                : "যেকোনো অধ্যায় টিক দিন — প্রতিটি অধ্যায় থেকে সমান সংখ্যক প্রশ্ন নিয়ে ৩০ বা ৫০ মার্কের মক পরীক্ষা হবে।";
+          el("custom-back-label").textContent = tr ? tr.name + "তে ফিরুন" : cfg.back;
           var wrap = el("custom-subjects");
           wrap.innerHTML = "";
-          customGroupsFor(section).forEach(function (grp) {
+          customGroupsFor(section, tid).forEach(function (grp) {
             if (grp.heading) {
               var h = document.createElement("h3");
               h.className = "custom-group-head";
@@ -27158,6 +27374,29 @@ function drawMathCh14(kind) {
           customUpdateCount();
           showView("view-custom");
         }
+        /* ট্র্যাকে (s.track) শুধু ওই ট্র্যাকের প্রশ্ন আছে এমন অধ্যায়
+           দেখানো হয়, ছাঁকা সংখ্যাসহ; নইলে আগের মতো সব অধ্যায়। */
+        function customSubjectChapters(s) {
+          var out = [];
+          s.chapters.forEach(function (ch, idx) {
+            if (s.track) {
+              var n = trackChapterQs(s, idx).length;
+              if (n > 0) out.push({ idx: idx, count: n });
+            } else {
+              out.push({ idx: idx, count: ch[1] });
+            }
+          });
+          return out;
+        }
+        function customSubjectTotal(s) {
+          var t = 0;
+          customSubjectChapters(s).forEach(function (c) { t += c.count; });
+          return t;
+        }
+        function customPickCount(p) {
+          if (p.s.track) return trackChapterQs(p.s, p.idx).length;
+          return p.s.chapters[p.idx][1];
+        }
         function customSubjectBlock(s, cfg) {
           var box = document.createElement("div");
           box.className = "custom-subject";
@@ -27166,7 +27405,8 @@ function drawMathCh14(kind) {
           head.className = "custom-subj-head";
           head.type = "button";
           head.setAttribute("aria-expanded", "false");
-          var baseCount = toBn(s.chapters.length) + "টি " + cfg.unit + " • " + toBn(subjectTotal(s)) + "টি প্রশ্ন";
+          var chs = customSubjectChapters(s);
+          var baseCount = toBn(chs.length) + "টি " + cfg.unit + " • " + toBn(customSubjectTotal(s)) + "টি প্রশ্ন";
           head.innerHTML =
             '<span class="custom-subj-name">' + esc(s.name) + "</span>" +
             '<span class="custom-subj-count" data-base="' + esc(baseCount) + '">' + esc(baseCount) + "</span>" +
@@ -27175,7 +27415,8 @@ function drawMathCh14(kind) {
           list.className = "custom-chapters";
           list.hidden = true;
           var hasPick = false;
-          s.chapters.forEach(function (ch, idx) {
+          chs.forEach(function (c) {
+            var idx = c.idx;
             var key = customPickKey(s, idx);
             if (customPicked[key]) hasPick = true;
             var lab = document.createElement("label");
@@ -27193,7 +27434,7 @@ function drawMathCh14(kind) {
             nm.textContent = customChLabel(s, idx);
             var ct = document.createElement("span");
             ct.className = "cc-count";
-            ct.textContent = toBn(ch[1]) + "টি প্রশ্ন";
+            ct.textContent = toBn(c.count) + "টি প্রশ্ন";
             lab.appendChild(cb); lab.appendChild(nm); lab.appendChild(ct);
             list.appendChild(lab);
           });
@@ -27221,7 +27462,7 @@ function drawMathCh14(kind) {
           var picks = customPicks();
           var totalQ = 0;
           picks.forEach(function (p) {
-            totalQ += p.s.chapters[p.idx][1];
+            totalQ += customPickCount(p);
           });
           if (picks.length) {
             el("custom-count").textContent = "মোট " + toBn(picks.length) + "টি " + cfg.unit + " • " + toBn(totalQ) + "টি প্রশ্ন বাছাই হয়েছে — নিচে ৩০ বা ৫০ মার্কের মক পরীক্ষা বেছে নিন।";
@@ -27268,8 +27509,7 @@ function drawMathCh14(kind) {
         function startCustomExamReady(picks, cfg, target) {
           var pools = [];
           picks.forEach(function (p) {
-            var bank = bankData(p.s);
-            var arr = bank && bank[bankIdOf(p.s)] && bank[bankIdOf(p.s)][chKeyOf(p.s, p.idx)];
+            var arr = trackChapterQs(p.s, p.idx);
             if (arr && arr.length) {
               pools.push(arr);
             }
@@ -27291,7 +27531,7 @@ function drawMathCh14(kind) {
               label: "নিজের মতো পরীক্ষা — " + toBn(n) + "টি প্রশ্নের পরীক্ষা",
               mode: "পরীক্ষা • পূর্ণমান " + toBn(n),
               qs: qs,
-              cfg: { kind: "custom", section: section, target: target, size: n }
+              cfg: { kind: "custom", section: section, target: target, size: n, track: customTrack }
             });
             customSetBackLabel();
           }, "পূর্ণমান " + toBn(n) + " • " + toBn(n) + "টি প্রশ্ন • সময় " + toBn(mins) + " মিনিট");
@@ -27756,7 +27996,7 @@ function drawMathCh14(kind) {
           if (!QZ || !QZ.cfg) return;
           if (QZ.cfg.kind === "mistake") startMistakeQuiz();
           else if (QZ.cfg.kind === "subject") startSubjectExam(QZ.subject, !!QZ.cfg.shortFinal);
-          else if (QZ.cfg.kind === "custom") openCustomPicker(QZ.cfg.section);
+          else if (QZ.cfg.kind === "custom") openCustomPicker(QZ.cfg.section, QZ.cfg.track);
           else startQuiz(QZ.subject, QZ.cfg.chIdx, QZ.cfg.size);
         });
       })();
