@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-09-banners-v1" />
+    <meta name="app-build" content="2026-12-09-banners-v2" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -223,20 +223,24 @@
 
       /* ---------- হোমপেজ ব্যানার ক্যারোসেল (বিকাশের মতো) ----------
          একবারে একটা ব্যানার দেখায়; ৫ সেকেন্ড পর পর নিজে থেকে বদলায়;
-         সোয়াইপ/ড্র্যাগ করলেও বদলায়; নিচের ডটগুলো বর্তমান ব্যানার দেখায়।
-         ব্যানারগুলো HOMEPAGE_BANNERS তালিকা থেকে আসে — নতুন ব্যানার
-         বসাতে শুধু ওই তালিকায় একটা লাইন যোগ করলেই হবে। */
+         সোয়াইপ/ড্র্যাগ করলেও বদলায়। ব্যানার হলো তৈরি করা ছবি —
+         বাংলা লেখা ছবির ভেতরেই থাকে (বিকাশের প্রোমো ব্যানারের
+         মতো); স্লাইডে কোনো HTML লেখা বা বোতাম বসে না। ছবিতে চাপ
+         দিলে কিছুই হয় না। ছোট ডটগুলো ছবির নিচে ভেতরে বসে বর্তমান
+         ব্যানার দেখায়। ব্যানারগুলো HOMEPAGE_BANNERS তালিকা থেকে
+         আসে — নতুন ব্যানার বসাতে শুধু ওই তালিকায় একটা লাইন যোগ
+         করলেই হবে। */
       .home-banners { width: 100%; max-width: 560px; margin-top: 20px; }
-      .hb-viewport { overflow: hidden; border-radius: 16px; touch-action: pan-y; }
+      .hb-viewport { position: relative; overflow: hidden; border-radius: 16px; touch-action: pan-y; }
       .hb-track { display: flex; transition: transform .45s ease; will-change: transform; }
-      .hb-slide { flex: 0 0 100%; min-width: 0; min-height: 128px; border: 0; padding: 18px 20px 16px; text-align: left; color: #fff; font: inherit; cursor: pointer; display: block; }
-      .hb-slide h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 800; line-height: 1.4; }
-      .hb-slide p { margin: 0; font-size: .92rem; line-height: 1.55; opacity: .94; }
-      .hb-slide .hb-cta { display: inline-block; margin-top: 10px; font-weight: 800; font-size: .92rem; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); padding: 5px 12px; border-radius: 999px; }
-      .hb-slide:focus-visible { outline: 2px solid #8fe3c3; outline-offset: 2px; }
-      .hb-dots { display: flex; justify-content: center; gap: 7px; margin-top: 10px; }
-      .hb-dot { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.4); cursor: pointer; }
-      .hb-dot.on { background: #fff; width: 22px; border-radius: 999px; }
+      .hb-slide { position: relative; flex: 0 0 100%; min-width: 0; aspect-ratio: 2 / 1; overflow: hidden; background: #0a2540; color: #fff; }
+      .hb-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .hb-slide.hb-text-only { padding: 18px 20px 16px; }
+      .hb-slide.hb-text-only h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 800; line-height: 1.4; }
+      .hb-slide.hb-text-only p { margin: 0; font-size: .92rem; line-height: 1.55; opacity: .94; }
+      .hb-dots { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 3; display: flex; gap: 5px; margin: 0; padding: 5px 8px; background: rgba(0,0,0,.38); border-radius: 999px; }
+      .hb-dot { width: 6px; height: 6px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.55); cursor: pointer; }
+      .hb-dot.on { background: #fff; width: 16px; border-radius: 999px; }
       @media (prefers-reduced-motion: reduce) { .hb-track { transition: none; } }
 
       /* ---------- Created-by লাইন (হেডারের নিচে, ছোট ও শান্ত) ---------- */
@@ -724,7 +728,7 @@
       .adm-note { color: var(--ink-2); font-size: .9rem; margin: 4px 0 34px; }
       .adm-note strong { color: var(--ink); }
       /* ---------- Admin — ব্যানার এডিটর ----------
-         ব্যানারের প্রতিটা ঘর (শিরোনাম, উপশিরোনাম, বোতাম, রং, লিংক)
+         ব্যানারের প্রতিটা ঘর (ছবি, শিরোনাম, উপশিরোনাম, রং, লিংক)
          আলাদা ইনপুট; বদলালেই ভেতরে JSON গুছিয়ে নেওয়া হয় — সেভের
          সময় ওই JSON-ই শিটের লেখা ট্যাবে "ব্যানার" সারি হিসেবে যায়। */
       .adm-banner-note { color: var(--ink-2); font-size: .9rem; margin: 4px 0 6px; line-height: 1.6; }
@@ -1125,15 +1129,16 @@
           <button type="button" data-goto-note="note-daily">প্রতিদিনের কুইজ</button>
           <button type="button" id="hero-mistakes">ভুলের খাতা<span class="mk-badge" id="mk-badge" hidden>০</span></button>
         </div>
-        <!-- ব্যানার (হোমপেজ) — সার্চ বারের ওপরে ঘোরানো ব্যানার। ব্যানারের
-             লেখা শিটের লেখা ট্যাবের "ব্যানার" সারি থেকে আসে; শিট না খুললে
-             নিচের HOMEPAGE_BANNERS ফলব্যাক দেখায়। এডিট: #admin পাতার
-             ব্যানার অংশ থেকে। -->
+        <!-- ব্যানার (হোমপেজ) — সার্চ বারের ওপরে ঘোরানো ছবির ব্যানার।
+             ব্যানার শিটের লেখা ট্যাবের "ব্যানার" সারি থেকে আসে (ছবি;
+             বাংলা লেখা ছবির ভেতরেই থাকে); শিট না খুললে নিচের
+             HOMEPAGE_BANNERS ফলব্যাক দেখায়। ছবিতে চাপ দিলে কিছুই
+             হয় না। এডিট: #admin পাতার ব্যানার অংশ থেকে। -->
         <div class="home-banners" id="home-banners" role="region" aria-label="ঘোষণা ও ব্যানার">
           <div class="hb-viewport" id="hb-viewport">
             <div class="hb-track" id="hb-track"></div>
+            <div class="hb-dots" id="hb-dots" role="tablist" aria-label="ব্যানার বাছাই"></div>
           </div>
-          <div class="hb-dots" id="hb-dots" role="tablist" aria-label="ব্যানার বাছাই"></div>
         </div>
         <div class="home-search">
           <div class="hs-field">
@@ -2235,17 +2240,19 @@
         /* ---------- হোমপেজ ব্যানার (শিট থেকে, ফলব্যাকসহ) ----------
            ব্যানার শিটের লেখা ট্যাবের "ব্যানার" সারি থেকে আসে — প্রতি সারি
            একটা ব্যানার; লেখা ঘরে JSON থাকে:
-           {"title":"…","sub":"…","cta":"…","gradient":"green","link":"view-hsc"}
-           gradient হয় রঙের নাম (green/blue/purple/orange/sky) নয়তো
-           পুরো CSS গ্রেডিয়েন্ট; link হয় ভিউ আইডি (view-hsc),
-           "custom:<বিভাগ>" (নিজের মতো পরীক্ষা) বা "note:<নোট আইডি>।
+           {"image":"assets/banners/banner-hsc.webp"}
+           image থাকলে ছবির স্লাইড হয় (বাংলা লেখা ছবির ভেতরেই থাকে,
+           স্লাইডে কোনো HTML লেখা/বোতাম বসে না); image না থাকলে
+           পুরনো রঙিন লেখার কার্ড হয় (title/sub/gradient)। ছবিতে
+           চাপ দিলে কিছুই হয় না — স্লাইডে কোনো বোতাম/লিংক নেই।
            শিট না খুললে বা ব্যানার সারি না থাকলে নিচের
-           HOMEPAGE_BANNERS ফলব্যাক দেখায়। এডিট: #admin পাতার ব্যানার
-           অংশ থেকে (একই শিটে সেভ হয়)। */
+           HOMEPAGE_BANNERS ফলব্যাক দেখায়। এডিট: #admin পাতার
+           ব্যানার অংশ থেকে (একই শিটে সেভ হয়)। */
         var HOMEPAGE_BANNERS = [
-          { title: "নিজের মতো পরীক্ষা", sub: "৩০ ও ৫০ মার্কের মক পরীক্ষা — প্রতিটি অধ্যায় থেকে সমান প্রশ্ন", cta: "পরীক্ষা দিন ›", gradient: "green", link: "custom:hsc" },
-          { title: "এইচএসসি প্রস্তুতি", sub: "১৯,৬৯৯টি প্রশ্ন — সব বিষয়ের বোর্ড প্রশ্ন এক জায়গায়", cta: "HSC দেখুন ›", gradient: "blue", link: "view-hsc" },
-          { title: "প্রতিদিনের কুইজ", sub: "প্রতিদিন নতুন কুইজ দিয়ে নিজেকে যাচাই করুন", cta: "কুইজ খুলুন ›", gradient: "purple", link: "note:note-daily" }
+          { image: "assets/banners/banner-mock-exam.webp" },
+          { image: "assets/banners/banner-hsc.webp" },
+          { image: "assets/banners/banner-daily-quiz.webp" },
+          { image: "assets/banners/banner-admission.webp" }
         ];
         var HB_GRADIENTS = {
           green: "linear-gradient(120deg, #006a4e 0%, #2fbf94 100%)",
@@ -2281,12 +2288,14 @@
           var o;
           try { o = JSON.parse(t); } catch (e) { return null; }
           if (!o || typeof o !== "object") return null;
+          var image = String(o.image || "").trim();
           var title = String(o.title || "").trim();
-          if (!title) return null;
+          if (!image && !title) return null;
           return {
+            image: image,
             title: title,
             sub: String(o.sub || "").trim(),
-            cta: String(o.cta || "").trim() || "বিস্তারিত দেখুন ›",
+            cta: String(o.cta || "").trim(),
             gradient: hbResolveGradient(o.gradient),
             link: String(o.link || "").trim()
           };
@@ -2311,7 +2320,7 @@
         }
         var hbList = HOMEPAGE_BANNERS.slice();
         var hbRendered = false;
-        var hbIndex = 0, hbTimer = null, hbPaused = false, hbJustDragged = false;
+        var hbIndex = 0, hbTimer = null, hbPaused = false;
         var hbReduceMotion = false;
         try { hbReduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
         function hbApply() {
@@ -2338,20 +2347,6 @@
           if (hbReduceMotion || hbPaused || !hbList.length || hbList.length < 2) return;
           hbTimer = setInterval(hbNext, 5000);
         }
-        function hbOpen(link) {
-          if (!link) return;
-          if (link.indexOf("custom:") === 0) {
-            var sec = link.slice(7);
-            if (typeof CUSTOM_SECTIONS !== "undefined" && CUSTOM_SECTIONS && CUSTOM_SECTIONS[sec]) openCustomPicker(sec);
-            return;
-          }
-          if (link.indexOf("note:") === 0) {
-            var card = document.querySelector('[data-note="' + link.slice(5) + '"]');
-            if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
-            return;
-          }
-          if (typeof VIEWS !== "undefined" && VIEWS.indexOf(link) >= 0) showView(link);
-        }
         function hbSetBanners(list) {
           if (list && list.length) hbList = list.slice();
           if (hbRendered) { hbIndex = 0; hbRenderSlides(); hbRestartTimer(); }
@@ -2362,19 +2357,25 @@
           track.innerHTML = "";
           dots.innerHTML = "";
           hbList.forEach(function (b, i) {
+            /* স্লাইড শুধু তৈরি করা ছবি — বাংলা লেখা ছবির ভেতরেই
+               থাকে, স্লাইডে কোনো HTML লেখা/বোতাম বসে না; চাপ দিলে
+               কিছুই হয় না (কোনো বোতাম/লিংক/ট্যাপ হ্যান্ডলার নেই);
+               শুধু সোয়াইপ/ডট/অটো-বদলায়। */
             var slide = document.createElement("div");
-            slide.className = "hb-slide";
-            slide.setAttribute("role", "button");
-            slide.setAttribute("tabindex", "0");
-            slide.setAttribute("aria-label", b.title);
-            slide.style.background = b.gradient;
-            slide.innerHTML = "<h3>" + esc(b.title) + "</h3>" +
-              (b.sub ? "<p>" + esc(b.sub) + "</p>" : "") +
-              '<span class="hb-cta">' + esc(b.cta) + "</span>";
-            slide.addEventListener("click", function () { if (hbJustDragged) return; hbOpen(b.link); });
-            slide.addEventListener("keydown", function (e) {
-              if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hbOpen(b.link); }
-            });
+            slide.className = "hb-slide" + (b.image ? " hb-photo" : " hb-text-only");
+            slide.setAttribute("aria-label", b.title || "ব্যানার " + (i + 1));
+            if (b.image) {
+              var img = document.createElement("img");
+              img.src = b.image;
+              img.alt = b.title || "";
+              img.loading = i === 0 ? "eager" : "lazy";
+              img.decoding = "async";
+              slide.appendChild(img);
+            } else {
+              slide.style.background = b.gradient;
+              slide.innerHTML = (b.title ? "<h3>" + esc(b.title) + "</h3>" : "") +
+                (b.sub ? "<p>" + esc(b.sub) + "</p>" : "");
+            }
             track.appendChild(slide);
             var dot = document.createElement("button");
             dot.type = "button";
@@ -2402,12 +2403,12 @@
           });
           /* টেনে সরানো: পয়েন্টার টেনে ছাড়লে 40px-এর বেশি গেলে পরের/
              আগের ব্যানারে যায়; কম গেলে জায়গায় ফিরে আসে। টানার সময়
-             ট্রানজিশন বন্ধ থাকে, যাতে আঙুলের সাথে সাথে সরে। টানার
-             পরের ক্লিকটা বাতিল হয়, যাতে টেনে সরানো চাপ হিসেবে না
-             ধরা হয়। */
+             ট্রানজিশন বন্ধ থাকে, যাতে আঙুলের সাথে সাথে সরে। ডটে চাপ
+             দিলে টানা শুরু হয় না — ডটের নিজের ক্লিকই চলে। */
           var startX = null, dx = 0, dragging = false, pid = null;
           view.addEventListener("pointerdown", function (e) {
             if (e.pointerType === "mouse" && e.button !== 0) return;
+            if (e.target && e.target.closest && e.target.closest(".hb-dots")) return;
             startX = e.clientX; dx = 0; dragging = true; pid = e.pointerId;
             hbPaused = true; hbStopTimer();
             var track = el("hb-track");
@@ -2426,8 +2427,6 @@
             var track = el("hb-track");
             if (track) track.style.transition = "";
             if (Math.abs(dx) > 40) {
-              hbJustDragged = true;
-              setTimeout(function () { hbJustDragged = false; }, 50);
               hbGoTo(hbIndex + (dx < 0 ? 1 : -1));
             } else hbApply();
             hbPaused = false; hbRestartTimer();
@@ -2435,9 +2434,6 @@
           }
           view.addEventListener("pointerup", hbEndDrag);
           view.addEventListener("pointercancel", hbEndDrag);
-          view.addEventListener("click", function (e) {
-            if (hbJustDragged) { e.stopPropagation(); e.preventDefault(); }
-          }, true);
           document.addEventListener("visibilitychange", function () {
             if (document.hidden) hbStopTimer();
             else hbRestartTimer();
@@ -2726,7 +2722,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-09-banners-v1";
+          return v || "2026-12-09-banners-v2";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
@@ -3076,11 +3072,13 @@
           { where: "কীভাবে কাজ করবে", place: "ধাপ ৩ বিবরণ", text: "পরীক্ষা শেষ হলেই স্কোর আর প্রতিটি প্রশ্নের ব্যাখ্যাসহ সঠিক উত্তর দেখে নিন।" },
           { where: "ফুটার", place: "বিবরণ", text: "বাংলাদেশের ছাত্রছাত্রী ও চাকরিপ্রার্থীদের পরীক্ষার প্রস্তুতির জন্য তৈরি।" },
           { where: "ফুটার", place: "ট্যাগ", text: "SSC • HSC • Admission • BCS • Govt Jobs — MCQ Mock Tests, Previous Questions & PDFs" },
-          /* ব্যানার (ফলব্যাক) — লেখা ঘরে JSON: শিরোনাম, উপশিরোনাম,
-             বোতামের লেখা, রং (নাম বা CSS গ্রেডিয়েন্ট), লিংক। */
-          { where: "ব্যানার", place: "ব্যানার ১", text: '{"title":"নিজের মতো পরীক্ষা","sub":"৩০ ও ৫০ মার্কের মক পরীক্ষা — প্রতিটি অধ্যায় থেকে সমান প্রশ্ন","cta":"পরীক্ষা দিন ›","gradient":"green","link":"custom:hsc"}' },
-          { where: "ব্যানার", place: "ব্যানার ২", text: '{"title":"এইচএসসি প্রস্তুতি","sub":"১৯,৬৯৯টি প্রশ্ন — সব বিষয়ের বোর্ড প্রশ্ন এক জায়গায়","cta":"HSC দেখুন ›","gradient":"blue","link":"view-hsc"}' },
-          { where: "ব্যানার", place: "ব্যানার ৩", text: '{"title":"প্রতিদিনের কুইজ","sub":"প্রতিদিন নতুন কুইজ দিয়ে নিজেকে যাচাই করুন","cta":"কুইজ খুলুন ›","gradient":"purple","link":"note:note-daily"}' }
+          /* ব্যানার (ফলব্যাক) — লেখা ঘরে JSON: শুধু ছবি (বাংলা লেখা
+             ছবির ভেতরেই থাকে); title/sub থাকলে শুধু লেখার কার্ডে
+             ব্যবহার হয়। */
+          { where: "ব্যানার", place: "ব্যানার ১", text: '{"image":"assets/banners/banner-mock-exam.webp"}' },
+          { where: "ব্যানার", place: "ব্যানার ২", text: '{"image":"assets/banners/banner-hsc.webp"}' },
+          { where: "ব্যানার", place: "ব্যানার ৩", text: '{"image":"assets/banners/banner-daily-quiz.webp"}' },
+          { where: "ব্যানার", place: "ব্যানার ৪", text: '{"image":"assets/banners/banner-admission.webp"}' }
         ];
         var admRows = [];
         var admLoaded = false;
@@ -3228,11 +3226,13 @@
         }
         /* ---------- অ্যাডমিন — ব্যানার এডিটর ----------
            "ব্যানার" সারিগুলো সাধারণ লেখার মতো একটাই textarea নয় —
-           প্রতিটা ব্যানারের পাঁচটা ঘর (শিরোনাম, উপশিরোনাম, বোতামের
-           লেখা, রং, লিংক) আলাদা ইনপুটে ভরা হয়। ঘর বদলালেই
-           admBannerSync ভেতরে লুকানো textarea-তে JSON গুছিয়ে নেয়,
-           আর সেভের সময় ওই JSON-ই আগের মতো admSaveOne দিয়ে শিটের
-           লেখা ট্যাবে যায় (where="ব্যানার") — নতুন সেভের রাস্তা নেই। */
+           প্রতিটা ব্যানারের ঘর (ছবি, শিরোনাম, উপশিরোনাম, রং, লিংক)
+           আলাদা ইনপুটে ভরা হয়। ঘর বদলালেই admBannerSync ভেতরে
+           লুকানো textarea-তে JSON গুছিয়ে নেয়, আর সেভের সময় ওই
+           JSON-ই আগের মতো admSaveOne দিয়ে শিটের লেখা ট্যাবে যায়
+           (where="ব্যানার") — নতুন সেভের রাস্তা নেই। ছবি দিলে ছবির
+           ব্যানার হয় (বাংলা লেখা ছবির ভেতরেই থাকতে হয়); ছবি না
+           দিলে লেখার কার্ড হয়। */
         function admBannerField(box, labelText, kind, opts) {
           var w = document.createElement("div");
           w.className = "adm-banner-field";
@@ -3267,14 +3267,15 @@
           if (!o || typeof o !== "object") {
             /* JSON নয় (পুরনো হাতে লেখা সারি হতে পারে) — লেখাটা
                শিরোনামে দেখিয়ে দিন, যাতে কিছু হারিয়ে না যায়। */
+            f.image.value = "";
             f.title.value = row.ta.value || "";
-            f.sub.value = ""; f.cta.value = "";
+            f.sub.value = "";
             f.gradient.value = "green"; f.gradientCustom.value = "";
             f.link.value = "view-hsc"; f.linkCustom.value = "";
           } else {
+            f.image.value = o.image || "";
             f.title.value = o.title || "";
             f.sub.value = o.sub || "";
-            f.cta.value = o.cta || "";
             var g = String(o.gradient || "");
             if (HB_GRADIENTS[g]) { f.gradient.value = g; f.gradientCustom.value = ""; }
             else if (g) { f.gradient.value = "custom"; f.gradientCustom.value = g; }
@@ -3293,9 +3294,9 @@
           var gradient = f.gradient.value === "custom" ? f.gradientCustom.value.trim() : f.gradient.value;
           var link = f.link.value === "custom" ? f.linkCustom.value.trim() : f.link.value;
           row.ta.value = JSON.stringify({
+            image: f.image.value.trim(),
             title: f.title.value.trim(),
             sub: f.sub.value.trim(),
-            cta: f.cta.value.trim(),
             gradient: gradient,
             link: link
           });
@@ -3313,9 +3314,9 @@
           box.appendChild(ta);
           row.ta = ta;
           var f = {};
+          f.image = admBannerField(box, "ছবি (যেমন: assets/banners/banner-hsc.webp)", "text");
           f.title = admBannerField(box, "শিরোনাম", "text");
           f.sub = admBannerField(box, "উপশিরোনাম", "textarea");
-          f.cta = admBannerField(box, "বোতামের লেখা", "text");
           f.gradient = admBannerField(box, "রং", "select", HB_GRADIENT_OPTIONS);
           f.gradientCustom = admBannerField(box, "নিজের রং (CSS গ্রেডিয়েন্ট)", "text");
           f.link = admBannerField(box, "চাপ দিলে কোথায় যাবে", "select", HB_LINK_OPTIONS);
@@ -3347,13 +3348,17 @@
           acts.appendChild(msg);
           row.msgEl = msg;
           box.appendChild(acts);
-          ["title", "sub", "cta", "gradientCustom", "linkCustom"].forEach(function (k) {
+          ["image", "title", "sub", "gradientCustom", "linkCustom"].forEach(function (k) {
             f[k].addEventListener("input", function () { admBannerSync(row); });
           });
           f.gradient.addEventListener("change", function () { admBannerToggleCustom(row); admBannerSync(row); });
           f.link.addEventListener("change", function () { admBannerToggleCustom(row); admBannerSync(row); });
           save.addEventListener("click", function () { admSaveOne(row); });
           reset.addEventListener("click", function () {
+            /* কখনো সেভ হয়নি এমন নতুন সারি ফেরানোর কিছু নেই — সারিটাই
+               সরিয়ে দিন (আগে খালি করে রেখে দিত, তাই খসড়া আটকে
+               থাকত)। সেভ হওয়া সারি আগের মতো আগের লেখায় ফেরে। */
+            if (!row.orig) { admBannerRemoveLocal(row); return; }
             row.ta.value = row.orig;
             admBannerFill(row);
             admMarkDirty(row);
@@ -3378,7 +3383,7 @@
           sec.appendChild(c);
           var note = document.createElement("p");
           note.className = "adm-banner-note";
-          note.textContent = "হোমপেজের সার্চ বারের ওপরে যে ব্যানারগুলো ঘোরে, সেগুলো এখান থেকে বদলানো যায়। নতুন ব্যানার যোগ করলে সেটা সবার শেষে দেখাবে। সংরক্ষণ করলেই মূল সাইটে বদলে যাবে।";
+          note.textContent = "হোমপেজের সার্চ বারের ওপরে যে ব্যানারগুলো ঘোরে, সেগুলো এখান থেকে বদলানো যায়। ছবি দিলে ছবির ব্যানার হয় — বাংলা লেখা ছবির ভেতরেই থাকতে হয়; ছবি না দিলে শিরোনাম/উপশিরোনাম দিয়ে লেখার কার্ড হয়। নতুন ব্যানার যোগ করলে সেটা সবার শেষে দেখাবে। সংরক্ষণ করলেই মূল সাইটে বদলে যাবে।";
           sec.appendChild(note);
           rows.forEach(function (row) { sec.appendChild(admBannerRowEl(row)); });
           var acts = document.createElement("div");
@@ -3409,7 +3414,7 @@
           var row = {
             where: "ব্যানার",
             place: "ব্যানার " + toBn(maxN + 1),
-            text: JSON.stringify({ title: "", sub: "", cta: "", gradient: "green", link: "view-hsc" }),
+            text: JSON.stringify({ image: "", title: "", sub: "", gradient: "green", link: "view-hsc" }),
             orig: "", dirty: true, busy: false,
             ta: null, saveBtn: null, resetBtn: null, msgEl: null, bannerFields: null
           };
@@ -3417,8 +3422,21 @@
           admRender();
           try { if (row.bannerFields && row.bannerFields.title) row.bannerFields.title.focus(); } catch (e) {}
         }
+        /* কখনো সেভ হয়নি এমন ব্যানার সারি (orig খালি) সার্ভারে নেই —
+           সেটা শুধু এই পাতার মেমোরি থেকে সরিয়ে দিলেই হয়; সেভের
+           চেষ্টা লাগে না। (আগে মুছতে গেলে পাসওয়ার্ড ছাড়া সেভ
+           করতে চাইত বলে খসড়া আটকে থাকত; "ফিরিয়ে নিন"-ও খালি
+           সারি রেখে দিত। খসড়া শুধু পাতার মেমোরিতে থাকে — পাতা
+           রিফ্রেশ করলেও এমনিতেই চলে যায়, কোনো স্টোরেজে জমে না।) */
+        function admBannerRemoveLocal(row) {
+          var i = admRows.indexOf(row);
+          if (i >= 0) admRows.splice(i, 1);
+          admRender();
+          admUpdateSaveAll();
+        }
         function admBannerDelete(row) {
           if (row.busy) return;
+          if (!row.orig) { admBannerRemoveLocal(row); return; }
           if (!window.confirm || !window.confirm("এই ব্যানারটা মুছে ফেলতে চান?")) return;
           /* মুছতে আলাদা রাস্তা নেই — লেখা খালি করে সেভ করা হয়;
              খালি ব্যানার সারি ক্যারোসেলও এড়িয়ে যায়, অ্যাডমিনও
