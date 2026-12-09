@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-09-favicon-v1" />
+    <meta name="app-build" content="2026-12-09-banners-v1" />
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -220,6 +220,24 @@
         background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.65);
       }
       .hero-tags button:focus-visible { outline: 2px solid #8fe3c3; outline-offset: 2px; }
+
+      /* ---------- হোমপেজ ব্যানার ক্যারোসেল (বিকাশের মতো) ----------
+         একবারে একটা ব্যানার দেখায়; ৫ সেকেন্ড পর পর নিজে থেকে বদলায়;
+         সোয়াইপ/ড্র্যাগ করলেও বদলায়; নিচের ডটগুলো বর্তমান ব্যানার দেখায়।
+         ব্যানারগুলো HOMEPAGE_BANNERS তালিকা থেকে আসে — নতুন ব্যানার
+         বসাতে শুধু ওই তালিকায় একটা লাইন যোগ করলেই হবে। */
+      .home-banners { width: 100%; max-width: 560px; margin-top: 20px; }
+      .hb-viewport { overflow: hidden; border-radius: 16px; touch-action: pan-y; }
+      .hb-track { display: flex; transition: transform .45s ease; will-change: transform; }
+      .hb-slide { flex: 0 0 100%; min-width: 0; min-height: 128px; border: 0; padding: 18px 20px 16px; text-align: left; color: #fff; font: inherit; cursor: pointer; display: block; }
+      .hb-slide h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 800; line-height: 1.4; }
+      .hb-slide p { margin: 0; font-size: .92rem; line-height: 1.55; opacity: .94; }
+      .hb-slide .hb-cta { display: inline-block; margin-top: 10px; font-weight: 800; font-size: .92rem; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); padding: 5px 12px; border-radius: 999px; }
+      .hb-slide:focus-visible { outline: 2px solid #8fe3c3; outline-offset: 2px; }
+      .hb-dots { display: flex; justify-content: center; gap: 7px; margin-top: 10px; }
+      .hb-dot { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.4); cursor: pointer; }
+      .hb-dot.on { background: #fff; width: 22px; border-radius: 999px; }
+      @media (prefers-reduced-motion: reduce) { .hb-track { transition: none; } }
 
       /* ---------- Created-by লাইন (হেডারের নিচে, ছোট ও শান্ত) ---------- */
       .credit-line {
@@ -705,6 +723,23 @@
       .adm-row-msg.busy { color: var(--ink-2); }
       .adm-note { color: var(--ink-2); font-size: .9rem; margin: 4px 0 34px; }
       .adm-note strong { color: var(--ink); }
+      /* ---------- Admin — ব্যানার এডিটর ----------
+         ব্যানারের প্রতিটা ঘর (শিরোনাম, উপশিরোনাম, বোতাম, রং, লিংক)
+         আলাদা ইনপুট; বদলালেই ভেতরে JSON গুছিয়ে নেওয়া হয় — সেভের
+         সময় ওই JSON-ই শিটের লেখা ট্যাবে "ব্যানার" সারি হিসেবে যায়। */
+      .adm-banner-note { color: var(--ink-2); font-size: .9rem; margin: 4px 0 6px; line-height: 1.6; }
+      .adm-banner-field { margin: 0 0 10px; }
+      .adm-banner-field > span { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 5px; line-height: 1.5; }
+      .adm-banner-field input[type="text"], .adm-banner-field select, .adm-banner-field textarea {
+        width: 100%; font: inherit; font-size: .97rem; line-height: 1.6;
+        color: var(--ink); background: var(--surface-2);
+        border: 1px solid var(--line); border-radius: 10px;
+        padding: 9px 12px; display: block;
+      }
+      .adm-banner-field input[type="text"]:focus, .adm-banner-field select:focus, .adm-banner-field textarea:focus {
+        outline: 2px solid var(--green); outline-offset: 1px; background: var(--surface);
+      }
+      .adm-banner-field textarea { min-height: 2.7rem; resize: vertical; }
       /* ---------- Admin — পরীক্ষার রিপোর্ট ---------- */
       .rpt-block {
         background: var(--surface);
@@ -1089,6 +1124,16 @@
           <button type="button" data-goto="view-govt">সরকারি চাকরি</button>
           <button type="button" data-goto-note="note-daily">প্রতিদিনের কুইজ</button>
           <button type="button" id="hero-mistakes">ভুলের খাতা<span class="mk-badge" id="mk-badge" hidden>০</span></button>
+        </div>
+        <!-- ব্যানার (হোমপেজ) — সার্চ বারের ওপরে ঘোরানো ব্যানার। ব্যানারের
+             লেখা শিটের লেখা ট্যাবের "ব্যানার" সারি থেকে আসে; শিট না খুললে
+             নিচের HOMEPAGE_BANNERS ফলব্যাক দেখায়। এডিট: #admin পাতার
+             ব্যানার অংশ থেকে। -->
+        <div class="home-banners" id="home-banners" role="region" aria-label="ঘোষণা ও ব্যানার">
+          <div class="hb-viewport" id="hb-viewport">
+            <div class="hb-track" id="hb-track"></div>
+          </div>
+          <div class="hb-dots" id="hb-dots" role="tablist" aria-label="ব্যানার বাছাই"></div>
         </div>
         <div class="home-search">
           <div class="hs-field">
@@ -2187,6 +2232,220 @@
           return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
 
+        /* ---------- হোমপেজ ব্যানার (শিট থেকে, ফলব্যাকসহ) ----------
+           ব্যানার শিটের লেখা ট্যাবের "ব্যানার" সারি থেকে আসে — প্রতি সারি
+           একটা ব্যানার; লেখা ঘরে JSON থাকে:
+           {"title":"…","sub":"…","cta":"…","gradient":"green","link":"view-hsc"}
+           gradient হয় রঙের নাম (green/blue/purple/orange/sky) নয়তো
+           পুরো CSS গ্রেডিয়েন্ট; link হয় ভিউ আইডি (view-hsc),
+           "custom:<বিভাগ>" (নিজের মতো পরীক্ষা) বা "note:<নোট আইডি>।
+           শিট না খুললে বা ব্যানার সারি না থাকলে নিচের
+           HOMEPAGE_BANNERS ফলব্যাক দেখায়। এডিট: #admin পাতার ব্যানার
+           অংশ থেকে (একই শিটে সেভ হয়)। */
+        var HOMEPAGE_BANNERS = [
+          { title: "নিজের মতো পরীক্ষা", sub: "৩০ ও ৫০ মার্কের মক পরীক্ষা — প্রতিটি অধ্যায় থেকে সমান প্রশ্ন", cta: "পরীক্ষা দিন ›", gradient: "green", link: "custom:hsc" },
+          { title: "এইচএসসি প্রস্তুতি", sub: "১৯,৬৯৯টি প্রশ্ন — সব বিষয়ের বোর্ড প্রশ্ন এক জায়গায়", cta: "HSC দেখুন ›", gradient: "blue", link: "view-hsc" },
+          { title: "প্রতিদিনের কুইজ", sub: "প্রতিদিন নতুন কুইজ দিয়ে নিজেকে যাচাই করুন", cta: "কুইজ খুলুন ›", gradient: "purple", link: "note:note-daily" }
+        ];
+        var HB_GRADIENTS = {
+          green: "linear-gradient(120deg, #006a4e 0%, #2fbf94 100%)",
+          blue: "linear-gradient(120deg, #0a2540 0%, #1d4ed8 100%)",
+          purple: "linear-gradient(120deg, #7c3aed 0%, #db2777 100%)",
+          orange: "linear-gradient(120deg, #b45309 0%, #f59e0b 100%)",
+          sky: "linear-gradient(120deg, #0369a1 0%, #38bdf8 100%)"
+        };
+        var HB_GRADIENT_OPTIONS = [
+          ["green", "সবুজ"], ["blue", "নীল"], ["purple", "বেগুনি-গোলাপি"],
+          ["orange", "কমলা"], ["sky", "আকাশি"], ["custom", "নিজের রং…"]
+        ];
+        var HB_LINK_OPTIONS = [
+          ["view-hsc", "HSC বিভাগ"], ["view-ssc", "SSC বিভাগ"],
+          ["view-admission", "ভর্তি পরীক্ষা"], ["view-bcs", "BCS প্রিলিমিনারি"],
+          ["view-govt", "সরকারি চাকরি"],
+          ["custom:hsc", "নিজের মতো পরীক্ষা — HSC"],
+          ["custom:ssc", "নিজের মতো পরীক্ষা — SSC"],
+          ["custom:admission", "নিজের মতো পরীক্ষা — ভর্তি পরীক্ষা"],
+          ["custom:bcs", "নিজের মতো পরীক্ষা — BCS"],
+          ["custom:govt", "নিজের মতো পরীক্ষা — সরকারি চাকরি"],
+          ["note:note-daily", "প্রতিদিনের কুইজ"],
+          ["custom", "অন্য লিংক…"]
+        ];
+        function hbResolveGradient(g) {
+          if (!g) return HB_GRADIENTS.green;
+          g = String(g).trim().replace(/["']/g, "");
+          if (g.indexOf("linear-gradient") === 0 || g.indexOf("radial-gradient") === 0) return g;
+          return HB_GRADIENTS[g] || HB_GRADIENTS.green;
+        }
+        function hbParseBannerText(t) {
+          if (!t || !(t = String(t).trim())) return null;
+          var o;
+          try { o = JSON.parse(t); } catch (e) { return null; }
+          if (!o || typeof o !== "object") return null;
+          var title = String(o.title || "").trim();
+          if (!title) return null;
+          return {
+            title: title,
+            sub: String(o.sub || "").trim(),
+            cta: String(o.cta || "").trim() || "বিস্তারিত দেখুন ›",
+            gradient: hbResolveGradient(o.gradient),
+            link: String(o.link || "").trim()
+          };
+        }
+        function hbBannersFromLekhya(rows) {
+          var out = [];
+          (rows || []).forEach(function (row) {
+            if ((row["কোথায়"] || "").trim() !== "ব্যানার") return;
+            var b = hbParseBannerText(row["লেখা"]);
+            if (b) out.push(b);
+          });
+          return out;
+        }
+        function hbBannersFromAdmRows() {
+          var out = [];
+          admRows.forEach(function (r) {
+            if (r.where !== "ব্যানার") return;
+            var b = hbParseBannerText(r.ta ? r.ta.value : r.text);
+            if (b) out.push(b);
+          });
+          return out;
+        }
+        var hbList = HOMEPAGE_BANNERS.slice();
+        var hbRendered = false;
+        var hbIndex = 0, hbTimer = null, hbPaused = false, hbJustDragged = false;
+        var hbReduceMotion = false;
+        try { hbReduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+        function hbApply() {
+          var track = el("hb-track"), dots = el("hb-dots");
+          if (!track || !dots) return;
+          track.style.transform = "translateX(" + (-hbIndex * 100) + "%)";
+          var ds = dots.children || [];
+          for (var i = 0; i < ds.length; i++) {
+            var on = i === hbIndex;
+            if (ds[i].classList) ds[i].classList.toggle("on", on);
+            ds[i].setAttribute("aria-current", on ? "true" : "false");
+          }
+        }
+        function hbGoTo(i) {
+          if (!hbList.length) return;
+          hbIndex = ((i % hbList.length) + hbList.length) % hbList.length;
+          hbApply();
+          hbRestartTimer();
+        }
+        function hbNext() { hbGoTo(hbIndex + 1); }
+        function hbStopTimer() { if (hbTimer) { clearInterval(hbTimer); hbTimer = null; } }
+        function hbRestartTimer() {
+          hbStopTimer();
+          if (hbReduceMotion || hbPaused || !hbList.length || hbList.length < 2) return;
+          hbTimer = setInterval(hbNext, 5000);
+        }
+        function hbOpen(link) {
+          if (!link) return;
+          if (link.indexOf("custom:") === 0) {
+            var sec = link.slice(7);
+            if (typeof CUSTOM_SECTIONS !== "undefined" && CUSTOM_SECTIONS && CUSTOM_SECTIONS[sec]) openCustomPicker(sec);
+            return;
+          }
+          if (link.indexOf("note:") === 0) {
+            var card = document.querySelector('[data-note="' + link.slice(5) + '"]');
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          if (typeof VIEWS !== "undefined" && VIEWS.indexOf(link) >= 0) showView(link);
+        }
+        function hbSetBanners(list) {
+          if (list && list.length) hbList = list.slice();
+          if (hbRendered) { hbIndex = 0; hbRenderSlides(); hbRestartTimer(); }
+        }
+        function hbRenderSlides() {
+          var track = el("hb-track"), dots = el("hb-dots");
+          if (!track || !dots) return;
+          track.innerHTML = "";
+          dots.innerHTML = "";
+          hbList.forEach(function (b, i) {
+            var slide = document.createElement("div");
+            slide.className = "hb-slide";
+            slide.setAttribute("role", "button");
+            slide.setAttribute("tabindex", "0");
+            slide.setAttribute("aria-label", b.title);
+            slide.style.background = b.gradient;
+            slide.innerHTML = "<h3>" + esc(b.title) + "</h3>" +
+              (b.sub ? "<p>" + esc(b.sub) + "</p>" : "") +
+              '<span class="hb-cta">' + esc(b.cta) + "</span>";
+            slide.addEventListener("click", function () { if (hbJustDragged) return; hbOpen(b.link); });
+            slide.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hbOpen(b.link); }
+            });
+            track.appendChild(slide);
+            var dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "hb-dot";
+            dot.setAttribute("role", "tab");
+            dot.setAttribute("aria-label", "ব্যানার " + (i + 1));
+            dot.addEventListener("click", function () { hbGoTo(i); });
+            dots.appendChild(dot);
+          });
+          hbApply();
+        }
+        function hbRender() {
+          var box = el("home-banners"), view = el("hb-viewport");
+          if (!box || !view) return;
+          if (!hbList.length) { box.hidden = true; return; }
+          hbRendered = true;
+          hbRenderSlides();
+          view.addEventListener("mouseenter", function () { hbPaused = true; hbStopTimer(); });
+          view.addEventListener("mouseleave", function () { hbPaused = false; hbRestartTimer(); });
+          view.addEventListener("focusin", function () { hbPaused = true; hbStopTimer(); });
+          view.addEventListener("focusout", function () { hbPaused = false; hbRestartTimer(); });
+          view.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowLeft") { e.preventDefault(); hbGoTo(hbIndex - 1); }
+            else if (e.key === "ArrowRight") { e.preventDefault(); hbGoTo(hbIndex + 1); }
+          });
+          /* টেনে সরানো: পয়েন্টার টেনে ছাড়লে 40px-এর বেশি গেলে পরের/
+             আগের ব্যানারে যায়; কম গেলে জায়গায় ফিরে আসে। টানার সময়
+             ট্রানজিশন বন্ধ থাকে, যাতে আঙুলের সাথে সাথে সরে। টানার
+             পরের ক্লিকটা বাতিল হয়, যাতে টেনে সরানো চাপ হিসেবে না
+             ধরা হয়। */
+          var startX = null, dx = 0, dragging = false, pid = null;
+          view.addEventListener("pointerdown", function (e) {
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            startX = e.clientX; dx = 0; dragging = true; pid = e.pointerId;
+            hbPaused = true; hbStopTimer();
+            var track = el("hb-track");
+            if (track) track.style.transition = "none";
+            try { view.setPointerCapture(e.pointerId); } catch (err) {}
+          });
+          view.addEventListener("pointermove", function (e) {
+            if (!dragging || startX == null || (pid != null && e.pointerId !== pid)) return;
+            dx = e.clientX - startX;
+            var track = el("hb-track");
+            if (track) track.style.transform = "translateX(calc(" + (-hbIndex * 100) + "% + " + dx + "px))";
+          });
+          function hbEndDrag() {
+            if (!dragging) return;
+            dragging = false; pid = null;
+            var track = el("hb-track");
+            if (track) track.style.transition = "";
+            if (Math.abs(dx) > 40) {
+              hbJustDragged = true;
+              setTimeout(function () { hbJustDragged = false; }, 50);
+              hbGoTo(hbIndex + (dx < 0 ? 1 : -1));
+            } else hbApply();
+            hbPaused = false; hbRestartTimer();
+            startX = null; dx = 0;
+          }
+          view.addEventListener("pointerup", hbEndDrag);
+          view.addEventListener("pointercancel", hbEndDrag);
+          view.addEventListener("click", function (e) {
+            if (hbJustDragged) { e.stopPropagation(); e.preventDefault(); }
+          }, true);
+          document.addEventListener("visibilitychange", function () {
+            if (document.hidden) hbStopTimer();
+            else hbRestartTimer();
+          });
+          hbRestartTimer();
+        }
+        hbRender();
+
         /* ---------- View switching ---------- */
         var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-admission", "view-govt", "view-nsi", "view-petro", "view-nibondhon", "view-bcs", "view-subject", "view-chapter", "view-custom", "view-quiz", "view-live", "view-mistakes", "view-admin"];
         /* ---------- ধাপে ধাপে ব্যাক (মোবাইল ব্যাক বোতাম) ----------
@@ -2467,7 +2726,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-09-favicon-v1";
+          return v || "2026-12-09-banners-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
@@ -2766,6 +3025,10 @@
             var v = (row["লেখা"] || "").trim();
             if (fn && v) fn(v);
           });
+          /* "ব্যানার" সারি থাকলে হোমপেজের ব্যানার সেগুলো দিয়ে বদলে
+             যায়; সারি না থাকলে ফলব্যাক ব্যানারই থাকে। */
+          var bl = hbBannersFromLekhya(rows);
+          if (bl.length) hbSetBanners(bl);
         }
         /* ---------- লেখা এডিট পাতা (#admin) ----------
            শুধু সরাসরি লিংকে খোলে (যেমন সাইটের ঠিকানার শেষে #admin) —
@@ -2812,7 +3075,12 @@
           { where: "কীভাবে কাজ করবে", place: "ধাপ ৩ শিরোনাম", text: "সাথে সাথে ফলাফল ও ব্যাখ্যা দেখুন" },
           { where: "কীভাবে কাজ করবে", place: "ধাপ ৩ বিবরণ", text: "পরীক্ষা শেষ হলেই স্কোর আর প্রতিটি প্রশ্নের ব্যাখ্যাসহ সঠিক উত্তর দেখে নিন।" },
           { where: "ফুটার", place: "বিবরণ", text: "বাংলাদেশের ছাত্রছাত্রী ও চাকরিপ্রার্থীদের পরীক্ষার প্রস্তুতির জন্য তৈরি।" },
-          { where: "ফুটার", place: "ট্যাগ", text: "SSC • HSC • Admission • BCS • Govt Jobs — MCQ Mock Tests, Previous Questions & PDFs" }
+          { where: "ফুটার", place: "ট্যাগ", text: "SSC • HSC • Admission • BCS • Govt Jobs — MCQ Mock Tests, Previous Questions & PDFs" },
+          /* ব্যানার (ফলব্যাক) — লেখা ঘরে JSON: শিরোনাম, উপশিরোনাম,
+             বোতামের লেখা, রং (নাম বা CSS গ্রেডিয়েন্ট), লিংক। */
+          { where: "ব্যানার", place: "ব্যানার ১", text: '{"title":"নিজের মতো পরীক্ষা","sub":"৩০ ও ৫০ মার্কের মক পরীক্ষা — প্রতিটি অধ্যায় থেকে সমান প্রশ্ন","cta":"পরীক্ষা দিন ›","gradient":"green","link":"custom:hsc"}' },
+          { where: "ব্যানার", place: "ব্যানার ২", text: '{"title":"এইচএসসি প্রস্তুতি","sub":"১৯,৬৯৯টি প্রশ্ন — সব বিষয়ের বোর্ড প্রশ্ন এক জায়গায়","cta":"HSC দেখুন ›","gradient":"blue","link":"view-hsc"}' },
+          { where: "ব্যানার", place: "ব্যানার ৩", text: '{"title":"প্রতিদিনের কুইজ","sub":"প্রতিদিন নতুন কুইজ দিয়ে নিজেকে যাচাই করুন","cta":"কুইজ খুলুন ›","gradient":"purple","link":"note:note-daily"}' }
         ];
         var admRows = [];
         var admLoaded = false;
@@ -2894,6 +3162,9 @@
           var groups = [];
           var byGroup = {};
           admRows.forEach(function (row) {
+            /* "ব্যানার" সারি এখানে নয় — নিচে admRenderBannerSection-এ
+               আলাদা ফর্ম (শিরোনাম/উপশিরোনাম/বোতাম/রং/লিংক) দিয়ে বসে। */
+            if (row.where === "ব্যানার") return;
             if (!byGroup[row.where]) { byGroup[row.where] = []; groups.push(row.where); }
             byGroup[row.where].push(row);
           });
@@ -2951,8 +3222,223 @@
             });
             host.appendChild(sec);
           });
+          admRenderBannerSection(host);
           admRows.forEach(function (r) { if (r.ta) admGrow(r.ta); });
           admUpdateSaveAll();
+        }
+        /* ---------- অ্যাডমিন — ব্যানার এডিটর ----------
+           "ব্যানার" সারিগুলো সাধারণ লেখার মতো একটাই textarea নয় —
+           প্রতিটা ব্যানারের পাঁচটা ঘর (শিরোনাম, উপশিরোনাম, বোতামের
+           লেখা, রং, লিংক) আলাদা ইনপুটে ভরা হয়। ঘর বদলালেই
+           admBannerSync ভেতরে লুকানো textarea-তে JSON গুছিয়ে নেয়,
+           আর সেভের সময় ওই JSON-ই আগের মতো admSaveOne দিয়ে শিটের
+           লেখা ট্যাবে যায় (where="ব্যানার") — নতুন সেভের রাস্তা নেই। */
+        function admBannerField(box, labelText, kind, opts) {
+          var w = document.createElement("div");
+          w.className = "adm-banner-field";
+          var lab = document.createElement("span");
+          lab.textContent = labelText;
+          w.appendChild(lab);
+          var input;
+          if (kind === "textarea") { input = document.createElement("textarea"); input.rows = 2; }
+          else if (kind === "select") {
+            input = document.createElement("select");
+            (opts || []).forEach(function (o) {
+              var op = document.createElement("option");
+              op.value = o[0]; op.textContent = o[1];
+              input.appendChild(op);
+            });
+          } else { input = document.createElement("input"); input.type = "text"; }
+          w.appendChild(input);
+          box.appendChild(w);
+          return input;
+        }
+        function admBannerToggleCustom(row) {
+          var f = row.bannerFields;
+          if (!f) return;
+          f.gradientCustom.parentNode.style.display = f.gradient.value === "custom" ? "" : "none";
+          f.linkCustom.parentNode.style.display = f.link.value === "custom" ? "" : "none";
+        }
+        function admBannerFill(row) {
+          var f = row.bannerFields;
+          if (!f) return;
+          var o = null;
+          try { o = JSON.parse(row.ta.value); } catch (e) { o = null; }
+          if (!o || typeof o !== "object") {
+            /* JSON নয় (পুরনো হাতে লেখা সারি হতে পারে) — লেখাটা
+               শিরোনামে দেখিয়ে দিন, যাতে কিছু হারিয়ে না যায়। */
+            f.title.value = row.ta.value || "";
+            f.sub.value = ""; f.cta.value = "";
+            f.gradient.value = "green"; f.gradientCustom.value = "";
+            f.link.value = "view-hsc"; f.linkCustom.value = "";
+          } else {
+            f.title.value = o.title || "";
+            f.sub.value = o.sub || "";
+            f.cta.value = o.cta || "";
+            var g = String(o.gradient || "");
+            if (HB_GRADIENTS[g]) { f.gradient.value = g; f.gradientCustom.value = ""; }
+            else if (g) { f.gradient.value = "custom"; f.gradientCustom.value = g; }
+            else { f.gradient.value = "green"; f.gradientCustom.value = ""; }
+            var l = String(o.link || "");
+            var known = HB_LINK_OPTIONS.some(function (op) { return op[0] === l && op[0] !== "custom"; });
+            if (known) { f.link.value = l; f.linkCustom.value = ""; }
+            else if (l) { f.link.value = "custom"; f.linkCustom.value = l; }
+            else { f.link.value = "view-hsc"; f.linkCustom.value = ""; }
+          }
+          admBannerToggleCustom(row);
+        }
+        function admBannerSync(row) {
+          var f = row.bannerFields;
+          if (!f || !row.ta) return;
+          var gradient = f.gradient.value === "custom" ? f.gradientCustom.value.trim() : f.gradient.value;
+          var link = f.link.value === "custom" ? f.linkCustom.value.trim() : f.link.value;
+          row.ta.value = JSON.stringify({
+            title: f.title.value.trim(),
+            sub: f.sub.value.trim(),
+            cta: f.cta.value.trim(),
+            gradient: gradient,
+            link: link
+          });
+          admMarkDirty(row);
+        }
+        function admBannerRowEl(row) {
+          var box = document.createElement("div");
+          box.className = "adm-row adm-banner-row";
+          /* লুকানো textarea-তেই ব্যানারের JSON থাকে — আগের সেভের
+             রাস্তা (admSaveOne/admPostRow) এই মানটাই পড়ে। */
+          var ta = document.createElement("textarea");
+          ta.value = row.text;
+          ta.hidden = true;
+          ta.setAttribute("aria-hidden", "true");
+          box.appendChild(ta);
+          row.ta = ta;
+          var f = {};
+          f.title = admBannerField(box, "শিরোনাম", "text");
+          f.sub = admBannerField(box, "উপশিরোনাম", "textarea");
+          f.cta = admBannerField(box, "বোতামের লেখা", "text");
+          f.gradient = admBannerField(box, "রং", "select", HB_GRADIENT_OPTIONS);
+          f.gradientCustom = admBannerField(box, "নিজের রং (CSS গ্রেডিয়েন্ট)", "text");
+          f.link = admBannerField(box, "চাপ দিলে কোথায় যাবে", "select", HB_LINK_OPTIONS);
+          f.linkCustom = admBannerField(box, "অন্য লিংক", "text");
+          row.bannerFields = f;
+          var acts = document.createElement("div");
+          acts.className = "adm-row-actions";
+          var save = document.createElement("button");
+          save.type = "button";
+          save.className = "btn btn-solid btn-sm";
+          save.textContent = "সংরক্ষণ করুন";
+          save.disabled = true;
+          acts.appendChild(save);
+          row.saveBtn = save;
+          var reset = document.createElement("button");
+          reset.type = "button";
+          reset.className = "btn btn-ghost btn-sm";
+          reset.textContent = "ফিরিয়ে নিন";
+          reset.disabled = true;
+          acts.appendChild(reset);
+          row.resetBtn = reset;
+          var del = document.createElement("button");
+          del.type = "button";
+          del.className = "btn btn-ghost btn-sm";
+          del.textContent = "মুছে ফেলুন";
+          acts.appendChild(del);
+          var msg = document.createElement("span");
+          msg.className = "adm-row-msg";
+          acts.appendChild(msg);
+          row.msgEl = msg;
+          box.appendChild(acts);
+          ["title", "sub", "cta", "gradientCustom", "linkCustom"].forEach(function (k) {
+            f[k].addEventListener("input", function () { admBannerSync(row); });
+          });
+          f.gradient.addEventListener("change", function () { admBannerToggleCustom(row); admBannerSync(row); });
+          f.link.addEventListener("change", function () { admBannerToggleCustom(row); admBannerSync(row); });
+          save.addEventListener("click", function () { admSaveOne(row); });
+          reset.addEventListener("click", function () {
+            row.ta.value = row.orig;
+            admBannerFill(row);
+            admMarkDirty(row);
+          });
+          del.addEventListener("click", function () { admBannerDelete(row); });
+          admBannerFill(row);
+          admMarkDirty(row);
+          return box;
+        }
+        function admRenderBannerSection(host) {
+          /* ব্যানার অংশ সবসময় থাকে — একটাও ব্যানার না থাকলেও, যাতে
+             "নতুন ব্যানার যোগ করুন" চাপা যায়। */
+          var rows = admRows.filter(function (r) { return r.where === "ব্যানার"; });
+          var sec = document.createElement("section");
+          sec.className = "adm-group";
+          var h = document.createElement("h3");
+          h.textContent = "ব্যানার";
+          sec.appendChild(h);
+          var c = document.createElement("p");
+          c.className = "adm-count";
+          c.textContent = toBn(rows.length) + "টি ব্যানার";
+          sec.appendChild(c);
+          var note = document.createElement("p");
+          note.className = "adm-banner-note";
+          note.textContent = "হোমপেজের সার্চ বারের ওপরে যে ব্যানারগুলো ঘোরে, সেগুলো এখান থেকে বদলানো যায়। নতুন ব্যানার যোগ করলে সেটা সবার শেষে দেখাবে। সংরক্ষণ করলেই মূল সাইটে বদলে যাবে।";
+          sec.appendChild(note);
+          rows.forEach(function (row) { sec.appendChild(admBannerRowEl(row)); });
+          var acts = document.createElement("div");
+          acts.className = "adm-row-actions";
+          var add = document.createElement("button");
+          add.type = "button";
+          add.className = "btn btn-solid btn-sm";
+          add.textContent = "নতুন ব্যানার যোগ করুন";
+          add.addEventListener("click", function () { admBannerAdd(); });
+          acts.appendChild(add);
+          sec.appendChild(acts);
+          host.appendChild(sec);
+        }
+        function admBannerAdd() {
+          var maxN = 0;
+          admRows.forEach(function (r) {
+            if (r.where !== "ব্যানার") return;
+            /* জায়গার নম্বর বাংলা অঙ্কে লেখা ("ব্যানার ১") — \d শুধু
+               ইংরেজি অঙ্ক মেলায়, তাই বাংলা অঙ্ক নিজে সংখ্যায় বদলে
+               নেওয়া হয়। */
+            var m = /^ব্যানার ([০-৯]+)$/.exec(r.place || "");
+            if (m) {
+              var n = 0;
+              for (var i = 0; i < m[1].length; i++) n = n * 10 + "০১২৩৪৫৬৭৮৯".indexOf(m[1][i]);
+              maxN = Math.max(maxN, n);
+            }
+          });
+          var row = {
+            where: "ব্যানার",
+            place: "ব্যানার " + toBn(maxN + 1),
+            text: JSON.stringify({ title: "", sub: "", cta: "", gradient: "green", link: "view-hsc" }),
+            orig: "", dirty: true, busy: false,
+            ta: null, saveBtn: null, resetBtn: null, msgEl: null, bannerFields: null
+          };
+          admRows.push(row);
+          admRender();
+          try { if (row.bannerFields && row.bannerFields.title) row.bannerFields.title.focus(); } catch (e) {}
+        }
+        function admBannerDelete(row) {
+          if (row.busy) return;
+          if (!window.confirm || !window.confirm("এই ব্যানারটা মুছে ফেলতে চান?")) return;
+          /* মুছতে আলাদা রাস্তা নেই — লেখা খালি করে সেভ করা হয়;
+             খালি ব্যানার সারি ক্যারোসেলও এড়িয়ে যায়, অ্যাডমিনও
+             পরের লোডে আর দেখায় না। */
+          row.ta.value = "";
+          admSaveOne(row, function (ok) {
+            if (!ok) {
+              row.ta.value = row.orig;
+              admBannerFill(row);
+              admMarkDirty(row);
+              return;
+            }
+            var i = admRows.indexOf(row);
+            if (i >= 0) admRows.splice(i, 1);
+            admRender();
+          });
+        }
+        function hbRefreshFromAdmin() {
+          var bl = hbBannersFromAdmRows();
+          hbSetBanners(bl.length ? bl : HOMEPAGE_BANNERS);
         }
         function admApplyRows(rows, sourceLabel) {
           admRows = (rows || []).map(function (r) {
@@ -2963,7 +3449,12 @@
               orig: "", dirty: false, busy: false,
               ta: null, saveBtn: null, resetBtn: null, msgEl: null
             };
-          }).filter(function (r) { return r.where || r.place; });
+          }).filter(function (r) {
+            if (!r.where && !r.place) return false;
+            /* মুছে ফেলা ব্যানার (খালি লেখা) পরের লোডে আর দেখায় না। */
+            if (r.where === "ব্যানার" && !(r.text || "").trim()) return false;
+            return true;
+          });
           admRows.forEach(function (r) { r.orig = r.text; });
           admLoaded = true;
           admRender();
@@ -3064,6 +3555,9 @@
                হোমপেজে ফিরলেই নতুন লেখা দেখা যায় (রিফ্রেশ ছাড়াই)। */
             var fn = LEKHYA_TARGETS[row.where + "|" + row.place];
             if (fn && row.text) { try { fn(row.text); } catch (e) {} }
+            /* ব্যানার সেভ হলে এই পাতায় থাকা অবস্থায় হোমপেজের
+               ব্যানারটাও বদলে যায় — রিফ্রেশ ছাড়াই। */
+            if (row.where === "ব্যানার") { try { hbRefreshFromAdmin(); } catch (e) {} }
             admUpdateSaveAll();
             if (done) done(true);
           }, function (err) {
