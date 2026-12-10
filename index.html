@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-10-admission-smartpora-ruc-2025-v1" />
-    <!-- pages rebuild trigger: 2026-12-10-admission-smartpora-ruc-2025-v1 -->
+    <meta name="app-build" content="2026-12-10-admission-jump-fix-v1" />
+    <!-- pages rebuild trigger: 2026-12-10-admission-jump-fix-v1 -->
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -226,6 +226,28 @@
       #adm-jump { gap: 8px; }
       #adm-jump button { flex: 1 1 auto; padding: 7px 8px; font-size: .85rem; text-align: center; }
       #adm-jump .adm-jump-n { display: block; font-size: .78rem; font-weight: 600; opacity: .85; }
+      /* HSC ও Admission পাতার দ্রুত-যাওয়ার বোতাম — এগুলো হালকা
+         পাতার ওপরে বসে, তাই হিরোর সাদা লেখা এখানে প্রায় অদৃশ্য
+         হয়ে যায়। গাঢ় সবুজ লেখা + হালকা সবুজ আভা + দৃশ্যমান
+         বর্ডার। হিরোর পিলগুলো (.hero-tags button) বদলায় না। */
+      #hsc-jump button, #adm-jump button {
+        color: var(--green-deep);
+        background: var(--green-soft);
+        border-color: var(--green);
+      }
+      #hsc-jump button:hover, #adm-jump button:hover {
+        background: var(--surface-2);
+        border-color: var(--green-deep);
+      }
+      #hsc-jump button:focus-visible, #adm-jump button:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+      }
+      @media (prefers-color-scheme: dark) {
+        /* ডার্ক মোডে গাঢ় সবুজ লেখা গাঢ় আভার ওপরে ফিকে হয়ে
+           যায় — তাই হালকা পুদিনা সবুজ লেখা। */
+        #hsc-jump button, #adm-jump button { color: #8fe3c3; }
+      }
       .adm-section { scroll-margin-top: 16px; }
 
       /* ---------- হোমপেজ ব্যানার ক্যারোসেল (বিকাশের মতো) ----------
@@ -2857,7 +2879,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-10-admission-smartpora-ruc-2025-v1";
+          return v || "2026-12-10-admission-jump-fix-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
