@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-10-admission-track-pages-v1" />
-    <!-- pages rebuild trigger: 2026-12-10-admission-track-pages-v1 -->
+    <meta name="app-build" content="2026-12-10-admission-track-subject-fix-v1" />
+    <!-- pages rebuild trigger: 2026-12-10-admission-track-subject-fix-v1 -->
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -2890,7 +2890,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-10-admission-track-pages-v1";
+          return v || "2026-12-10-admission-track-subject-fix-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
@@ -4613,6 +4613,11 @@
              সেটের সঙ্গে মেলে। */
           var chQs = s.track ? trackChapterQs(s, idx) : (bank[bid] && bank[bid][chKey]);
           var hasQuiz = s.track ? !!(chQs && chQs.length) : chQs;
+          /* ট্র্যাক-ছাঁকা বিষয়ে (s.track) যেসব অধ্যায়ে ওই ট্র্যাকের
+             একটাও প্রশ্ন নেই, সেগুলো তালিকায় লক সারি হয়ে দেখাবে না —
+             একদমই দেখাবে না। ট্র্যাক ছাড়া (HSC/SSC/BCS) আগের মতোই
+             লক সারি দেখায়, যাতে "শীঘ্রই আসছে" বোঝা যায়। */
+          if (s.track && !hasQuiz) return;
           /* "নতুন" ব্যাজ: এই বিষয়ের লাইভ অধ্যায়গুলোর মধ্যে সর্বোচ্চ
              অধ্যায়-নম্বর যেটির, শুধু সেই একটিতেই ব্যাজ বসে — যাতে
              শিক্ষার্থী এক নজরে বুঝতে পারে কোন অধ্যায়টা সবচেয়ে নতুন। */
@@ -4723,7 +4728,19 @@
           if (s.qbank) {
             el("subj-sub").textContent = "মোট " + toBn(subjectTotal(s)) + "টি প্রশ্ন। প্রশ্নগুলো দেখা ও টেস্ট দেওয়া যাবে।";
           } else {
-            el("subj-sub").textContent = "মোট " + toBn(s.chapters.length) + (isNsi || isPetro || isNibondhon ? "টি পরীক্ষা • " : "টি অধ্যায় • ") + toBn(subjectTotal(s)) + (isBcs || isHsc || isAdmission || isNsi || isPetro || isNibondhon ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + (isNsi || isPetro || isNibondhon ? "যেসব পরীক্ষার প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।" : "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।");
+            /* ট্র্যাক-ছাঁকা বিষয়ে শিরোনামে ছাঁকা সংখ্যাই দেখায় —
+               যেমন মেডিকেল ইংরেজিতে ৬টি অধ্যায় • ৮২টি প্রশ্ন, পুরো
+               বিষয়ের ২০টি অধ্যায় • ২৪০টি প্রশ্ন নয়। */
+            var shownChs = s.chapters.length;
+            var shownTotal = subjectTotal(s);
+            if (s.track) {
+              shownChs = 0; shownTotal = 0;
+              s.chapters.forEach(function (ch, idx) {
+                var arr = trackChapterQs(s, idx);
+                if (arr && arr.length) { shownChs += 1; shownTotal += arr.length; }
+              });
+            }
+            el("subj-sub").textContent = "মোট " + toBn(shownChs) + (isNsi || isPetro || isNibondhon ? "টি পরীক্ষা • " : "টি অধ্যায় • ") + toBn(shownTotal) + (isBcs || isHsc || isAdmission || isNsi || isPetro || isNibondhon ? "টি প্রশ্ন। " : "টি বোর্ড প্রশ্ন। ") + (isNsi || isPetro || isNibondhon ? "যেসব পরীক্ষার প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।" : "যেসব অধ্যায়ের প্রশ্ন তৈরি, সেগুলোতে MCQ দেখা ও টেস্ট দেওয়া যাবে।");
           }
           s.chapters.forEach(function (ch, idx) { addChapterRow(list, s, idx, bank); });
           addFinalExamRow(list, s, bank);
