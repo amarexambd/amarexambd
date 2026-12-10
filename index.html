@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-10-admission-varsity-hm1-v1" />
-    <!-- pages rebuild trigger: 2026-12-10-admission-varsity-hm1-v1 -->
+    <meta name="app-build" content="2026-12-10-admission-label-fix-v1" />
+    <!-- pages rebuild trigger: 2026-12-10-admission-label-fix-v1 -->
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -2095,7 +2095,7 @@
       var ADMISSION_TRACKS = [
         { id: "medical", name: "মেডিকেল ভর্তি প্রস্তুতি", desc: "MBBS ও BDS ভর্তি পরীক্ষার প্রশ্ন", codes: ["MBBS", "BDS"], generic: true, icon: "leaf" },
         { id: "engineering", name: "ইঞ্জিনিয়ারিং ভর্তি প্রস্তুতি", desc: "BUET, KUET, RUET, CUET ভর্তি পরীক্ষার প্রশ্ন", codes: ["BUET", "KUET", "RUET", "CUET", "CKRUET", "BUTEX", "বুয়েট"], generic: false, icon: "atom" },
-        { id: "university", name: "বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি", desc: "ঢাবি, রাবি, জাবি, চবি, গুচ্ছ ভর্তি পরীক্ষার প্রশ্ন", codes: ["DU", "RU", "JU", "CU", "GST", "SUST", "JNU", "IU", "KU", "NSTU", "PUST", "COU", "MBSTU", "BAU", "JUST", "BRUR", "BU", "NUST", "MARINE", "MSMRSTU", "IUST", "BRU", "IUAD", "SAU", "NU"], generic: true, icon: "book" }
+        { id: "university", name: "বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি", desc: "ঢাবি, রাবি, জাবি, চবি, গুচ্ছ ভর্তি পরীক্ষার প্রশ্ন", codes: ["DU", "RU", "JU", "CU", "GST", "SUST", "JNU", "IU", "KU", "NSTU", "PUST", "COU", "MBSTU", "BAU", "JUST", "BRUR", "BU", "NUST", "MARINE", "MSMRSTU", "IUST", "BRU", "IUAD", "SAU", "NU", "AGRI", "HSTU"], generic: true, icon: "book" }
       ];
 
       /* প্রশ্নের শেষের [...] লেবেলের ভেতরের লেখা (না থাকলে null)। */
@@ -2855,7 +2855,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-10-admission-varsity-hm1-v1";
+          return v || "2026-12-10-admission-label-fix-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
