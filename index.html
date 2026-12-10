@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-10-admission-three-sections-v1" />
-    <!-- pages rebuild trigger: 2026-12-10-admission-three-sections-v1 -->
+    <meta name="app-build" content="2026-12-10-admission-quick-jump-v1" />
+    <!-- pages rebuild trigger: 2026-12-10-admission-quick-jump-v1 -->
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -221,6 +221,12 @@
         background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.65);
       }
       .hero-tags button:focus-visible { outline: 2px solid #8fe3c3; outline-offset: 2px; }
+      /* Admission সেকশনে যাওয়ার তিন অপশন — এক সারিতে তিন বোতাম,
+         নাম উপরে, সংখ্যা নিচে; চাপ দিলে ওই সেকশনে স্ক্রল করে। */
+      #adm-jump { gap: 8px; }
+      #adm-jump button { flex: 1 1 auto; padding: 7px 8px; font-size: .85rem; text-align: center; }
+      #adm-jump .adm-jump-n { display: block; font-size: .78rem; font-weight: 600; opacity: .85; }
+      .adm-section { scroll-margin-top: 16px; }
 
       /* ---------- হোমপেজ ব্যানার ক্যারোসেল (বিকাশের মতো) ----------
          একবারে একটা ব্যানার দেখায়; ৫ সেকেন্ড পর পর নিজে থেকে বদলায়;
@@ -1455,6 +1461,11 @@
         <div class="sec-head" style="margin-top:22px">
           <h2>Admission — ভর্তি পরীক্ষা</h2>
           <p>মেডিকেল, ইঞ্জিনিয়ারিং ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন — তিন পরীক্ষার প্রশ্ন আলাদা আলাদা সেকশনে, বিষয় ধরে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে। মোট ১,৯৫৩টি প্রশ্ন।</p>
+        </div>
+        <div class="hero-tags" id="adm-jump" aria-label="ভর্তি প্রস্তুতির সেকশনে যান">
+          <button type="button" data-jump="adm-section-medical">মেডিকেল<span class="adm-jump-n" id="adm-jump-total-medical">…</span></button>
+          <button type="button" data-jump="adm-section-engineering">ইঞ্জিনিয়ারিং<span class="adm-jump-n" id="adm-jump-total-engineering">…</span></button>
+          <button type="button" data-jump="adm-section-university">বিশ্ববিদ্যালয়<span class="adm-jump-n" id="adm-jump-total-university">…</span></button>
         </div>
         <section class="adm-section" id="adm-section-medical" aria-label="মেডিকেল ভর্তি প্রস্তুতি"></section>
         <section class="adm-section" id="adm-section-engineering" aria-label="ইঞ্জিনিয়ারিং ভর্তি প্রস্তুতি"></section>
@@ -2844,7 +2855,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-10-admission-three-sections-v1";
+          return v || "2026-12-10-admission-quick-jump-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
@@ -4378,6 +4389,14 @@
            পরীক্ষা" কার্ড। মিশ্র বিষয়-তালিকা আর ট্র্যাক কার্ড নেই। */
         renderAdmissionSections();
 
+        /* Admission পেজের উপরের দ্রুত-যাওয়ার অপশন — চাপ দিলে ওই সেকশনে স্ক্রল করে। */
+        document.querySelectorAll("#adm-jump button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var t = el(b.getAttribute("data-jump"));
+            if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
         /* ---------- Admission ট্র্যাক কার্ড + ট্র্যাক ভিউ ---------- */
         var currentTrack = null;
         /* তিন সেকশনের শেল — শিরোনাম + মোট + নিজের "নিজের
@@ -4425,6 +4444,8 @@
             var totalEl = document.getElementById("adm-sec-total-" + tr.id);
             var list = document.getElementById("adm-sec-list-" + tr.id);
             if (totalEl) totalEl.textContent = toBn(String(counts[tr.id]).replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+            var jumpEl = document.getElementById("adm-jump-total-" + tr.id);
+            if (jumpEl) jumpEl.textContent = toBn(String(counts[tr.id]).replace(/\B(?=(\d{3})+(?!\d))/g, ","));
             if (list) buildTrackSection(tr.id, list);
           });
         }
