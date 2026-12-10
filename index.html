@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-10-admission-smartpora-dua-2025-v1" />
-    <!-- pages rebuild trigger: 2026-12-10-admission-smartpora-dua-2025-v1 -->
+    <meta name="app-build" content="2026-12-10-admission-three-sections-v1" />
+    <!-- pages rebuild trigger: 2026-12-10-admission-three-sections-v1 -->
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1454,26 +1454,11 @@
         </button>
         <div class="sec-head" style="margin-top:22px">
           <h2>Admission — ভর্তি পরীক্ষা</h2>
-          <p>মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন — বিষয় ধরে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে। মোট ১,৯৫৩টি প্রশ্ন।</p>
+          <p>মেডিকেল, ইঞ্জিনিয়ারিং ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন — তিন পরীক্ষার প্রশ্ন আলাদা আলাদা সেকশনে, বিষয় ধরে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে। মোট ১,৯৫৩টি প্রশ্ন।</p>
         </div>
-        <div class="cards">
-          <button class="card" type="button" data-custom-exam="admission">
-            <span class="card-top">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              </span>
-              <span class="badge badge-live">নতুন</span>
-            </span>
-            <h3>নিজের মতো পরীক্ষা</h3>
-            <p>যেকোনো অধ্যায় বেছে নিন — নিজের ইচ্ছামতো পরীক্ষা দিন।</p>
-            <span class="open-line">অধ্যায় বাছাই করুন
-              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </span>
-          </button>
-        </div>
-        <div class="cards" id="admission-tracks"></div>
-        <div class="cards" id="admission-subjects"></div>
-        <div class="note" id="admission-note" role="status"></div>
+        <section class="adm-section" id="adm-section-medical" aria-label="মেডিকেল ভর্তি প্রস্তুতি"></section>
+        <section class="adm-section" id="adm-section-engineering" aria-label="ইঞ্জিনিয়ারিং ভর্তি প্রস্তুতি"></section>
+        <section class="adm-section" id="adm-section-university" aria-label="বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি"></section>
       </main>
     </div>
 
@@ -2092,7 +2077,9 @@
          না — ছাঁকা হয় শুধু লেবেল দেখে। "[ভর্তি পরীক্ষা]" লেখা
          প্রশ্নগুলো মেডিকেল আর বিশ্ববিদ্যালয় — দুই ট্র্যাকেই যায়
          (জীববিজ্ঞান দুই পরীক্ষাতেই আসে, ইঞ্জিনিয়ারিংয়ে আসে না)।
-         লেবেল না থাকলে কোনো ট্র্যাকেই যায় না। এক প্রশ্নের লেবেলে
+         লেবেল না থাকলে (যেমন Phy2 Ch3-এর ৪টি প্রশ্ন) সাধারণ
+         ভর্তি-প্রশ্ন ধরে মেডিকেল আর বিশ্ববিদ্যালয় — দুই ট্র্যাকেই
+         যায় (ইঞ্জিনিয়ারিংয়ে নয়)। এক প্রশ্নের লেবেলে
          দুই ট্র্যাকের পরীক্ষা থাকলে দুই ট্র্যাকেই যায়। */
       var ADMISSION_TRACKS = [
         { id: "medical", name: "মেডিকেল ভর্তি প্রস্তুতি", desc: "MBBS ও BDS ভর্তি পরীক্ষার প্রশ্ন", codes: ["MBBS", "BDS"], generic: true, icon: "leaf" },
@@ -2121,7 +2108,14 @@
          যায় (মেডিকেল + বিশ্ববিদ্যালয়)। */
       function trackSetOf(q) {
         var lab = trackLabelOf(q);
-        if (lab === null) return {};
+        if (lab === null) {
+          /* লেবেল নেই — সাধারণ ভর্তি-প্রশ্ন হিসেবে মেডিকেল আর
+             বিশ্ববিদ্যালয় — দুই ট্র্যাকেই যায় (ইঞ্জিনিয়ারিংয়ে
+             নয়)। যেমন Phy2 Ch3-এর ৪টি লেবেলহীন প্রশ্ন। */
+          var g0 = {};
+          ADMISSION_TRACKS.forEach(function (tr) { if (tr.generic) g0[tr.id] = true; });
+          return g0;
+        }
         if (lab.replace(/^\s+|\s+$/g, "") === "ভর্তি পরীক্ষা") {
           var g = {};
           ADMISSION_TRACKS.forEach(function (tr) { if (tr.generic) g[tr.id] = true; });
@@ -2850,7 +2844,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-10-admission-smartpora-dua-2025-v1";
+          return v || "2026-12-10-admission-three-sections-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
@@ -4378,67 +4372,71 @@
           showView("view-hsc-group");
         }
 
-        /* ---------- Admission বিভাগের বিষয়ের কার্ড ----------
-           দশটি বিষয়েই কুইজ চালু — hscSubjectCard-এর live শাখাই চলে
-           (বিষয়ে চাপ দিলে openSubject → Admission ব্যাংক)। */
-        var admGrid = el("admission-subjects");
-        var admNote = el("admission-note");
-        ADMISSION_SUBJECTS.forEach(function (s) { hscSubjectCard(s, admGrid, admNote); });
-        renderAdmissionTracks();
+        /* ---------- Admission তিন আলাদা সেকশন ----------
+           মেডিকেল / ইঞ্জিনিয়ারিং / বিশ্ববিদ্যালয় — প্রত্যেক
+           সেকশনে নিজের বিষয়/অধ্যায় আর নিজের "নিজের মতো
+           পরীক্ষা" কার্ড। মিশ্র বিষয়-তালিকা আর ট্র্যাক কার্ড নেই। */
+        renderAdmissionSections();
 
         /* ---------- Admission ট্র্যাক কার্ড + ট্র্যাক ভিউ ---------- */
         var currentTrack = null;
-        function renderAdmissionTracks() {
-          var grid = el("admission-tracks");
-          if (!grid) return;
-          grid.innerHTML = "";
+        /* তিন সেকশনের শেল — শিরোনাম + মোট + নিজের "নিজের
+           মতো পরীক্ষা" কার্ড + খালি তালিকা। পেজ খুললেই বানানো
+           হয়; তালিকা ব্যাংক লোড হলে ভরে (fillAdmissionSections)। */
+        function renderAdmissionSections() {
           ADMISSION_TRACKS.forEach(function (tr) {
-            var btn = document.createElement("button");
-            btn.className = "card";
-            btn.type = "button";
-            btn.setAttribute("data-track", tr.id);
-            var ic = tr.icon === "leaf" ? ICON_LEAF : tr.icon === "atom" ? ICON_ATOM : ICON_BOOK;
-            btn.innerHTML =
-              '<span class="card-top"><span class="card-icon" aria-hidden="true">' + ic + '</span>' +
-              '<span class="badge badge-live">কুইজ চালু</span></span>' +
-              "<h3>" + esc(tr.name) + "</h3>" +
-              "<p>" + esc(tr.desc) + "। মোট <span id=\"track-count-" + tr.id + "\">…</span>টি প্রশ্ন।</p>" +
-              '<span class="open-line">বিষয়ের তালিকা ' + ARR + "</span>";
-            btn.addEventListener("click", function () { openTrack(tr.id); });
-            grid.appendChild(btn);
+            var sec = el("adm-section-" + tr.id);
+            if (!sec) return;
+            sec.innerHTML = "";
+            var head = document.createElement("div");
+            head.className = "sec-head";
+            head.innerHTML = "<h2>" + esc(tr.name) + "</h2>" +
+              "<p>" + esc(tr.desc) + "। মোট <span id=\"adm-sec-total-" + tr.id + "\">…</span>টি প্রশ্ন।</p>";
+            sec.appendChild(head);
+            var cb = document.createElement("button");
+            cb.className = "card card-custom";
+            cb.type = "button";
+            cb.innerHTML =
+              '<span class="card-top"><span class="card-icon" aria-hidden="true">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>' +
+              '</span><span class="badge badge-new">নতুন</span></span>' +
+              "<h3>নিজের মতো পরীক্ষা</h3>" +
+              "<p>এই পরীক্ষার যেকোনো অধ্যায় টিক দিন — প্রতিটি অধ্যায় থেকে সমান সংখ্যক প্রশ্ন নিয়ে ৩০ বা ৫০ মার্কের মক পরীক্ষা হবে।</p>" +
+              '<span class="open-line">মক পরীক্ষা দিন ' + ARR + "</span>";
+            cb.addEventListener("click", function () { openCustomPicker("admission", tr.id); });
+            sec.appendChild(cb);
+            var list = document.createElement("div");
+            list.id = "adm-sec-list-" + tr.id;
+            sec.appendChild(list);
           });
-          fillAdmissionTrackCounts();
+          fillAdmissionSections();
         }
-        /* ট্র্যাক কার্ডের সংখ্যা — ব্যাংক লোড হলে (বা লোড হয়ে গেলে)
+        /* সেকশনের তালিকা + মোট — ব্যাংক লোড হলে (বা লোড হয়ে গেলে)
            ডেটা থেকে গুনে বসানো হয়। Sheet-এর প্রশ্ন ব্যাংক লোডের সময়
            আগেই জোড়া হয়, তাই গুনতিতে সেগুলোও থাকে। */
-        function fillAdmissionTrackCounts(ok) {
+        function fillAdmissionSections(ok) {
           if (!bankReady("admission")) {
             if (ok === false) return; // ব্যাংক লোড হয়নি — "…" থাকুক
-            loadBank("admission", fillAdmissionTrackCounts, true);
+            loadBank("admission", fillAdmissionSections, true);
             return;
           }
           var counts = trackTotals();
           ADMISSION_TRACKS.forEach(function (tr) {
-            var e0 = document.getElementById("track-count-" + tr.id);
-            if (e0) e0.textContent = toBn(String(counts[tr.id]).replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+            var totalEl = document.getElementById("adm-sec-total-" + tr.id);
+            var list = document.getElementById("adm-sec-list-" + tr.id);
+            if (totalEl) totalEl.textContent = toBn(String(counts[tr.id]).replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+            if (list) buildTrackSection(tr.id, list);
           });
         }
-        /* ট্র্যাক ভিউ — বিষয়ের তালিকা, শুধু ওই ট্র্যাকের প্রশ্ন আছে
-           এমন বিষয়/অধ্যায়। অধ্যায়ের সারি, ফাইনাল পরীক্ষার সারি আর
-           "নিজের মতো পরীক্ষা" — সবই ছাঁকা সেটের ওপর চলে (wrapper
-           বিষয়ে .track জোড়া থাকে)। */
-        function openTrack(trackId) {
-          var tr = null;
-          ADMISSION_TRACKS.forEach(function (t) { if (t.id === trackId) tr = t; });
-          if (!tr) return;
-          if (!bankReady("admission")) { needBank("admission", function () { openTrack(trackId); }); return; }
-          currentTrack = trackId;
+        /* এক ট্র্যাকের পুরো সেকশন-তালিকা — বিষয়-গ্রুপ, অধ্যায়ের
+           সারি, ফাইনাল পরীক্ষার সারি। list খালি করে নতুন করে
+           বানায়; মোট প্রশ্নসংখ্যা ফেরত দেয়। ট্র্যাক ভিউ
+           (openTrack) আর Admission ল্যান্ডিংয়ের তিন সেকশন —
+           দুই জায়গাতেই এই একটাই বানানোর পথ (wrapper বিষয়ে
+           .track জোড়া থাকে)। */
+        function buildTrackSection(trackId, list) {
           var total = 0;
-          var list = el("track-list");
           list.innerHTML = "";
-          el("track-title").textContent = tr.name;
-          el("track-custom-exam").onclick = function () { openCustomPicker("admission", trackId); };
           ADMISSION_SUBJECTS.forEach(function (s) {
             try {
               var w = trackSubjectView(s, trackId);
@@ -4457,10 +4455,24 @@
               list.appendChild(h);
               chs.forEach(function (c) { addChapterRow(list, w, c.idx, ADMISSION_QUESTIONS); });
               addFinalExamRow(list, w, ADMISSION_QUESTIONS);
-            } catch (e) { /* এক বিষয়ে ভুল হলে পুরো ট্র্যাক ভিউ মরবে না — ওই বিষয়টা বাদ দিয়েই বাকিগুলো খুলবে। */
+            } catch (e) { /* এক বিষয়ে ভুল হলে পুরো সেকশন মরবে না — ওই বিষয়টা বাদ দিয়েই বাকিগুলো খুলবে। */
               try { console.error("track subject failed", s && s.id, e); } catch (e2) {}
             }
           });
+          return total;
+        }
+        /* ট্র্যাক ভিউ — বিষয়ের তালিকা, শুধু ওই ট্র্যাকের প্রশ্ন আছে
+           এমন বিষয়/অধ্যায়। অধ্যায়ের সারি, ফাইনাল পরীক্ষার সারি আর
+           "নিজের মতো পরীক্ষা" — সবই ছাঁকা সেটের ওপর চলে। */
+        function openTrack(trackId) {
+          var tr = null;
+          ADMISSION_TRACKS.forEach(function (t) { if (t.id === trackId) tr = t; });
+          if (!tr) return;
+          if (!bankReady("admission")) { needBank("admission", function () { openTrack(trackId); }); return; }
+          currentTrack = trackId;
+          el("track-title").textContent = tr.name;
+          el("track-custom-exam").onclick = function () { openCustomPicker("admission", trackId); };
+          var total = buildTrackSection(trackId, el("track-list"));
           el("track-sub").textContent = tr.desc + "। মোট " + toBn(total) + "টি প্রশ্ন। বিষয় ধরে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে।";
           showView("view-admission-track");
         }
