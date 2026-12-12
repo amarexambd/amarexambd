@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="app-build" content="2026-12-13-admission-smartpora-du-c-2006-v1" />
-    <!-- pages rebuild trigger: 2026-12-13-admission-smartpora-du-c-2006-v1 -->
+    <meta name="app-build" content="2026-12-13-admission-university-groups-v1" />
+    <!-- pages rebuild trigger: 2026-12-13-admission-university-groups-v1 -->
     <meta name="google-site-verification" content="gMeTVloZDJPI-eqb-xmk2qiKzKX-7Plh22-Wn2_30A8" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QXWLX5MG7M"></script>
     <script>
@@ -1501,6 +1501,26 @@
       </main>
     </div>
 
+    <!-- ================= ADMISSION UNIVERSITY GROUP VIEW ================= -->
+    <div class="view" id="view-admission-group" hidden>
+      <main class="page">
+        <div class="topbar">
+          <button class="back-btn" data-back="" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span class="back-label">বিশ্ববিদ্যালয় ভর্তি প্রস্তুতিতে ফিরুন</span></button>
+        </div>
+        <header class="section-head">
+          <h1 id="adm-group-title">বিশ্ববিদ্যালয়</h1>
+          <p id="adm-group-sub" class="section-sub"></p>
+        </header>
+        <button class="card card-custom" id="adm-group-custom-exam" type="button">
+          <span class="card-top"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span class="badge badge-new">নতুন</span></span>
+          <h3>নিজের মতো পরীক্ষা</h3>
+          <p>এই বিভাগের যেকোনো অধ্যায় টিক দিন — প্রতিটি অধ্যায় থেকে সমান সংখ্যক প্রশ্ন নিয়ে ৩০ বা ৫০ মার্কের মক পরীক্ষা হবে।</p>
+          <span class="open-line">মক পরীক্ষা দিন <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        </button>
+        <div class="cards" id="adm-group-subjects"></div>
+      </main>
+    </div>
+
     <!-- ================= NSI VIEW ================= -->
     <div id="view-nsi" class="view" hidden>
       <main class="wrap-main">
@@ -2116,6 +2136,22 @@
         { id: "university", name: "বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি", desc: "ঢাবি, রাবি, জাবি, চবি, গুচ্ছ ভর্তি পরীক্ষার প্রশ্ন", codes: ["DU", "RU", "JU", "CU", "GST", "SUST", "JNU", "IU", "KU", "NSTU", "PUST", "COU", "MBSTU", "BAU", "JUST", "BRUR", "BU", "NUST", "MARINE", "MSMRSTU", "IUST", "BRU", "IUAD", "SAU", "NU", "AGRI", "HSTU", "BUP", "BSMRSTU", "CUM", "JKKNIU", "BMA", "CVASU", "IUT", "MSTU", "HDSTU", "TEXTILE", "NITOR", "JGVC", "BMSR", "SYL"], generic: true, icon: "book" }
       ];
 
+      /* বিশ্ববিদ্যালয় ট্র্যাকের ভেতরে বিভাগ — বিজ্ঞান / মানবিক /
+         ব্যবসায় শিক্ষা। বাংলা, ইংরেজি, সাধারণ জ্ঞান ও ICT কমন
+         বিষয়, তাই তিন বিভাগেই থাকে; অর্থনীতি মানবিক ও ব্যবসায়
+         শিক্ষায়। সংখ্যা ডেটা থেকে গোনা হয়, এখানে শুধু বিষয়ের
+         তালিকা। */
+      var UNI_GROUPS = [
+        { id: "science", name: "বিজ্ঞান", desc: "পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ও উচ্চতর গণিতসহ বিজ্ঞান বিভাগের বিষয়", subjects: ["phy1", "phy2", "chem1", "chem2", "bio1", "bio2", "hm1", "hm2", "ict", "bangla", "eng", "gk"] },
+        { id: "humanities", name: "মানবিক", desc: "বাংলা, ইংরেজি, সাধারণ জ্ঞান, অর্থনীতি ও ICT", subjects: ["bangla", "eng", "gk", "econ", "ict"] },
+        { id: "business", name: "ব্যবসায় শিক্ষা", desc: "হিসাববিজ্ঞান, ব্যবস্থাপনা ও ফিন্যান্সসহ ব্যবসায় শিক্ষা বিভাগের বিষয়", subjects: ["acc", "mgmt", "fin", "bangla", "eng", "gk", "ict", "econ"] }
+      ];
+      function uniGroupOf(id) {
+        var found = null;
+        UNI_GROUPS.forEach(function (g) { if (g.id === id) found = g; });
+        return found;
+      }
+
       /* প্রশ্নের শেষের [...] লেবেলের ভেতরের লেখা (না থাকলে null)। */
       function trackLabelOf(q) {
         var m = /\[([^\]]*)\]\s*$/.exec(q && q.q ? q.q : "");
@@ -2200,10 +2236,11 @@
       }
       /* বিষয়ের ছায়া-কপি, শুধু track জোড়া — আসল বিষয় যেমন আছে
          তেমনই থাকে; ছাঁকা প্রশ্নের পথে এই কপিটাই ঘোরে। */
-      function trackSubjectView(s, trackId) {
+      function trackSubjectView(s, trackId, groupId) {
         var w = {};
         for (var k in s) { if (Object.prototype.hasOwnProperty.call(s, k)) w[k] = s[k]; }
         w.track = trackId;
+        if (groupId) w.uniGroup = groupId;
         return w;
       }
 
@@ -2593,7 +2630,7 @@
         hbRender();
 
         /* ---------- View switching ---------- */
-        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-admission", "view-admission-track", "view-govt", "view-nsi", "view-petro", "view-nibondhon", "view-bcs", "view-subject", "view-chapter", "view-custom", "view-quiz", "view-live", "view-mistakes", "view-admin"];
+        var VIEWS = ["view-home", "view-ssc", "view-ssc-group", "view-hsc", "view-hsc-group", "view-admission", "view-admission-track", "view-admission-group", "view-govt", "view-nsi", "view-petro", "view-nibondhon", "view-bcs", "view-subject", "view-chapter", "view-custom", "view-quiz", "view-live", "view-mistakes", "view-admin"];
         /* ---------- ধাপে ধাপে ব্যাক (মোবাইল ব্যাক বোতাম) ----------
            প্রতিটা ভিউয়ের একটা হ্যাশ আছে (#view-ssc, #view-chapter …;
            হোম = খালি হ্যাশ, অ্যাডমিন = #admin)। সামনে গেলে showView()
@@ -2605,10 +2642,12 @@
            পরীক্ষা চলাকালীন ব্যাক লকের popstate হ্যান্ডলারই সামলায়
            (ডায়ালগ দেখায়) — hashchange তখন ভিউ বদলায় না। */
         var navCurrent = "view-home";
+        var currentUniGroup = null;
         function navHash(id) {
           if (id === "view-home") return "";
           if (id === "view-admin") return "#admin";
           if (id === "view-admission-track" && currentTrack) return "#view-admission-track/" + currentTrack;
+          if (id === "view-admission-group" && currentUniGroup) return "#view-admission-track/university/" + currentUniGroup;
           return "#" + id;
         }
         /* হ্যাশ থেকে ট্র্যাকের id — "#view-admission-track/medical"
@@ -2616,16 +2655,28 @@
         function navTrackFromHash(h) {
           var id = (h || "").slice(1);
           if (id.indexOf("view-admission-track/") !== 0) return null;
-          var tid = id.slice("view-admission-track/".length);
+          var tid = id.slice("view-admission-track/".length).split("/")[0];
           var found = null;
           ADMISSION_TRACKS.forEach(function (tr) { if (tr.id === tid) found = tid; });
           return found;
+        }
+        /* হ্যাশ থেকে বিশ্ববিদ্যালয়ের বিভাগের id —
+           "#view-admission-track/university/science" থেকে "science";
+           বিভাগ না থাকলে বা অজানা হলে null। */
+        function navGroupFromHash(h) {
+          var id = (h || "").slice(1);
+          if (id.indexOf("view-admission-track/university/") !== 0) return null;
+          var gid = id.slice("view-admission-track/university/".length).split("/")[0];
+          return uniGroupOf(gid) ? gid : null;
         }
         function navViewFromHash(h) {
           if (!h || h === "#") return "view-home";
           if (h === "#admin") return "view-admin";
           var id = h.slice(1);
-          if (id.indexOf("view-admission-track/") === 0) return navTrackFromHash(h) ? "view-admission-track" : null;
+          if (id.indexOf("view-admission-track/") === 0) {
+            if (navGroupFromHash(h)) return "view-admission-group";
+            return navTrackFromHash(h) ? "view-admission-track" : null;
+          }
           return VIEWS.indexOf(id) >= 0 ? id : null;
         }
         function navShow(id) {
@@ -2646,6 +2697,18 @@
             if (!id) return;
             if (examLock && id !== "view-quiz") return;
             if (id === "view-admin") { admOpen(); return; }
+            if (id === "view-admission-group") {
+              /* বিভাগের হ্যাশ: অন্য বিভাগ হলে ওই বিভাগ খোলে;
+                 একই বিভাগ হলে শুধু ভিউ দেখায়। */
+              var gid = navGroupFromHash(location.hash);
+              if (gid) {
+                if (gid !== currentUniGroup) { openUniGroup(gid); return; }
+                if (id !== navCurrent) navShow(id);
+                return;
+              }
+              if (currentUniGroup) { if (id !== navCurrent) navShow(id); return; }
+              openTrack("university"); return;
+            }
             if (id === "view-admission-track") {
               /* ট্র্যাকের হ্যাশ: অন্য ট্র্যাক হলে ওই ট্র্যাক খোলে;
                  একই ট্র্যাক হলে (বা খালি হ্যাশে ট্র্যাক জানা থাকলে)
@@ -2898,7 +2961,7 @@
         var BUILD_VERSION = (function () {
           var m = document.querySelector('meta[name="app-build"]');
           var v = m ? m.getAttribute("content") : "";
-          return v || "2026-12-13-admission-smartpora-du-c-2006-v1";
+          return v || "2026-12-13-admission-university-groups-v1";
         })();
         var BANK_FILES = { ssc: "assets/ssc-questions.js?v=" + BUILD_VERSION, bcs: "assets/bcs-questions.js?v=" + BUILD_VERSION, hsc: "assets/hsc-questions.js?v=" + BUILD_VERSION, admission: "assets/admission-questions.js?v=" + BUILD_VERSION, nsi: "assets/nsi-questions.js?v=" + BUILD_VERSION, petro: "assets/petro-questions.js?v=" + BUILD_VERSION, nibondhon: "assets/nibondhon-questions.js?v=" + BUILD_VERSION };
         var bankState = { ssc: 0, bcs: 0, hsc: 0, admission: 0, nsi: 0, petro: 0, nibondhon: 0 };
@@ -4477,10 +4540,17 @@
            খোলে (openSubject — ট্র্যাক-ছাঁকা ছায়া-কপি সহ)।
            list খালি করে নতুন করে বানায়; মোট প্রশ্নসংখ্যা
            ফেরত দেয়। ট্র্যাক ভিউ (openTrack) থেকে ডাকা হয়। */
-        function buildTrackSubjects(trackId, list) {
+        function buildTrackSubjects(trackId, list, onlyIds, groupId) {
           var total = 0;
           list.innerHTML = "";
-          ADMISSION_SUBJECTS.forEach(function (s) {
+          var subjList = ADMISSION_SUBJECTS;
+          if (onlyIds) {
+            subjList = [];
+            onlyIds.forEach(function (sid) {
+              ADMISSION_SUBJECTS.forEach(function (s) { if (s.id === sid) subjList.push(s); });
+            });
+          }
+          subjList.forEach(function (s) {
             try {
               var w = trackSubjectView(s, trackId);
               var chs = 0;
@@ -4500,7 +4570,7 @@
                 "<h3>" + esc(s.name) + "</h3>" +
                 "<p>" + toBn(chs) + "টি অধ্যায় • " + toBn(st) + "টি প্রশ্ন।</p>" +
                 '<span class="open-line">অধ্যায়ের তালিকা ' + ARR + "</span>";
-              btn.addEventListener("click", function () { openSubject(trackSubjectView(s, trackId)); });
+              btn.addEventListener("click", function () { openSubject(trackSubjectView(s, trackId, groupId)); });
               list.appendChild(btn);
             } catch (e) { /* এক বিষয়ে ভুল হলে পুরো পাতা মরবে না — ওই বিষয়টা বাদ দিয়েই বাকিগুলো খুলবে। */
               try { console.error("track subject failed", s && s.id, e); } catch (e2) {}
@@ -4511,16 +4581,82 @@
         /* ট্র্যাক ভিউ — ওই ট্র্যাকের বিষয়-কার্ড, শুধু যেসব
            বিষয়ে ট্র্যাকের প্রশ্ন আছে। "নিজের মতো পরীক্ষা"
            কার্ডটাও এই ট্র্যাকের ছাঁকা সেটের ওপর চলে। */
+        /* এক বিষয়ের ট্র্যাক-ছাঁকা অধ্যায় ও প্রশ্নের সংখ্যা। */
+        function trackSubjectStats(s, trackId) {
+          var w = trackSubjectView(s, trackId);
+          var chs = 0;
+          var st = 0;
+          s.chapters.forEach(function (ch, idx) {
+            var arr = trackChapterQs(w, idx);
+            if (arr && arr.length) { chs += 1; st += arr.length; }
+          });
+          return { chs: chs, st: st };
+        }
+        /* বিশ্ববিদ্যালয় পাতার তিন বিভাগ-কার্ড — বিজ্ঞান / মানবিক /
+           ব্যবসায় শিক্ষা। কমন বিষয় একাধিক বিভাগে থাকে বলে
+           বিভাগের মোটগুলো যোগ করলে বিশ্ববিদ্যালয়ের মোটের চেয়ে
+           বেশি হয় (ট্র্যাকের মোটের মতোই)। */
+        function buildUniGroupCards(list) {
+          list.innerHTML = "";
+          UNI_GROUPS.forEach(function (g) {
+            var total = 0;
+            var subjCount = 0;
+            g.subjects.forEach(function (sid) {
+              ADMISSION_SUBJECTS.forEach(function (s) {
+                if (s.id !== sid) return;
+                var stats = trackSubjectStats(s, "university");
+                if (stats.chs) { subjCount += 1; total += stats.st; }
+              });
+            });
+            var icon = g.id === "science" ? ICON_ATOM : g.id === "business" ? ICON_BRIEFCASE : ICON_BOOK;
+            var btn = document.createElement("button");
+            btn.className = "card";
+            btn.type = "button";
+            btn.id = "uni-group-" + g.id;
+            btn.innerHTML =
+              '<span class="card-top"><span class="card-icon" aria-hidden="true">' + icon + '</span>' +
+              '<span class="badge badge-live">কুইজ চালু</span></span>' +
+              "<h3>" + esc(g.name) + "</h3>" +
+              "<p>" + esc(g.desc) + "। " + toBn(subjCount) + "টি বিষয় • মোট " + toBn(total) + "টি প্রশ্ন।</p>" +
+              '<span class="open-line">বিষয়ের তালিকা ' + ARR + "</span>";
+            btn.addEventListener("click", function () { openUniGroup(g.id); });
+            list.appendChild(btn);
+          });
+        }
+        /* বিভাগের পাতা — শুধু ওই বিভাগের বিষয়-কার্ড
+           (বিশ্ববিদ্যালয়-ছাঁকা সংখ্যাসহ), সঙ্গে বিভাগের নিজের
+           "নিজের মতো পরীক্ষা" কার্ড। */
+        function openUniGroup(groupId) {
+          var g = uniGroupOf(groupId);
+          if (!g) return;
+          if (!bankReady("admission")) { needBank("admission", function () { openUniGroup(groupId); }); return; }
+          currentTrack = "university";
+          currentUniGroup = groupId;
+          el("adm-group-title").textContent = "বিশ্ববিদ্যালয় — " + g.name;
+          el("adm-group-custom-exam").onclick = function () { openCustomPicker("admission", "university", groupId); };
+          var total = buildTrackSubjects("university", el("adm-group-subjects"), g.subjects, groupId);
+          el("adm-group-sub").textContent = g.desc + "। মোট " + toBn(total) + "টি প্রশ্ন। বিষয় ধরে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে।";
+          showView("view-admission-group");
+        }
         function openTrack(trackId) {
           var tr = null;
           ADMISSION_TRACKS.forEach(function (t) { if (t.id === trackId) tr = t; });
           if (!tr) return;
           if (!bankReady("admission")) { needBank("admission", function () { openTrack(trackId); }); return; }
           currentTrack = trackId;
+          currentUniGroup = null;
           el("track-title").textContent = tr.name;
           el("track-custom-exam").onclick = function () { openCustomPicker("admission", trackId); };
-          var total = buildTrackSubjects(trackId, el("track-list"));
-          el("track-sub").textContent = tr.desc + "। মোট " + toBn(total) + "টি প্রশ্ন। বিষয় ধরে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে।";
+          if (trackId === "university") {
+            /* বিশ্ববিদ্যালয়ে বিষয় সরাসরি নয় — আগে বিভাগ
+               (বিজ্ঞান / মানবিক / ব্যবসায় শিক্ষা) বাছতে হয়।
+               উপরের "নিজের মতো পরীক্ষা" কার্ডটা সব বিষয়েরই থাকে। */
+            buildUniGroupCards(el("track-list"));
+            el("track-sub").textContent = tr.desc + "। মোট " + toBn(trackTotals().university) + "টি প্রশ্ন। নিজের বিভাগে চাপ দিলেই ওই বিভাগের বিষয়ের তালিকা খুলবে।";
+          } else {
+            var total = buildTrackSubjects(trackId, el("track-list"));
+            el("track-sub").textContent = tr.desc + "। মোট " + toBn(total) + "টি প্রশ্ন। বিষয় ধরে অধ্যায়ভিত্তিক কুইজ দেওয়া যাবে।";
+          }
           showView("view-admission-track");
         }
 
@@ -4729,6 +4865,7 @@
             var trBack = null;
             ADMISSION_TRACKS.forEach(function (t) { if (t.id === s.track) trBack = t; });
             if (trBack) el("subject-back-label").textContent = trBack.name + "তে ফিরুন";
+            if (s.uniGroup && uniGroupOf(s.uniGroup)) el("subject-back-label").textContent = "বিশ্ববিদ্যালয় — " + uniGroupOf(s.uniGroup).name + " বিভাগে ফিরুন";
           }
           el("subj-title").textContent = s.name;
           var list = el("chapter-list");
@@ -27387,7 +27524,7 @@ function drawMathCh14(kind) {
             return s && typeof s === "object" && s.quiz && s.chapters && s.chapters.length;
           });
         }
-        function customGroupsFor(section, trackId) {
+        function customGroupsFor(section, trackId, groupId) {
           if (section === "ssc") {
             var g = [{ heading: "আবশ্যিক বিষয়", subjects: customLiveSubjects(SSC_COMPULSORY) }];
             SSC_GROUPS.forEach(function (gr) {
@@ -27406,8 +27543,10 @@ function drawMathCh14(kind) {
           }
           if (section === "admission") {
             if (!trackId) return [{ heading: "", subjects: customLiveSubjects(ADMISSION_SUBJECTS) }];
+            var grp = groupId ? uniGroupOf(groupId) : null;
             var liveTrack = [];
             ADMISSION_SUBJECTS.forEach(function (s) {
+              if (grp && grp.subjects.indexOf(s.id) === -1) return;
               if (!s.quiz || !s.chapters || !s.chapters.length) return;
               var w = trackSubjectView(s, trackId);
               var has = false;
@@ -27426,6 +27565,7 @@ function drawMathCh14(kind) {
         }
         var customSection = null;
         var customTrack = null;
+        var customGroup = null;
         var customPicked = {}; /* key: subject.id + ":" + chIdx */
         function customPickKey(s, idx) { return s.id + ":" + idx; }
         function customPicks() {
@@ -27436,15 +27576,17 @@ function drawMathCh14(kind) {
           if (isJob || s.qbank || s.section === "bcs") return s.chapters[idx][0];
           return "অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + s.chapters[idx][0];
         }
-        function openCustomPicker(section, trackId) {
+        function openCustomPicker(section, trackId, groupId) {
           var cfg = CUSTOM_SECTIONS[section];
           if (!cfg) return;
           var tid = trackId || null;
-          if (section === "admission" && tid && !bankReady("admission")) { needBank("admission", function () { openCustomPicker(section, tid); }); return; }
-          if (customSection !== section || customTrack !== tid) { customSection = section; customTrack = tid; customPicked = {}; }
+          var gid = groupId || null;
+          if (section === "admission" && tid && !bankReady("admission")) { needBank("admission", function () { openCustomPicker(section, tid, gid); }); return; }
+          if (customSection !== section || customTrack !== tid || customGroup !== gid) { customSection = section; customTrack = tid; customGroup = gid; customPicked = {}; }
           var tr = null;
           if (tid) ADMISSION_TRACKS.forEach(function (t) { if (t.id === tid) tr = t; });
-          el("custom-title").textContent = tr ? "নিজের মতো পরীক্ষা — " + tr.name : "নিজের মতো পরীক্ষা — " + cfg.label;
+          var grp = gid ? uniGroupOf(gid) : null;
+          el("custom-title").textContent = grp ? "নিজের মতো পরীক্ষা — বিশ্ববিদ্যালয় — " + grp.name : tr ? "নিজের মতো পরীক্ষা — " + tr.name : "নিজের মতো পরীক্ষা — " + cfg.label;
           el("custom-sub").textContent = tr
             ? "এই ট্র্যাকের যেকোনো অধ্যায় টিক দিন — প্রতিটি অধ্যায় থেকে সমান সংখ্যক প্রশ্ন নিয়ে ৩০ বা ৫০ মার্কের মক পরীক্ষা হবে।"
             : cfg.unit === "টপিক"
@@ -27452,10 +27594,10 @@ function drawMathCh14(kind) {
               : cfg.unit === "পরীক্ষা"
                 ? "যেকোনো পরীক্ষা টিক দিন — প্রতিটি পরীক্ষা থেকে সমান সংখ্যক প্রশ্ন নিয়ে ৩০ বা ৫০ মার্কের মক পরীক্ষা হবে।"
                 : "যেকোনো অধ্যায় টিক দিন — প্রতিটি অধ্যায় থেকে সমান সংখ্যক প্রশ্ন নিয়ে ৩০ বা ৫০ মার্কের মক পরীক্ষা হবে।";
-          el("custom-back-label").textContent = tr ? tr.name + "তে ফিরুন" : cfg.back;
+          el("custom-back-label").textContent = grp ? "বিশ্ববিদ্যালয় — " + grp.name + " বিভাগে ফিরুন" : tr ? tr.name + "তে ফিরুন" : cfg.back;
           var wrap = el("custom-subjects");
           wrap.innerHTML = "";
-          customGroupsFor(section, tid).forEach(function (grp) {
+          customGroupsFor(section, tid, gid).forEach(function (grp) {
             if (grp.heading) {
               var h = document.createElement("h3");
               h.className = "custom-group-head";
