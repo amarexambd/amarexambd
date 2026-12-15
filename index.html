@@ -4314,6 +4314,18 @@
         function bankWhich(s) { return s.section === "bcs" ? "bcs" : s.section === "hsc" ? "hsc" : s.section === "admission" ? "admission" : s.section === "nsi" ? "nsi" : s.section === "petro" ? "petro" : s.section === "nibondhon" ? "nibondhon" : "ssc"; }
         function bankData(s) { var w = bankWhich(s); return w === "bcs" ? BCS_QUESTIONS : w === "hsc" ? HSC_QUESTIONS : w === "admission" ? ADMISSION_QUESTIONS : w === "nsi" ? NSI_QUESTIONS : w === "petro" ? PETRO_QUESTIONS : w === "nibondhon" ? NIBONDHON_QUESTIONS : SSC_QUESTIONS; }
 
+        /* (বিষয়, অধ্যায়)-এর প্রশ্ন — Admission হলে ট্র্যাক-ছাঁকা
+           (trackChapterQs শুধু ADMISSION_QUESTIONS পড়ে), বাকি সব
+           বিভাগে (SSC/HSC/BCS/চাকরি) নিজ নিজ ব্যাংক থেকে সরাসরি।
+           আগে সব জায়গায় trackChapterQs ডাকায় Admission ছাড়া সব
+           অধ্যায়ে ০টি প্রশ্ন দেখাত। ব্যাংক লোড হয়েছে কিনা ডাকার
+           আগেই bankReady দিয়ে নিশ্চিত করা হয়। */
+        function chapterQsOf(s, idx) {
+          if (s.section === "admission") return trackChapterQs(s, idx);
+          var bank = bankData(s);
+          return (bank[bankIdOf(s)] || {})[chKeyOf(s, idx)] || [];
+        }
+
         /* SSC-র বিষয়ের কার্ড — আবশ্যিক তালিকা আর বিভাগের পাতা, দুই
            জায়গাতেই একই কার্ড বসে। যেসব বিষয়ে কুইজ চালু, সেগুলোতে
            চাপ দিলে অধ্যায়ের তালিকা খোলে; বাকিগুলোতে "শীঘ্রই আসছে"
@@ -4986,7 +4998,7 @@
         function openChapter(s, idx) {
           if (!bankReady(bankWhich(s))) { needBank(bankWhich(s), function () { openChapter(s, idx); }); return; }
           currentChapter = { subject: s, chIdx: idx };
-          var qs = trackChapterQs(s, idx);
+          var qs = chapterQsOf(s, idx);
           var isJob = s.section === "nsi" || s.section === "petro" || s.section === "nibondhon";
           var isQbank = !!s.qbank;
           el("chapter-title").textContent = (isJob || isQbank) ? s.name + " — " + s.chapters[idx][0] : s.name + " — অধ্যায় " + toBn(chNumOf(s, idx)) + ": " + s.chapters[idx][0];
@@ -27429,7 +27441,7 @@ function drawMathCh14(kind) {
           if (!bankReady(bankWhich(subject))) { needBank(bankWhich(subject), function () { showTestSetup(subject, chIdx); }); return; }
           stopTimer();
           var isBcs = subject.section === "bcs";
-          var pool = trackChapterQs(subject, chIdx);
+          var pool = chapterQsOf(subject, chIdx);
           var isJob = subject.section === "nsi" || subject.section === "petro" || subject.section === "nibondhon";
           el("setup-title").textContent = (isJob || subject.qbank) ? subject.name + " — " + subject.chapters[chIdx][0] : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0];
           el("setup-sub").textContent = "কত নম্বরের টেস্ট দিতে চান, বেছে নিন। প্রতিটা প্রশ্নের জন্য ১ মার্ক।" +
@@ -27468,7 +27480,7 @@ function drawMathCh14(kind) {
         function startQuiz(subject, chIdx, size) {
           if (!bankReady(bankWhich(subject))) { needBank(bankWhich(subject), function () { startQuiz(subject, chIdx, size); }); return; }
           if (!lbGetName()) { showTestSetup(subject, chIdx); return; } // নাম ছাড়া টেস্ট শুরু হয় না — "আবার দিন" পথেও নামের ঘর খুলবে
-          var sourceQs = trackChapterQs(subject, chIdx);
+          var sourceQs = chapterQsOf(subject, chIdx);
           var isJob = subject.section === "nsi" || subject.section === "petro" || subject.section === "nibondhon";
           beginQuiz(subject, {
             title: (isJob || subject.qbank) ? subject.name + " — " + subject.chapters[chIdx][0] : subject.name + " — অধ্যায় " + toBn(chNumOf(subject, chIdx)) + ": " + subject.chapters[chIdx][0],
@@ -27485,7 +27497,7 @@ function drawMathCh14(kind) {
           if (!bankReady(bankWhich(subject))) { needBank(bankWhich(subject), function () { startSubjectExam(subject, shortFinal); }); return; }
           var pools = [];
           subject.chapters.forEach(function (ch, idx) {
-            var arr = trackChapterQs(subject, idx);
+            var arr = chapterQsOf(subject, idx);
             if (arr && arr.length) pools.push(arr);
           });
           if (!pools.length) return;
@@ -27748,7 +27760,7 @@ function drawMathCh14(kind) {
         function startCustomExamReady(picks, cfg, target) {
           var pools = [];
           picks.forEach(function (p) {
-            var arr = trackChapterQs(p.s, p.idx);
+            var arr = chapterQsOf(p.s, p.idx);
             if (arr && arr.length) {
               pools.push(arr);
             }
