@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amarexambd.github.io/amarexambd/sitemap.xml
